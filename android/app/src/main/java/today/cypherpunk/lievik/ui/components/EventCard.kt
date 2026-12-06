@@ -68,10 +68,10 @@ fun EventCard(
             onClick = { if (selecting && onToggle != null) onToggle() else onOpen() },
             onLongClick = onToggle,
         ),
-        colors = CardDefaults.cardColors(
-            containerColor = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
-        ),
-        elevation = CardDefaults.cardElevation(1.dp),
+        colors = if (selected) CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+            else today.cypherpunk.lievik.ui.theme.flatCardColors(),
+        border = today.cypherpunk.lievik.ui.theme.flatCardBorder(),
+        elevation = CardDefaults.cardElevation(0.dp),
     ) {
         Row(Modifier.padding(12.dp)) {
             if (selecting && onToggle != null) {
@@ -98,7 +98,7 @@ fun EventCard(
                     eventTypeLabel(event.eventType)?.takeIf { event.eventType != "original" }?.let { Tag(it) }
                     if (used) Tag(stringResource(R.string.channel_used))
                     if (showTopChannels) event.topChannels.take(3).forEach { top ->
-                        Tag(listOfNotNull(top.channelName, top.relevanceScore?.let { stringResource(R.string.percent, it) }).joinToString(" "))
+                        Tag(listOfNotNull(top.channelName, top.relevanceScore?.toString()).joinToString(" "))
                     }
                 }
                 if (!reason.isNullOrBlank()) {

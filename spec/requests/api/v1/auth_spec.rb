@@ -169,6 +169,11 @@ RSpec.describe "App API auth", type: :request do
 
       expect(response).to have_http_status(:ok)
       expect(json["uri"]).to start_with("nostrconnect://")
+      # name, url and image are what Amber shows on its approval screen
+      params = Rack::Utils.parse_query(json["uri"].split("?", 2).last)
+      expect(params["name"]).to eq("Lievik")
+      expect(params["url"]).to eq("http://www.example.com")
+      expect(params["image"]).to eq("http://www.example.com/icon.png")
       expect(json["poll_token"]).to match(/\A[0-9a-f]{64}\z/)
       auth_session = NostrAuthSession.find_by!(session_id: json["session_id"])
       expect(auth_session.poll_token_digest).to eq(ApiToken.digest_for(json["poll_token"]))

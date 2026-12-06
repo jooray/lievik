@@ -2,9 +2,9 @@ cs:
   users:
     api_tokens:
       title: "API tokeny"
-      intro_html: "Tokeny umožňují programový přístup k Lieviku přes MCP endpoint <code class=\"text-xs\">/mcp</code>. Každý token jedná vaším jménem. Pro každého agenta vytvořte samostatný token, abyste je mohli zrušit nezávisle na sobě."
-      created_html: "Token <strong>%{name}</strong> byl vytvořen. Zkopírujte si ho hned, znovu se už nezobrazí."
-      new_token_label: "Váš nový API token"
+      intro_html: "Tokeny umožňují programový přístup k Lieviku přes MCP endpoint <code class=\"text-xs\">/mcp</code>. Každý token jedná tvým jménem. Pro každého agenta si vytvoř samostatný token, aby šly zrušit nezávisle na sobě."
+      created_html: "Token <strong>%{name}</strong> byl vytvořen. Zkopíruj si ho hned, znovu se už nezobrazí."
+      new_token_label: "Tvůj nový API token"
       name_label: "Název tokenu"
       name_placeholder: "např. marketing-agent"
       generate: "Vygenerovat token"
@@ -16,9 +16,9 @@ cs:
       never: "Nikdy"
       revoke: "Zrušit"
       confirm_revoke: "Zrušit tento token? Vše, co ho používá, ztratí přístup."
-      empty: "Zatím nemáte žádné tokeny."
+      empty: "Zatím nemáš žádné tokeny."
   api_tokens:
     create:
-      name_required: "Zadejte název tokenu."
+      name_required: "Zadej název tokenu."
     destroy:
       notice: "Token byl zrušen."

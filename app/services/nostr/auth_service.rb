@@ -19,8 +19,13 @@ module Nostr
                      [ "wss://relay.nsec.app" ]
     end
 
-    # Generate NIP-46 connection URI for QR code
-    def generate_connect_uri
+    # Generate NIP-46 connection URI for QR code.
+    #
+    # app_url (the public base URL, e.g. request.base_url) adds NIP-46's
+    # optional `url` and `image` metadata: Amber shows that icon and site next
+    # to "Lievik" on its approval screen. The signer fetches the image itself,
+    # so it must be a public absolute URL (a localhost one just doesn't load).
+    def generate_connect_uri(app_url: nil)
       keygen = ::Nostr::Keygen.new
       keypair = keygen.generate_key_pair
       secret = SecureRandom.hex(32)
@@ -42,6 +47,10 @@ module Nostr
       app_name = "Lievik"
       relay_params = @auth_relays.map { |r| "relay=#{CGI.escape(r)}" }.join("&")
       uri = "nostrconnect://#{pubkey_hex}?#{relay_params}&secret=#{secret}&name=#{CGI.escape(app_name)}"
+      if app_url.present?
+        base = app_url.chomp("/")
+        uri += "&url=#{CGI.escape(base)}&image=#{CGI.escape("#{base}/icon.png")}"
+      end
 
       {
         uri: uri,

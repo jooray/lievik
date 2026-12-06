@@ -5,33 +5,33 @@ sk:
     start_trial: Spustiť skúšku zadarmo
     denied: Na načítavanie a hodnotenie príspevkov potrebuje Lievik skúšku alebo zaplatený čas.
     paywall: Funkcie s AI potrebujú skúšku alebo zaplatený čas.
-    daily_cap: Dosiahli ste dnešný limit pre túto funkciu. Obnoví sa o polnoci UTC.
-    unavailable: Platobný systém neodpovedá, preto je toto pozastavené. Skúste to o minútu.
-    source_saved_paused: Zdroj je uložený. Lievik ho začne načítavať, keď sa začne vaša skúška alebo zaplatený čas.
-    mcp_payment_required: Lievik na toto potrebuje skúšku alebo zaplatený čas. V Lieviku otvorte Platby a spustite skúšku zadarmo alebo zaplaťte.
-    paid: Zaplatené. Lievik máte aktívny do %{date}.
-    trial_started: Skúška zadarmo vám beží do %{date}. Lievik práve načítava vaše zdroje.
+    daily_cap: Dnešný limit pre túto funkciu je vyčerpaný. Obnoví sa o polnoci UTC.
+    unavailable: Platobný systém neodpovedá, preto je toto pozastavené. Skús to o minútu.
+    source_saved_paused: Zdroj je uložený. Lievik ho začne načítavať, keď sa začne tvoja skúška alebo zaplatený čas.
+    mcp_payment_required: Lievik na toto potrebuje skúšku alebo zaplatený čas. V Lieviku otvor Platby a spusti skúšku zadarmo alebo zaplať.
+    paid: Zaplatené. Lievik máš aktívny do %{date}.
+    trial_started: Skúška zadarmo ti beží do %{date}. Lievik práve načítava tvoje zdroje.
     banner:
-      none: Lievik zatiaľ nič nenačítava ani nehodnotí. Trojdňová skúška zadarmo sa začne, keď pridáte alebo obnovíte zdroj, ohodnotíte príspevky alebo použijete AI. Alebo hneď týmto tlačidlom.
+      none: Lievik zatiaľ nič nenačítava ani nehodnotí. Trojdňová skúška zadarmo sa začne, keď pridáš alebo obnovíš zdroj, ohodnotíš príspevky alebo použiješ AI. Alebo hneď týmto tlačidlom.
       trial: Skúška zadarmo do %{date}.
-      expired: Prístup skončil %{date}, Lievik preto prestal načítavať a hodnotiť. Vaše dáta tu zostávajú.
+      expired: Prístup skončil %{date}, Lievik preto prestal načítavať a hodnotiť. Tvoje dáta tu zostávajú.
       plans: Plány a platba
     errors:
       unknown_plan: Taký plán neexistuje.
-      sats_range: Zadajte %{min} až %{max} satov.
-      unavailable: Faktúru sa teraz nepodarilo vytvoriť. Skúste to o minútu.
+      sats_range: Zadaj %{min} až %{max} satov.
+      unavailable: Faktúru sa teraz nepodarilo vytvoriť. Skús to o minútu.
     show:
       title: Platby
-      intro: Lievik načítava vaše zdroje, hodnotí príspevky a odpovedá s AI, kým máte skúšku alebo zaplatený čas. Platí sa vopred v satoch, takže nie je čo rušiť. Aj bez toho sa prihlásite a všetko, čo už v Lieviku je, môžete používať.
+      intro: Lievik načítava tvoje zdroje, hodnotí príspevky a odpovedá s AI, kým máš skúšku alebo zaplatený čas. Platí sa vopred v satoch, takže nie je čo rušiť. Aj bez toho sa prihlásiš a všetko, čo už v Lieviku je, môžeš používať.
       status:
-        title: Váš prístup
+        title: Tvoj prístup
         active: Zaplatené do %{date}.
         trial: Skúška zadarmo do %{date}.
-        expired: Prístup skončil %{date}. Pokračovať môžete platbou nižšie.
-        none: Trojdňovú skúšku zadarmo ste ešte nespustili.
-        unknown: Platobný systém je teraz nedostupný. Skúste to o minútu.
-        other: "%{product} máte aktívny do %{date}."
-        npub: 'Platby sú viazané na váš prihlasovací kľúč: %{npub}'
+        expired: Prístup skončil %{date}. Pokračovať môžeš platbou nižšie.
+        none: Trojdňová skúška zadarmo sa ešte nezačala.
+        unknown: Platobný systém je teraz nedostupný. Skús to o minútu.
+        other: "%{product} máš aktívny do %{date}."
+        npub: 'Platby sú viazané na tvoj prihlasovací kľúč: %{npub}'
       products:
         nalgorithm: nalgorithm
         emanator_ai: Emanator AI
@@ -39,20 +39,20 @@ sk:
       plans:
         price: "%{sats} satov / %{days} dní"
         pay: Zaplatiť %{sats} satov
-        unavailable: Ceny sa teraz nedajú načítať, platobný systém neodpovedá. Skúste to o minútu.
+        unavailable: Ceny sa teraz nedajú načítať, platobný systém neodpovedá. Skús to o minútu.
         lievik:
           name: Lievik
-          covers: Načítavanie a hodnotenie vašich zdrojov, chat s AI nad vaším obsahom a príspevky písané s AI.
+          covers: Načítavanie a hodnotenie tvojich zdrojov, chat s AI nad tvojím obsahom a príspevky písané s AI.
         all_access:
           name: Všetky aplikácie
           covers: Lievik, hostovaný nalgorithm (zoradený feed a hlasové prehľady) a písanie s AI v Emanatore. Zvlášť stoja 35 000 satov.
       custom:
         title: Ľubovoľná suma
-        help: Čas sa pripíše pomerne a pridá k tomu, čo už máte. Minimum je %{min} satov, to stačí na %{days} dní Lievika.
+        help: Čas sa pripíše pomerne a pridá k tomu, čo už máš. Minimum je %{min} satov, to stačí na %{days} dní Lievika.
         plan: Plán
         sats: Saty
         pay: Vytvoriť faktúru
-      self_host_html: 'Lievik je open source. Keď si ho spustíte sami s vlastným kľúčom k AI, nič z tohto sa vás netýka: %{link}'
+      self_host_html: 'Lievik je open source. Keď si ho spustíš na vlastnom serveri s vlastným kľúčom k AI, nič z tohto sa ťa netýka: %{link}'
       terms: "Podmienky, vrátenie peňazí a podpora"
       terms_url: "https://cypherpunk.today/sk/terms/"
   js:

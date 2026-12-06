@@ -30,10 +30,6 @@ es:
       distance: "Distancia %{distance}"
       events: "Publicaciones"
       ago: "hace %{time}"
-      event_types:
-        original: "Original"
-        reply: "Respuesta"
-        repost: "Repost"
       view_details: "Ver detalles"
       empty: "Esta fuente aún no tiene publicaciones."
     form:

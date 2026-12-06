@@ -6,9 +6,9 @@
 
   <!-- Header -->
   <div class="flex-shrink-0 pb-4 border-b border-gray-200 dark:border-gray-700">
-    <div class="flex items-center justify-between">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-white"><%= t(".title") %></h1>
+        <h1 class="text-3xl font-semibold text-gray-900 dark:text-white"><%= t(".title") %></h1>
         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
           <%= t(".subtitle") %>
           <% if @existing_channels_count > 0 %>
@@ -16,7 +16,7 @@
           <% end %>
         </p>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-5">
         <button type="button" data-action="click->channel-ai-chat#clearChat" class="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
           <%= t(".clear_chat") %>
         </button>
@@ -54,7 +54,7 @@
             data-channel-ai-chat-target="input"
             data-action="input->channel-ai-chat#autoResize keydown->channel-ai-chat#handleKeydown"
             rows="1"
-            class="block w-full resize-none rounded-2xl border-0 bg-gray-100 dark:bg-gray-700 dark:text-white shadow-lg outline-none focus:outline-none focus:shadow-xl focus:bg-gray-50 dark:focus:bg-gray-600 transition-all px-5 pr-14 py-4 text-base placeholder-gray-400"
+            class="block w-full resize-none rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 outline-none focus:border-purple-500 dark:focus:border-purple-400 focus:ring-1 focus:ring-purple-500 dark:focus:ring-purple-400 transition-colors pl-4 pr-14 py-3.5 text-base placeholder-gray-400 dark:placeholder-gray-500 disabled:opacity-60"
             placeholder="<%= t(".placeholder") %>"
           ></textarea>
           <button
@@ -62,14 +62,14 @@
             data-channel-ai-chat-target="submitButton"
             data-action="click->channel-ai-chat#submit"
             aria-label="<%= t(".send") %>"
-            class="absolute right-2 bottom-2 inline-flex items-center justify-center p-2.5 bg-purple-600 text-white rounded-full hover:bg-purple-700 hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+            class="absolute right-2.5 bottom-2.5 inline-flex items-center justify-center h-9 w-9 bg-purple-600 text-white rounded-md hover:bg-purple-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
             <svg data-channel-ai-chat-target="loadingSpinner" class="hidden h-5 w-5 animate-spin" fill="none" viewBox="0 0 24 24">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
               <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
-            <svg data-channel-ai-chat-target="submitIcon" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+            <svg data-channel-ai-chat-target="submitIcon" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19V5m0 0l-6 6m6-6l6 6"/>
             </svg>
           </button>
         </div>

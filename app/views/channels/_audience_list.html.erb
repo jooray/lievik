@@ -1,0 +1,35 @@
+<%# One row per audience: what is waiting for it and when it last got something.
+    Shared by the channels index and the dashboard. %>
+<ul class="rounded-md border border-gray-200 dark:border-gray-700/70 bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700/70">
+  <% channels.each do |channel| %>
+    <% pending = pending_counts.fetch(channel.id, 0) %>
+    <% last_sent = last_sent_at[channel.id] %>
+    <li>
+      <%= link_to channel, class: "group grid grid-cols-[1fr_auto] items-center gap-x-4 sm:gap-x-6 gap-y-1 px-4 sm:px-5 py-4 hover:bg-gray-50 dark:hover:bg-gray-700/40 transition-colors" do %>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h3 class="truncate text-base font-medium text-gray-900 dark:text-gray-100 group-hover:text-purple-700 dark:group-hover:text-purple-300"><%= channel.name %></h3>
+            <span class="shrink-0 rounded px-1.5 py-px text-[11px] font-medium tracking-wide text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-700"><%= channel.language.upcase %></span>
+          </div>
+          <%# The status never truncates: it is the point of the row. On a phone the
+              description drops to its own line and is the part that gets cut. %>
+          <p class="mt-0.5 text-sm text-gray-500 dark:text-gray-400 sm:truncate">
+            <% if last_sent %>
+              <span class="text-green-700 dark:text-green-400"><%= t("channels.index.last_sent", date: time_ago(last_sent)) %></span>
+            <% else %>
+              <span class="text-yellow-700 dark:text-yellow-400"><%= t("channels.index.never_sent") %></span>
+            <% end %>
+            <% if channel.description.present? %><span class="hidden sm:inline"><span class="mx-1.5 text-gray-300 dark:text-gray-600">&middot;</span><%= channel.description %></span><% end %>
+          </p>
+          <% if channel.description.present? %>
+            <p class="mt-0.5 truncate text-sm text-gray-500 dark:text-gray-400 sm:hidden"><%= channel.description %></p>
+          <% end %>
+        </div>
+        <div class="text-right">
+          <span class="block font-display text-2xl font-semibold leading-none tabular <%= pending.positive? ? 'text-gray-900 dark:text-gray-100' : 'text-gray-300 dark:text-gray-600' %>"><%= pending %></span>
+          <span class="block mt-1 text-xs text-gray-500 dark:text-gray-400"><%= t("channels.index.waiting") %></span>
+        </div>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

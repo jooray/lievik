@@ -21,7 +21,8 @@ en:
       example_topics: "What are the main topics discussed recently?"
       example_summary: "Summarize discussions about [topic]"
       example_person: "What did [person] say about [topic]?"
-      placeholder: "Ask a question..."
+      placeholder: "Ask a question…"
+      send: "Send"
   js:
     rag_chat:
       thinking: "Thinking..."

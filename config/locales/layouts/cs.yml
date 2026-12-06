@@ -22,7 +22,7 @@ cs:
       dismiss: "Zavřít zprávu"
   js:
     theme:
-      title: "Vzhled: %{current} (kliknutím přepnete na %{next})"
+      title: "Vzhled: %{current} (kliknutím přepneš na %{next})"
       modes:
         system: "podle systému"
         light: "světlý"

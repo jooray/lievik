@@ -12,43 +12,43 @@
 import OverType from "overtype"
 
 // OverType's own solar/cave themes look like a foreign widget in here, so the
-// palettes are built from the app's colours: purple accents in light mode,
-// the warm amber of the dark theme in dark mode.
+// palettes are the app's "Soft Sutnar" tokens (application.tailwind.css):
+// warm neutrals, route blue for headings and the cursor, ink for emphasis.
 const LIGHT_THEME = {
   name: "lievik-light",
   colors: {
-    bgPrimary: "#ffffff", bgSecondary: "#ffffff",
-    text: "#111827", textPrimary: "#111827", textSecondary: "#6b7280",
-    h1: "#5b21b6", h2: "#7c3aed", h3: "#9333ea",
-    strong: "#111827", em: "#374151", del: "#6b7280",
-    link: "#2563eb", code: "#9333ea", codeBg: "rgba(147, 51, 234, 0.08)",
-    blockquote: "#6b7280", hr: "#d1d5db",
-    syntaxMarker: "rgba(107, 114, 128, 0.55)", syntax: "#9ca3af",
-    cursor: "#9333ea", selection: "rgba(147, 51, 234, 0.15)",
-    listMarker: "#9333ea", rawLine: "#6b7280",
-    border: "#d1d5db", hoverBg: "#f9fafb", primary: "#9333ea",
-    toolbarBg: "#ffffff", toolbarIcon: "#4b5563",
-    toolbarHover: "#f3f4f6", toolbarActive: "#ede9fe",
-    placeholder: "#9ca3af"
+    bgPrimary: "#ffffff", bgSecondary: "#f8f7f4",
+    text: "#2d2f33", textPrimary: "#2d2f33", textSecondary: "#77756f",
+    h1: "#2a3b4f", h2: "#3d5879", h3: "#4a6a91",
+    strong: "#2d2f33", em: "#3e3f43", del: "#77756f",
+    link: "#4a6a91", code: "#44604b", codeBg: "#f1f0ec",
+    blockquote: "#77756f", hr: "#cfccc4",
+    syntaxMarker: "rgba(119, 117, 111, 0.55)", syntax: "#a6a39c",
+    cursor: "#4a6a91", selection: "rgba(95, 127, 166, 0.18)",
+    listMarker: "#4a6a91", rawLine: "#77756f",
+    border: "#cfccc4", hoverBg: "#f1f0ec", primary: "#4a6a91",
+    toolbarBg: "#f8f7f4", toolbarIcon: "#5b5a57",
+    toolbarHover: "#e4e2dc", toolbarActive: "#e0e7f0",
+    placeholder: "#a6a39c"
   }
 }
 
 const DARK_THEME = {
   name: "lievik-dark",
   colors: {
-    bgPrimary: "#141414", bgSecondary: "#1c1c1c",
-    text: "#e5e5e5", textPrimary: "#e5e5e5", textSecondary: "#a3a3a3",
-    h1: "#fbbf24", h2: "#d97706", h3: "#e5e5e5",
-    strong: "#fbbf24", em: "#a3a3a3", del: "#a3a3a3",
-    link: "#38bdf8", code: "#4ade80", codeBg: "#0a0a0a",
-    blockquote: "#a3a3a3", hr: "#525252",
-    syntaxMarker: "rgba(163, 163, 163, 0.6)", syntax: "#525252",
-    cursor: "#fbbf24", selection: "rgba(217, 119, 6, 0.25)",
-    listMarker: "#d97706", rawLine: "#a3a3a3",
-    border: "#2a2a2a", hoverBg: "#262626", primary: "#d97706",
-    toolbarBg: "#141414", toolbarIcon: "#a3a3a3",
-    toolbarHover: "#262626", toolbarActive: "#1c1c1c",
-    placeholder: "#525252"
+    bgPrimary: "#202124", bgSecondary: "#2c2d31",
+    text: "#e4e2dc", textPrimary: "#e4e2dc", textSecondary: "#a6a39c",
+    h1: "#c5d2e2", h2: "#a2b5cd", h3: "#86a0c0",
+    strong: "#f1f0ec", em: "#cfccc4", del: "#a6a39c",
+    link: "#86a0c0", code: "#8db394", codeBg: "#17181a",
+    blockquote: "#a6a39c", hr: "#3e3f43",
+    syntaxMarker: "rgba(166, 163, 156, 0.6)", syntax: "#5b5a57",
+    cursor: "#86a0c0", selection: "rgba(134, 160, 192, 0.25)",
+    listMarker: "#86a0c0", rawLine: "#a6a39c",
+    border: "#3e3f43", hoverBg: "#2c2d31", primary: "#86a0c0",
+    toolbarBg: "#2c2d31", toolbarIcon: "#a6a39c",
+    toolbarHover: "#3e3f43", toolbarActive: "#2a3b4f",
+    placeholder: "#5b5a57"
   }
 }
 
@@ -95,6 +95,8 @@ window.LievikEditor = {
     textarea.classList.add("hidden")
 
     const mountPoint = document.createElement("div")
+    // Framed like the app's other fields (application.tailwind.css).
+    mountPoint.className = "lievik-editor"
     textarea.insertAdjacentElement("afterend", mountPoint)
 
     const [editor] = new OverType(mountPoint, {

@@ -2,10 +2,10 @@ cs:
   users:
     android_app:
       title: "Aplikace pro Android"
-      intro: "Lievik pro Android: vaše kanály, příspěvky a koncepty v telefonu, synchronizované s tímto účtem. Přihlaste se přes Amber nebo jiný Nostr podepisovač; každý telefon dostane vlastní token v seznamu výše."
+      intro: "Lievik pro Android: tvoje kanály, příspěvky a koncepty v telefonu, synchronizované s tímto účtem. Přihlas se přes Amber nebo jiný Nostr podepisovač; každý telefon dostane vlastní token v seznamu výše."
       download: "Stáhnout APK"
-      web_app: "Nepotřebujete ji. Tato webová aplikace přidaná na plochu funguje stejně dobře, i na iPhonu a iPadu."
-      android_web_app: "Funguje i webová aplikace. Na plochu si ji přidáte přes Nainstalovat aplikaci v nabídce prohlížeče."
+      web_app: "Nepotřebuješ ji. Tato webová aplikace přidaná na plochu funguje stejně dobře, i na iPhonu a iPadu."
+      android_web_app: "Funguje i webová aplikace. Na plochu si ji přidáš přes Nainstalovat aplikaci v nabídce prohlížeče."
       zapstore: "Zapstore"
       obtainium: "Obtainium"
       github: "Stáhnout z GitHubu"
@@ -19,8 +19,8 @@ cs:
       save: "Uložit nastavení"
       system_prompt:
         label: "Systémový prompt (kontext pro AI)"
-        intro_html: "Systémový prompt dává AI kontext o <strong>vás</strong>, takže lépe posoudí relevanci ve všech kanálech. Výchozí funguje hned, ale nejlepší výsledky dostanete, když si ho upravíte."
-        make_it_yours_html: "<strong>Přizpůsobte si ho:</strong> napište, kdo jste, jakým oblastem a projektům se věnujete (např. „tvůrce AI nástrojů“), jaký styl preferujete (stručný, technický, propagační), pro koho píšete (vývojáři, tvůrci) a jakým tónem (profesionálním, inspirativním). AI tak lépe pochopí vaši situaci."
+        intro_html: "Systémový prompt dává AI kontext o <strong>tobě</strong>, takže lépe posoudí relevanci ve všech kanálech. Výchozí funguje hned, ale nejlepší výsledky dostaneš, když si ho upravíš."
+        make_it_yours_html: "<strong>Přizpůsob si ho:</strong> napiš, kdo jsi, jakým oblastem a projektům se věnuješ (např. „tvůrce AI nástrojů“), jaký styl preferuješ (stručný, technický, propagační), pro koho píšeš (vývojáři, tvůrci) a jakým tónem (profesionálním, inspirativním). AI tak lépe pochopí tvou situaci."
         view_default: "Zobrazit výchozí prompt"
       event_link:
         label: "Šablona odkazu na příspěvek"
@@ -33,7 +33,7 @@ cs:
         hint_html: "Šablona URL pro odkazy na Nostr profily. Identifikátor npub se dosadí za <code>{npub}</code>."
       rating_engine:
         label: "Hodnoticí engine"
-        hint: "Která AI hodnotí, nakolik je příspěvek relevantní pro jednotlivé kanály. Oba enginy dávají skóre na stejné škále 0–100, takže prahy kanálů platí dál. Už ohodnocené příspěvky si staré skóre ponechají, dokud je neohodnotíte znovu."
+        hint: "Která AI hodnotí, nakolik je příspěvek relevantní pro jednotlivé kanály. Oba enginy dávají skóre na stejné škále 0–100, takže prahy kanálů platí dál. Už ohodnocené příspěvky si staré skóre ponechají, dokud je neohodnotíš znovu."
         chat:
           label: "Chatový model"
           badge: "(výchozí)"
@@ -42,35 +42,35 @@ cs:
           label: "Typovaný rozhodovací model"
           badge: "(beta)"
           hint_html: "Jeden požadavek na příspěvek pro všechny kanály najednou, posílá se do <code>%{model}</code>. Zhruba desetkrát rychlejší, několikanásobně levnější a při opakování konzistentnější. Místo psaného zdůvodnění vrací pravděpodobnosti a nepozná odkazy, které nikdy neviděl. Běží na úrovni Venice „anonymized“, ne „private“."
-          not_configured_html: "Není nastaveno: přidejte blok <code>ai.decision</code> do <code>config/lievik.yml</code> a nastavte <code>VENICE_API_KEY</code> nebo <code>DECISION_API_KEY</code>."
+          not_configured_html: "Není nastaveno: přidej blok <code>ai.decision</code> do <code>config/lievik.yml</code> a nastav <code>VENICE_API_KEY</code> nebo <code>DECISION_API_KEY</code>."
       writing_style:
         label: "Výchozí styl psaní"
-        hint: "Styl psaní, který dostane každý nový kanál. V nastavení kanálu ho můžete změnit."
+        hint: "Styl psaní, který dostane každý nový kanál. V nastavení kanálu ho můžeš změnit."
         placeholder: "Např. profesionálně, ale přístupně, oslovovat čtenáře přímo, bez žargonu, krátké odstavce…"
       templates:
         title: "Šablony formátu obsahu"
-        subtitle: "Opakovaně použitelné šablony s pokyny pro formátování obsahu kanálu. Šablonu vyberete při vytváření nebo úpravě kanálu."
+        subtitle: "Opakovaně použitelné šablony s pokyny pro formátování obsahu kanálu. Šablonu vybereš při vytváření nebo úpravě kanálu."
         add_from_preset: "Přidat šablonu z předvoleb"
         confirm_delete: "Smazat tuto šablonu?"
         name: "Název šablony"
         content: "Obsah šablony"
         save: "Uložit šablonu"
-        empty: "Zatím nemáte žádné šablony. Přidejte si některou z předvoleb výše."
+        empty: "Zatím nemáš žádné šablony. Přidej si některou z předvoleb výše."
         add_custom: "Přidat vlastní šablonu"
         name_placeholder: "např. Týdenní přehled"
         content_placeholder: "# Formát\n\n## Výstupní formát\n...\n\n## Styl psaní\n..."
         add: "Přidat šablonu"
       search_index:
         title: "Vyhledávací index"
-        subtitle: "Správa sémantického vyhledávacího indexu vašich příspěvků."
+        subtitle: "Správa sémantického vyhledávacího indexu tvých příspěvků."
         status_html:
           one: "Zaindexováno: %{indexed} z %{total} příspěvku"
           few: "Zaindexováno: %{indexed} z %{total} příspěvků"
           other: "Zaindexováno: %{indexed} z %{total} příspěvků"
         last_reindex: "Poslední úplná reindexace: %{time}"
         rebuild: "Znovu vytvořit index"
-        confirm_rebuild: "Embeddingy všech vašich příspěvků se vygenerují znovu. Může to trvat několik minut. Pokračovat?"
-        try_search: "Vyzkoušejte vyhledávání v obsahu"
+        confirm_rebuild: "Embeddingy všech tvých příspěvků se vygenerují znovu. Může to trvat několik minut. Pokračovat?"
+        try_search: "Vyzkoušej vyhledávání v obsahu"
     update:
       notice: "Nastavení bylo uloženo."
     add_template:

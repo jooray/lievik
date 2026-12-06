@@ -1,6 +1,8 @@
 en:
   dashboard:
     index:
+      your_channels: "Your channels"
+      all_channels: "All channels"
       title: "Dashboard"
       welcome_back: "Welcome back, %{name}"
       rate_all_unrated: "Rate All Unrated"

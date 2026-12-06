@@ -1,7 +1,7 @@
 <div class="space-y-6">
-  <div class="flex items-center justify-between">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
     <div>
-      <h1 class="text-2xl font-bold text-gray-900 dark:text-white"><%= t(".title") %></h1>
+      <h1 class="text-3xl font-semibold text-gray-900 dark:text-white"><%= t(".title") %></h1>
       <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
         <%= t(".subtitle") %>
       </p>
@@ -15,13 +15,13 @@
   </div>
 
   <% if @dev_logs.any? %>
-    <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
+    <div class="bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700/70 overflow-hidden">
       <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700">
         <h3 class="font-medium text-sm text-gray-900 dark:text-white"><%= t(".all_count", total: @dev_logs.total_count) %></h3>
       </div>
       <ul class="divide-y divide-gray-200 dark:divide-gray-700">
         <% @dev_logs.each do |log| %>
-          <li class="px-4 py-4 hover:bg-gray-50 dark:hover:bg-gray-700">
+          <li class="px-4 py-4 hover:bg-gray-50 dark:hover:bg-gray-700/50">
             <div class="flex items-start gap-3">
               <span class="flex-shrink-0 px-2 py-1 rounded text-xs font-medium <%= case log.log_type
                 when 'ai_request' then 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200'
@@ -56,13 +56,15 @@
       </ul>
 
       <% if @dev_logs.total_pages > 1 %>
-        <div class="px-4 py-3 bg-gray-50 dark:bg-gray-700 border-t border-gray-200 dark:border-gray-700">
-          <%= paginate @dev_logs %>
-        </div>
+        <% if @dev_logs.total_pages > 1 %>
+          <div class="px-4 py-3 bg-gray-50 dark:bg-gray-700 border-t border-gray-200 dark:border-gray-700">
+            <%= paginate @dev_logs %>
+          </div>
+        <% end %>
       <% end %>
     </div>
   <% else %>
-    <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-10 text-center">
+    <div class="bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700/70 p-10 text-center">
       <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
       </svg>

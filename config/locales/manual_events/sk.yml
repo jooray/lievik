@@ -6,10 +6,10 @@ sk:
   manual_events:
     new:
       title: "Pridať príspevok ručne"
-      subtitle: "Zadajte obsah, ktorý chcete ponúknuť svojim kanálom."
+      subtitle: "Zadaj obsah, ktorý chceš ponúknuť svojim kanálom."
       not_saved: "Príspevok sa nepodarilo uložiť"
       content: "Obsah"
-      placeholder: "Sem vložte alebo napíšte obsah…"
+      placeholder: "Sem vlož alebo napíš obsah…"
       submit: "Pridať príspevok"
     create:
       added: "Príspevok je pridaný a na pozadí sa hodnotí."

@@ -11,7 +11,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
           </svg>
         <% end %>
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">
+        <h1 class="text-3xl font-semibold text-gray-900 dark:text-white">
           <%= @channel_content.title.presence || t(".default_title") %>
         </h1>
       </div>
@@ -38,7 +38,7 @@
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <!-- Main editor -->
     <div class="lg:col-span-2">
-      <div class="bg-white dark:bg-gray-800 shadow rounded-lg">
+      <div class="bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700/70">
         <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
           <h2 class="text-lg font-medium text-gray-900 dark:text-white"><%= t(".content_editor") %></h2>
           <div class="flex gap-2">
@@ -70,7 +70,7 @@
     <div class="lg:col-span-1 space-y-6">
       <!-- AI Edit Section -->
       <% if @channel_content.content.present? %>
-        <div class="bg-white dark:bg-gray-800 shadow rounded-lg">
+        <div class="bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700/70">
           <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
             <h2 class="text-lg font-medium text-gray-900 dark:text-white"><%= t(".ai_edit") %></h2>
             <p class="text-xs text-gray-500 dark:text-gray-400 mt-1"><%= t(".ai_edit_hint") %></p>
@@ -96,7 +96,7 @@
       <%= render "generation_prompt_panel" %>
 
       <!-- Source events panel -->
-      <div class="bg-white dark:bg-gray-800 shadow rounded-lg">
+      <div class="bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700/70">
         <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
           <h2 class="text-lg font-medium text-gray-900 dark:text-white"><%= t(".source_events") %></h2>
           <p class="text-xs text-gray-500 dark:text-gray-400 mt-1"><%= t(".events_used", count: @events.size) %></p>
@@ -127,7 +127,7 @@
 
   <!-- Version History -->
   <% if @channel_content.version_history.present? %>
-    <div class="bg-white dark:bg-gray-800 shadow rounded-lg">
+    <div class="bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700/70">
       <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
         <div>
           <h2 class="text-lg font-medium text-gray-900 dark:text-white"><%= t(".version_history") %></h2>

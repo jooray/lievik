@@ -2,18 +2,18 @@ cs:
   channel_ai_chat:
     index:
       title: "Přidat kanály s AI"
-      subtitle: "Popište, jaké kanály potřebujete, a AI navrhne jejich nastavení."
+      subtitle: "Popiš, jaké kanály potřebuješ, a AI navrhne jejich nastavení."
       existing_html:
-        one: "Už máte <span class=\"font-medium\">%{count}</span> kanál."
-        few: "Už máte <span class=\"font-medium\">%{count}</span> kanály."
-        other: "Už máte <span class=\"font-medium\">%{count}</span> kanálů."
+        one: "Už máš <span class=\"font-medium\">%{count}</span> kanál."
+        few: "Už máš <span class=\"font-medium\">%{count}</span> kanály."
+        other: "Už máš <span class=\"font-medium\">%{count}</span> kanálů."
       clear_chat: "Vymazat konverzaci"
       back: "Zpět na kanály"
-      welcome: "Napište, jaké marketingové kanály potřebujete, a navrhnu jejich nastavení. Například:"
+      welcome: "Napiš, jaké marketingové kanály potřebuješ, a navrhnu jejich nastavení. Například:"
       example_1: "„Vytvoř newsletterové kanály pro moje kurzy o soukromí a bezpečnosti, česky“"
       example_2: "„Potřebuji kanál pro skupinu na Signalu s bitcoinovými zprávami v angličtině“"
       example_3: "„Nastav 3 kanály: newsletter, skupinu na Telegramu a sociální sítě, všechny o vývoji pro Nostr“"
-      placeholder: "Popište, jaké kanály potřebujete…"
+      placeholder: "Popiš, jaké kanály potřebuješ…"
       send: "Odeslat"
     bulk_create:
       notice:
@@ -22,7 +22,7 @@ cs:
         other: "Vytvořili jsme %{count} kanálů. Nedávné příspěvky se hodnotí na pozadí."
     errors:
       invalid_history: "Neplatná historie konverzace"
-      empty_message: "Napište zprávu"
+      empty_message: "Napiš zprávu"
       unexpected: "Došlo k neočekávané chybě"
       no_channels: "Nejsou vybrány žádné kanály k vytvoření"
   js:
@@ -43,7 +43,7 @@ cs:
       relevance_criteria: "Kritéria relevance"
       expand: "Zobrazit podrobnosti"
       remove: "Odstranit"
-      none_selected: "Nevybrali jste žádné kanály k vytvoření."
+      none_selected: "Nejsou vybrané žádné kanály k vytvoření."
       created:
         one: "Vytvořili jsme %{count} kanál. Přesměrováváme na kanály…"
         few: "Vytvořili jsme %{count} kanály. Přesměrováváme na kanály…"

@@ -2,7 +2,7 @@
   <%= markdown_editor_tags %>
 <% end %>
 
-<%= form_with model: channel, class: "space-y-6 bg-white dark:bg-gray-800 shadow rounded-lg p-6" do |form| %>
+<%= form_with model: channel, class: "space-y-6 bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700/70 p-6" do |form| %>
   <% if channel.errors.any? %>
     <div class="rounded-md bg-red-50 dark:bg-red-900/20 p-4">
       <div class="flex">
@@ -47,7 +47,7 @@
   </div>
 
   <div class="flex items-center justify-end gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
-    <%= link_to t("common.cancel"), channels_path, class: "px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-500" %>
+    <%= link_to t("common.cancel"), channels_path, class: "inline-flex justify-center rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 py-2 px-4 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50" %>
     <%= form.submit channel.new_record? ? t(".create") : t(".update"), class: "inline-flex justify-center rounded-md border border-transparent bg-purple-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 cursor-pointer" %>
   </div>
 <% end %>

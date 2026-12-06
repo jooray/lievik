@@ -29,7 +29,7 @@
     <string name="nav_billing">Pagos</string>
     <string name="event_type_original">Original</string>
     <string name="event_type_reply">Respuesta</string>
-    <string name="event_type_repost">Repost</string>
+    <string name="event_type_repost">Republicación</string>
     <string name="source_label_unknown">Fuente desconocida</string>
     <string name="source_label_manual">Entradas manuales</string>
     <string name="source_label_unnamed">Fuente sin nombre</string>
@@ -185,7 +185,7 @@
     <string name="channel_attr_description">Descripción</string>
     <string name="channel_attr_language">Idioma</string>
     <string name="channels_title">Canales</string>
-    <string name="channels_subtitle">Dónde difundes el contenido que seleccionas</string>
+    <string name="channels_subtitle">Los grupos a los que escribes y lo que espera a cada uno.</string>
     <string name="channels_create_with_ai">Crear con IA</string>
     <string name="channels_create_channel">Crear canal</string>
     <string name="channels_empty_title">Aún no hay canales</string>
@@ -195,6 +195,11 @@
         <item quantity="many">%1$d pendientes</item>
         <item quantity="other">%1$d pendientes</item>
     </plurals>
+    <string name="dashboard_your_channels">Tus canales</string>
+    <string name="dashboard_all_channels">Todos los canales</string>
+    <string name="channels_last_sent">último envío %1$s</string>
+    <string name="channels_never_sent">aún no enviaste nada</string>
+    <string name="channels_waiting">en espera</string>
     <string name="channel_new_title">Crear canal</string>
     <string name="channel_new_subtitle">Configura un nuevo canal de marketing</string>
     <string name="channel_edit_title">Editar canal</string>

@@ -9,7 +9,7 @@
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
       </svg>
     <% end %>
-    <h1 class="text-2xl font-bold text-gray-900 dark:text-white"><%= t(".title") %></h1>
+    <h1 class="text-3xl font-semibold text-gray-900 dark:text-white"><%= t(".title") %></h1>
   </div>
 
   <%= form_with model: current_user, url: user_path, method: :patch, local: true, class: "space-y-6" do |f| %>
@@ -133,7 +133,7 @@
 
     <div class="flex gap-4 pt-4">
       <%= f.submit t(".save"), class: "inline-flex justify-center rounded-md border border-transparent bg-purple-600 py-2 px-6 text-sm font-medium text-white shadow-sm hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500" %>
-      <%= link_to dashboard_path, class: "inline-flex justify-center rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 py-2 px-6 text-sm font-medium text-gray-700 dark:text-gray-300 shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500" do %>
+      <%= link_to dashboard_path, class: "inline-flex justify-center rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 py-2 px-6 text-sm font-medium text-gray-700 dark:text-gray-300 shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700/50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500" do %>
         <%= t("common.cancel") %>
       <% end %>
     </div>
@@ -219,7 +219,7 @@
     <!-- Add custom template -->
     <div class="mt-6">
       <details class="bg-gray-50 dark:bg-gray-800 rounded-lg">
-        <summary class="px-4 py-3 cursor-pointer text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+        <summary class="px-4 py-3 cursor-pointer text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 rounded-lg">
           <%= t(".templates.add_custom") %>
         </summary>
         <div class="p-4 border-t border-gray-200 dark:border-gray-700">
@@ -252,7 +252,7 @@
   <%= render "android_app" %>
 
   <!-- Search Index Section -->
-  <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
+  <div class="bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700/70 overflow-hidden">
     <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
       <h2 class="text-lg font-medium text-gray-900 dark:text-white"><%= t(".search_index.title") %></h2>
       <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">

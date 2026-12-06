@@ -182,7 +182,7 @@ fun ActivityScreen(nav: NavController) {
 
 @Composable
 private fun LogRow(log: ActivityLog, onRetry: () -> Unit, onDevLogs: () -> Unit) {
-    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), elevation = CardDefaults.cardElevation(1.dp)) {
+    Card(Modifier.fillMaxWidth(), colors = today.cypherpunk.lievik.ui.theme.flatCardColors(), border = today.cypherpunk.lievik.ui.theme.flatCardBorder(), elevation = CardDefaults.cardElevation(0.dp)) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Tag(typeLabel(log.activityType))
@@ -257,7 +257,7 @@ fun DevLogsScreen(id: Long, onBack: () -> Unit) {
 @Composable
 private fun DevLogRow(log: DevLog) {
     var open by rememberSaveable(log.id) { mutableStateOf(false) }
-    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+    Card(Modifier.fillMaxWidth(), colors = today.cypherpunk.lievik.ui.theme.flatCardColors(), border = today.cypherpunk.lievik.ui.theme.flatCardBorder()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 log.logType?.let { Tag(it) }

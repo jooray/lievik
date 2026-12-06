@@ -22,7 +22,7 @@ sk:
       dismiss: "Zavrieť správu"
   js:
     theme:
-      title: "Vzhľad: %{current} (kliknutím prepnete na %{next})"
+      title: "Vzhľad: %{current} (kliknutím prepneš na %{next})"
       modes:
         system: "podľa systému"
         light: "svetlý"

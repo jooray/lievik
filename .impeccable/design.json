@@ -1,0 +1,567 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T16:00:28+00:00",
+  "title": "Design System: Lievik",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "tonalRamp": [
+          "#17181a",
+          "#202124",
+          "#3e3f43",
+          "#5b5a57",
+          "#77756f",
+          "#cfccc4",
+          "#e4e2dc",
+          "#f8f7f4"
+        ]
+      },
+      "app-ground": {
+        "role": "neutral",
+        "displayName": "App Ground",
+        "tonalRamp": [
+          "#17181a",
+          "#202124",
+          "#3e3f43",
+          "#5b5a57",
+          "#77756f",
+          "#cfccc4",
+          "#e4e2dc",
+          "#f8f7f4"
+        ],
+        "tailwindAlias": "gray-100"
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "tonalRamp": [
+          "#17181a",
+          "#202124",
+          "#3e3f43",
+          "#5b5a57",
+          "#77756f",
+          "#cfccc4",
+          "#e4e2dc",
+          "#f8f7f4"
+        ],
+        "tailwindAlias": "white"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Graphite Ink",
+        "tonalRamp": [
+          "#17181a",
+          "#202124",
+          "#3e3f43",
+          "#5b5a57",
+          "#77756f",
+          "#cfccc4",
+          "#e4e2dc",
+          "#f8f7f4"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Stone",
+        "tonalRamp": [
+          "#17181a",
+          "#202124",
+          "#3e3f43",
+          "#5b5a57",
+          "#77756f",
+          "#cfccc4",
+          "#e4e2dc",
+          "#f8f7f4"
+        ],
+        "tailwindAlias": "gray-500"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "tonalRamp": [
+          "#17181a",
+          "#202124",
+          "#3e3f43",
+          "#5b5a57",
+          "#77756f",
+          "#cfccc4",
+          "#e4e2dc",
+          "#f8f7f4"
+        ],
+        "tailwindAlias": "gray-200"
+      },
+      "route": {
+        "role": "primary",
+        "displayName": "Slate Route Blue",
+        "tonalRamp": [
+          "#1c2734",
+          "#2a3b4f",
+          "#3d5879",
+          "#4a6a91",
+          "#5f7fa6",
+          "#a2b5cd",
+          "#c5d2e2",
+          "#eef2f7"
+        ],
+        "tailwindAlias": "purple-500 / blue-500 / indigo-500"
+      },
+      "route-strong": {
+        "role": "primary",
+        "displayName": "Route Blue, Strong",
+        "tonalRamp": [
+          "#1c2734",
+          "#2a3b4f",
+          "#3d5879",
+          "#4a6a91",
+          "#5f7fa6",
+          "#a2b5cd",
+          "#c5d2e2",
+          "#eef2f7"
+        ],
+        "tailwindAlias": "purple-600"
+      },
+      "route-deep": {
+        "role": "primary",
+        "displayName": "Route Blue, Deep",
+        "tonalRamp": [
+          "#1c2734",
+          "#2a3b4f",
+          "#3d5879",
+          "#4a6a91",
+          "#5f7fa6",
+          "#a2b5cd",
+          "#c5d2e2",
+          "#eef2f7"
+        ],
+        "tailwindAlias": "purple-700"
+      },
+      "route-tint": {
+        "role": "primary",
+        "displayName": "Route Blue, Tint",
+        "tonalRamp": [
+          "#1c2734",
+          "#2a3b4f",
+          "#3d5879",
+          "#4a6a91",
+          "#5f7fa6",
+          "#a2b5cd",
+          "#c5d2e2",
+          "#eef2f7"
+        ],
+        "tailwindAlias": "purple-100"
+      },
+      "sent": {
+        "role": "secondary",
+        "displayName": "Sage",
+        "tonalRamp": [
+          "#1c251f",
+          "#2f3f34",
+          "#44604b",
+          "#52755b",
+          "#6a9174",
+          "#a5c2ab",
+          "#c6d9ca",
+          "#f0f5f1"
+        ],
+        "tailwindAlias": "green-500"
+      },
+      "sent-text": {
+        "role": "secondary",
+        "displayName": "Sage Text",
+        "tonalRamp": [
+          "#1c251f",
+          "#2f3f34",
+          "#44604b",
+          "#52755b",
+          "#6a9174",
+          "#a5c2ab",
+          "#c6d9ca",
+          "#f0f5f1"
+        ],
+        "tailwindAlias": "green-600"
+      },
+      "sent-tint": {
+        "role": "secondary",
+        "displayName": "Sage Tint",
+        "tonalRamp": [
+          "#1c251f",
+          "#2f3f34",
+          "#44604b",
+          "#52755b",
+          "#6a9174",
+          "#a5c2ab",
+          "#c6d9ca",
+          "#f0f5f1"
+        ],
+        "tailwindAlias": "green-100"
+      },
+      "pending": {
+        "role": "secondary",
+        "displayName": "Ochre",
+        "tonalRamp": [
+          "#2e2311",
+          "#53401f",
+          "#7a5d26",
+          "#94722b",
+          "#c39a3f",
+          "#e3c577",
+          "#ecd9a0",
+          "#fbf6e8"
+        ],
+        "tailwindAlias": "yellow-400"
+      },
+      "pending-text": {
+        "role": "secondary",
+        "displayName": "Ochre Text",
+        "tonalRamp": [
+          "#2e2311",
+          "#53401f",
+          "#7a5d26",
+          "#94722b",
+          "#c39a3f",
+          "#e3c577",
+          "#ecd9a0",
+          "#fbf6e8"
+        ],
+        "tailwindAlias": "yellow-700"
+      },
+      "pending-tint": {
+        "role": "secondary",
+        "displayName": "Ochre Tint",
+        "tonalRamp": [
+          "#2e2311",
+          "#53401f",
+          "#7a5d26",
+          "#94722b",
+          "#c39a3f",
+          "#e3c577",
+          "#ecd9a0",
+          "#fbf6e8"
+        ],
+        "tailwindAlias": "yellow-100"
+      },
+      "clay": {
+        "role": "tertiary",
+        "displayName": "Clay",
+        "tonalRamp": [
+          "#331812",
+          "#5d3227",
+          "#8a4332",
+          "#a8533c",
+          "#c2694f",
+          "#dea08d",
+          "#ecc4b7",
+          "#fbf1ee"
+        ],
+        "tailwindAlias": "red-500"
+      },
+      "clay-strong": {
+        "role": "tertiary",
+        "displayName": "Clay, Strong",
+        "tonalRamp": [
+          "#331812",
+          "#5d3227",
+          "#8a4332",
+          "#a8533c",
+          "#c2694f",
+          "#dea08d",
+          "#ecc4b7",
+          "#fbf1ee"
+        ],
+        "tailwindAlias": "red-600"
+      },
+      "clay-deep": {
+        "role": "tertiary",
+        "displayName": "Clay, Deep",
+        "tonalRamp": [
+          "#331812",
+          "#5d3227",
+          "#8a4332",
+          "#a8533c",
+          "#c2694f",
+          "#dea08d",
+          "#ecc4b7",
+          "#fbf1ee"
+        ],
+        "tailwindAlias": "red-700"
+      },
+      "dark-ground": {
+        "role": "neutral",
+        "displayName": "Soft Graphite Ground",
+        "tonalRamp": [
+          "#17181a",
+          "#202124",
+          "#3e3f43",
+          "#5b5a57",
+          "#77756f",
+          "#cfccc4",
+          "#e4e2dc",
+          "#f8f7f4"
+        ]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Graphite Surface",
+        "tonalRamp": [
+          "#17181a",
+          "#202124",
+          "#3e3f43",
+          "#5b5a57",
+          "#77756f",
+          "#cfccc4",
+          "#e4e2dc",
+          "#f8f7f4"
+        ],
+        "tailwindAlias": "gray-800"
+      },
+      "dark-rule": {
+        "role": "neutral",
+        "displayName": "Graphite Rule",
+        "tonalRamp": [
+          "#17181a",
+          "#202124",
+          "#3e3f43",
+          "#5b5a57",
+          "#77756f",
+          "#cfccc4",
+          "#e4e2dc",
+          "#f8f7f4"
+        ],
+        "tailwindAlias": "gray-700"
+      },
+      "dark-text": {
+        "role": "neutral",
+        "displayName": "Dark Ink",
+        "tonalRamp": [
+          "#17181a",
+          "#202124",
+          "#3e3f43",
+          "#5b5a57",
+          "#77756f",
+          "#cfccc4",
+          "#e4e2dc",
+          "#f8f7f4"
+        ]
+      },
+      "dark-text-secondary": {
+        "role": "neutral",
+        "displayName": "Dark Muted",
+        "tonalRamp": [
+          "#17181a",
+          "#202124",
+          "#3e3f43",
+          "#5b5a57",
+          "#77756f",
+          "#cfccc4",
+          "#e4e2dc",
+          "#f8f7f4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing hero headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Landing section headings."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "App h1."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "App section headings."
+      },
+      "score": {
+        "displayName": "Score",
+        "purpose": "Scores and counts, tabular, no % sign."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Dense app text, system UI."
+      },
+      "landing-body": {
+        "displayName": "Landing Body",
+        "purpose": "Landing running text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Meta, badges, button text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lift",
+        "value": "0 1px 0 rgb(45 47 51 / 0.06), 0 1px 2px rgb(45 47 51 / 0.05)",
+        "purpose": "shadow-sm: buttons and inputs."
+      },
+      {
+        "name": "lift-panel",
+        "value": "0 1px 0 rgb(45 47 51 / 0.07), 0 2px 6px -2px rgb(45 47 51 / 0.08)",
+        "purpose": "shadow: rare raised panels."
+      },
+      {
+        "name": "lift-dark",
+        "value": "0 1px 0 rgb(0 0 0 / 0.35)",
+        "purpose": "Both lifts in dark mode."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-route",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Landing route draw (900ms) and bar settle (700ms, staggered 450/560/670ms); only under prefers-reduced-motion: no-preference."
+      },
+      {
+        "name": "hover",
+        "value": "200ms ease-out",
+        "purpose": "Route highlight and bar nudge on hover; landing buttons 160ms."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ],
+    "themeColors": {
+      "light": "#f3f2ee",
+      "dark": "#1c1d1f"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button (app)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Route-blue working action on every app screen.",
+      "html": "<button class=\"ds-btn-primary\">Rate all unrated</button>",
+      "css": ".ds-btn-primary{background:var(--color-purple-600,#4a6a91);color:#fff;border:0;border-radius:6px;padding:8px 16px;font:500 14px/20px ui-sans-serif,system-ui,sans-serif;box-shadow:0 1px 0 rgb(45 47 51/.06),0 1px 2px rgb(45 47 51/.05);cursor:pointer;transition:background-color 150ms}.ds-btn-primary:hover{background:var(--color-purple-700,#3d5879)}.ds-btn-primary:focus-visible{outline:2px solid #5f7fa6;outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White hairline button for page-header actions.",
+      "html": "<button class=\"ds-btn-secondary\">Settings</button>",
+      "css": ".ds-btn-secondary{background:#fff;color:#3e3f43;border:1px solid #cfccc4;border-radius:6px;padding:8px 12px;font:500 14px/20px ui-sans-serif,system-ui,sans-serif;cursor:pointer}.ds-btn-secondary:hover{background:#f8f7f4}.ds-btn-secondary:focus-visible{outline:2px solid #5f7fa6;outline-offset:2px}"
+    },
+    {
+      "name": "Call to Action (landing)",
+      "kind": "button",
+      "refersTo": "button-cta",
+      "description": "The landing's one clay action. Never inside the app.",
+      "html": "<a class=\"ds-btn-cta\" href=\"#\">Start 3 free days<svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" width=\"18\" height=\"18\"><path d=\"M2 8h11M9 4l4 4-4 4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-btn-cta{display:inline-flex;align-items:center;gap:10px;background:#a8533c;color:#fff;border-radius:6px;padding:16px 24px;font:600 18px/1.2 Jost,ui-sans-serif,system-ui,sans-serif;text-decoration:none;transition:background-color 160ms ease-out}.ds-btn-cta:hover{background:#8a4332}.ds-btn-cta:focus-visible{outline:2px solid #4a6a91;outline-offset:3px}"
+    },
+    {
+      "name": "Sign out",
+      "kind": "button",
+      "description": "Muted grey; clay only on hover.",
+      "html": "<button class=\"ds-btn-signout\">Sign out</button>",
+      "css": ".ds-btn-signout{background:transparent;border:0;border-radius:8px;padding:8px 12px;color:#77756f;font:400 14px/20px ui-sans-serif,system-ui,sans-serif;cursor:pointer}.ds-btn-signout:hover{color:#a8533c;background:rgb(228 226 220/.6)}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "description": "Hairline field with route-blue focus.",
+      "html": "<input class=\"ds-input\" placeholder=\"Search events\">",
+      "css": ".ds-input{width:100%;border:1px solid #cfccc4;border-radius:6px;padding:8px 12px;background:#fff;color:#2d2f33;font:400 14px/20px ui-sans-serif,system-ui,sans-serif;caret-color:#4a6a91;box-shadow:0 1px 0 rgb(45 47 51/.06)}.ds-input:focus{outline:none;border-color:#5f7fa6;box-shadow:0 0 0 1px #5f7fa6}"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Active item on route-blue tint, others ink with grey hover.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item is-active\" href=\"#\">Dashboard</a><a class=\"ds-nav-item\" href=\"#\">Sources</a><a class=\"ds-nav-item\" href=\"#\">Channels</a></nav>",
+      "css": ".ds-nav{display:flex;flex-direction:column;gap:2px;width:224px;padding:16px;background:#f8f7f4;border-right:1px solid #e4e2dc}.ds-nav-item{border-radius:6px;padding:8px 12px;color:#3e3f43;text-decoration:none;font:400 14px/20px ui-sans-serif,system-ui,sans-serif}.ds-nav-item:hover{background:rgb(228 226 220/.6)}.ds-nav-item.is-active{background:rgb(224 231 240/.8);color:#324861;font-weight:500}.ds-nav-item:focus-visible{outline:2px solid #5f7fa6;outline-offset:2px}"
+    },
+    {
+      "name": "Score Chips",
+      "kind": "chip",
+      "refersTo": "score-chip-high",
+      "description": "Fit, not alarm: 80+ blue tint, 50-79 neutral, below muted. Jost tabular, no %.",
+      "html": "<span class=\"ds-score ds-score-high\">94</span> <span class=\"ds-score ds-score-mid\">67</span> <span class=\"ds-score ds-score-low\">31</span>",
+      "css": ".ds-score{display:inline-flex;min-width:2.5rem;justify-content:center;border-radius:4px;padding:2px 8px;font:600 16px/1.25 Jost,ui-sans-serif,sans-serif;font-variant-numeric:tabular-nums}.ds-score-high{background:#e0e7f0;color:#2a3b4f}.ds-score-mid{background:#e4e2dc;color:#2c2d31}.ds-score-low{background:#f1f0ec;color:#77756f}"
+    },
+    {
+      "name": "Status Badges",
+      "kind": "chip",
+      "refersTo": "badge-sent",
+      "description": "Sage = sent/published, ochre = draft/not sent.",
+      "html": "<span class=\"ds-badge ds-badge-sent\">Published</span> <span class=\"ds-badge ds-badge-pending\">Draft</span>",
+      "css": ".ds-badge{display:inline-block;border-radius:4px;padding:4px 8px;font:500 12px/16px ui-sans-serif,system-ui,sans-serif}.ds-badge-sent{background:#e1ebe3;color:#384e3e}.ds-badge-pending{background:#f5ebcc;color:#654c23}"
+    },
+    {
+      "name": "Audience List",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Signature: one row per audience, sage/ochre last-sent line, waiting count as a Jost numeral.",
+      "html": "<ul class=\"ds-aud\"><li><a href=\"#\"><div><span class=\"ds-aud-name\">Newsletter</span> <span class=\"ds-aud-lang\">EN</span><p class=\"ds-aud-meta\"><span class=\"ds-sent\">Last sent 3 days ago</span></p></div><div class=\"ds-aud-num\"><b>12</b><small>waiting</small></div></a></li><li><a href=\"#\"><div><span class=\"ds-aud-name\">Signal group</span> <span class=\"ds-aud-lang\">SK</span><p class=\"ds-aud-meta\"><span class=\"ds-pend\">Never sent</span></p></div><div class=\"ds-aud-num\"><b class=\"zero\">0</b><small>waiting</small></div></a></li></ul>",
+      "css": ".ds-aud{list-style:none;margin:0;padding:0;background:#fff;border:1px solid #e4e2dc;border-radius:6px;font-family:ui-sans-serif,system-ui,sans-serif}.ds-aud li+li{border-top:1px solid #e4e2dc}.ds-aud a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 24px;padding:16px 20px;text-decoration:none;color:#2d2f33}.ds-aud a:hover{background:#f8f7f4}.ds-aud a:hover .ds-aud-name{color:#3d5879}.ds-aud-name{font:500 16px/24px Jost,ui-sans-serif,sans-serif}.ds-aud-lang{border-radius:4px;padding:1px 6px;font-size:11px;font-weight:500;color:#77756f;background:#f1f0ec}.ds-aud-meta{margin:2px 0 0;font-size:14px;color:#77756f}.ds-sent{color:#44604b}.ds-pend{color:#7a5d26}.ds-aud-num{text-align:right}.ds-aud-num b{display:block;font:600 24px/1 Jost,ui-sans-serif,sans-serif;font-variant-numeric:tabular-nums}.ds-aud-num b.zero{color:#cfccc4}.ds-aud-num small{display:block;margin-top:4px;font-size:12px;color:#77756f}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Soft Sutnar",
+    "overview": "**Creative North Star: \"Soft Sutnar\"**\n\nRouting made visible, quietly. Lievik shows one relation: this post fits these audiences, and this one already got it. The world is warm paper and graphite ink with a handful of muted routing colours, each of which has exactly one job. Everything that is not doing a job stays neutral. It borrows Ladislav Sutnar's habit of making structure legible with flat colour and thin lines, softened: low contrast, no hard black, no neon.\n\nThere are two modes. **Persuade** is the landing page (`app/views/pages/landing.html.erb`): Jost throughout, a large headline, one clay call to action, and a routing figure (a post, three thin arrows, three audience bars carrying a score and a sent/not-yet state) that draws once on load. **Operate** is the signed-in app: dense, calm, system UI for body text, Jost only for headings and numerals, route blue for every working action. Light and dark are both first-class; dark is soft graphite, never pure black.\n\nThe views are written in stock Tailwind colour names. Instead of renaming classes, `app/assets/stylesheets/application.tailwind.css` redefines the scales inside `@theme`, so the class names are aliases for the world's colours.",
+    "keyCharacteristics": [
+      "Warm paper ground, graphite ink, hairline rules; flat surfaces.",
+      "Four muted routing colours, one job each: route blue, sage, ochre, clay.",
+      "Jost for display, headings and score numerals; system UI for dense app text.",
+      "Scores are big tabular numerals with no % sign.",
+      "Shadows are 1px lifts, never glows."
+    ],
+    "rules": [
+      {
+        "name": "The Aliased Scale Rule",
+        "body": "`purple-*` in a view is route blue, on purpose. Do not \"fix\" it, and do not add hues outside the remapped scales (gray, purple/blue/indigo, green/emerald, yellow/amber, red/orange/rose/pink). Arbitrary hex values in views are off-system.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Job Rule",
+        "body": "Sage means sent, ochre means not sent yet, clay means the landing's primary action or an error/danger, route blue means you can go or act here. A fill never borrows a status colour for decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Quiet Operate Rule",
+        "body": "App primary buttons are route blue, not clay. Clay on every working screen was too loud; it stays reserved for the landing CTA and danger. Sign out is muted grey and turns clay only on hover.",
+        "section": "colors"
+      },
+      {
+        "name": "The Numeral Rule",
+        "body": "Scores and counts are Jost tabular numerals with no % sign. Strong numbers are ink; zero counts recede to `gray-300` / `dark:gray-600`.",
+        "section": "typography"
+      },
+      {
+        "name": "The 1px Lift Rule",
+        "body": "Shadows are 1px lifts only, never glows or decoration. Use `shadow-sm` or `shadow`; do not reach for `shadow-lg`/`shadow-xl`, which the theme does not remap.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** write colours with the existing Tailwind names: `purple-*` for route blue, `green-*` for sent, `yellow-*` for not sent / waiting, `red-*` for errors and danger, `gray-*` for everything else.",
+      "**Do** make app primary buttons route blue (`bg-purple-600 hover:bg-purple-700`), and keep clay for the landing CTA and danger.",
+      "**Do** show scores as Jost tabular numerals (`font-display tabular`) with no % sign, styled by `relevance_score_class`.",
+      "**Do** stack page headers below `sm` (`flex-col sm:flex-row`) and let meta and action rows `flex-wrap`.",
+      "**Do** design light and dark together; use the theme colours `#f3f2ee` (light) and `#1c1d1f` (dark) in meta tags and the manifest.",
+      "**Do** gate any motion on `prefers-reduced-motion` and show the end state without it."
+    ],
+    "donts": [
+      "**Don't** introduce hues outside the remapped scales, or arbitrary hex values in views.",
+      "**Don't** use eyebrow or kicker labels above headings.",
+      "**Don't** use side-stripe borders (`border-l-4` accents) on cards, rows or alerts.",
+      "**Don't** use decorative shadows; `shadow-lg`/`shadow-xl` and glows are off-system.",
+      "**Don't** fill a surface with sage, ochre or clay unless it states sent, waiting or error.",
+      "**Don't** add gradients, neon, or card grids of features."
+    ]
+  }
+}

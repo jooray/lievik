@@ -8,7 +8,7 @@ RSpec.describe "Landing page", type: :request do
       get root_path
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Nostr-first content curation")
+      expect(response.body).to include("I built Lievik for myself.")
       # Launch button points at the auth entry point
       expect(response.body).to include('href="/auth/nostr"')
     end
@@ -58,7 +58,7 @@ RSpec.describe "Landing page", type: :request do
     let(:iphone_ua) { "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1" }
 
     def install_section
-      response.body[/<section class="how install[^>]*>.*?<\/section>/m]
+      response.body[/<section class="block install[^>]*>.*?<\/section>/m]
     end
 
     it "puts the native app first with Zapstore as the main button, and the web app second" do

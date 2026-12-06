@@ -7,7 +7,7 @@
 <% own_apk = safe_external_url(ENV["ANDROID_DOWNLOAD_URL"]) %>
 <% links << [:download, t(".download"), own_apk] if own_apk && ApplicationHelper::ANDROID_APP_LINKS.values.exclude?(own_apk) %>
 <% primary = "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-purple-600 hover:bg-purple-700" %>
-<% secondary = "inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 text-sm font-medium rounded-md text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700" %>
+<% secondary = "inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 text-sm font-medium rounded-md text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700/50" %>
 <div id="android-app" class="border-t border-gray-200 dark:border-gray-700 pt-6 mt-6"<%= ' data-android-device="true"'.html_safe if android %>>
   <h2 class="text-lg font-medium text-gray-900 dark:text-white"><%= t(".title") %></h2>
   <p class="mt-1 text-sm text-gray-500 dark:text-gray-400"><%= t(".intro") %></p>

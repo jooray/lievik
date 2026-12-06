@@ -185,6 +185,16 @@ RSpec.describe "App API resources", type: :request do
       expect(json["error"]).to eq(I18n.t("channel_events.no_selection"))
     end
 
+    it "reports when each channel last had something sent" do
+      api_get "/api/v1/channels", token
+      expect(json["channels"].find { |c| c["id"] == channel.id }["last_sent_at"]).to be_nil
+
+      used_at = Time.zone.parse("2026-11-12 10:00")
+      ChannelEvent.find_by(event: mid).update!(used: true, used_at: used_at)
+      api_get "/api/v1/channels", token
+      expect(Time.zone.parse(json["channels"].find { |c| c["id"] == channel.id }["last_sent_at"])).to eq(used_at)
+    end
+
     it "pages with meta" do
       api_get "/api/v1/channels/#{channel.id}/events", token, params: { per: 1, page: 2 }
       expect(json["meta"]).to eq("page" => 2, "per" => 1, "total_pages" => 2, "total_count" => 2)

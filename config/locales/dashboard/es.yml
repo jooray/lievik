@@ -1,6 +1,8 @@
 es:
   dashboard:
     index:
+      your_channels: "Tus canales"
+      all_channels: "Todos los canales"
       title: "Panel"
       welcome_back: "Hola de nuevo, %{name}"
       rate_all_unrated: "Valorar todo lo pendiente"

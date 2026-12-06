@@ -1,6 +1,6 @@
 sk:
   auth:
-    sign_in_required: "Ak chcete pokračovať, prihláste sa."
+    sign_in_required: "Ak chceš pokračovať, prihlás sa."
   common:
     cancel: "Zrušiť"
     save: "Uložiť"

@@ -48,7 +48,7 @@ module Api
         }
       end
 
-      def channel(channel, pending_count: nil)
+      def channel(channel, pending_count: nil, last_sent_at: nil)
         {
           id: channel.id,
           name: channel.name,
@@ -63,6 +63,7 @@ module Api
             humanize_output: channel.humanize_output?
           },
           pending_count: pending_count,
+          last_sent_at: iso(last_sent_at),
           created_at: iso(channel.created_at),
           updated_at: iso(channel.updated_at)
         }

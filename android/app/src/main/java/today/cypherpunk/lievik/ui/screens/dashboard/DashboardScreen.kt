@@ -64,6 +64,7 @@ import today.cypherpunk.lievik.ui.components.ScreenScaffold
 import today.cypherpunk.lievik.ui.components.SectionCard
 import today.cypherpunk.lievik.ui.components.appViewModel
 import today.cypherpunk.lievik.ui.nav.Routes
+import today.cypherpunk.lievik.ui.screens.channels.ChannelRow
 import today.cypherpunk.lievik.util.Times
 
 /**
@@ -109,6 +110,11 @@ class DashboardViewModel(private val container: AppContainer) : ViewModel() {
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
     val sourceCount = container.dao.sources().map { rows -> rows.count { it.sourceType != "manual" } }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
     val channelCount = container.dao.channels().map { it.size }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
+    /** The dashboard opens on the audiences, as on the web: what waits for each and when it last got something. */
+    val channelList = container.dao.channels().map { rows -> rows.map { it.toModel() } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+    val lastSent = container.dao.channelLastSent().map { rows -> rows.associate { it.channelId to it.lastSentAt } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
     val eventCount = container.dao.eventCount().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
 
     init { refresh() }
@@ -149,6 +155,8 @@ fun DashboardScreen(nav: NavController) {
     val sources by vm.sourceCount.collectAsState()
     val channels by vm.channelCount.collectAsState()
     val events by vm.eventCount.collectAsState()
+    val channelList by vm.channelList.collectAsState()
+    val lastSent by vm.lastSent.collectAsState()
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { vm.poller.start(vm.viewModelScope) }
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { vm.poller.stop() }
@@ -171,16 +179,15 @@ fun DashboardScreen(nav: NavController) {
                     }
                 }
                 item { BillingBanner(onOpenBilling = { nav.navigate(Routes.BILLING) }) }
-                item {
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp), maxItemsInEachRow = 2) {
-                        StatCard(stringResource(R.string.dashboard_sources), Times.number(sourceTotal), Modifier.weight(1f)) { nav.navigate(Routes.SOURCES) }
-                        StatCard(stringResource(R.string.dashboard_channels), Times.number(channelTotal), Modifier.weight(1f)) { nav.navigate(Routes.CHANNELS) }
-                        StatCard(stringResource(R.string.dashboard_events), Times.number(maxOf(stats.events, events)), Modifier.weight(1f)) { nav.navigate(Routes.EVENTS) }
-                        StatCard(
-                            stringResource(R.string.dashboard_ask_content),
-                            stringResource(R.string.dashboard_indexed, Times.number(stats.embedded), Times.number(stats.events)),
-                            Modifier.weight(1f),
-                        ) { nav.navigate(Routes.ASK) }
+                if (channelList.isNotEmpty()) {
+                    item {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(stringResource(R.string.dashboard_your_channels), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                            TextButton(onClick = { nav.navigate(Routes.CHANNELS) }) { Text(stringResource(R.string.dashboard_all_channels)) }
+                        }
+                    }
+                    items(channelList, key = { "channel-${it.id}" }) { channel ->
+                        ChannelRow(channel, lastSent[channel.id]) { nav.navigate(Routes.channel(channel.id)) }
                     }
                 }
                 if (jobs.isNotEmpty()) {
@@ -237,20 +244,6 @@ fun DashboardScreen(nav: NavController) {
                     EventCard(event, showTopChannels = true, onOpen = { nav.navigate(Routes.event(event.id)) })
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun StatCard(label: String, value: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Card(
-        modifier = modifier.widthIn(min = 140.dp).heightIn(min = 88.dp).clickable(onClick = onClick),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(1.dp),
-    ) {
-        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(value, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
         }
     }
 }

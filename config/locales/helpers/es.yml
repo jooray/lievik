@@ -7,7 +7,8 @@ es:
     event_types:
       original: "Original"
       reply: "Respuesta"
-      repost: "Repost"
+      repost: "Republicación"
+      long_form: "Artículo"
     source_label:
       unknown: "Fuente desconocida"
       manual: "Entradas manuales"

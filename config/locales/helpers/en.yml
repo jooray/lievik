@@ -8,6 +8,7 @@ en:
       original: "Original"
       reply: "Reply"
       repost: "Repost"
+      long_form: "Article"
     source_label:
       unknown: "Unknown source"
       manual: "Manual entries"

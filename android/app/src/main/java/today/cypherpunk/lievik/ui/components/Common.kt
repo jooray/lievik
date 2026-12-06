@@ -57,6 +57,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
@@ -203,7 +204,7 @@ fun SectionCard(
     subtitle: String? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Card(modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), elevation = CardDefaults.cardElevation(1.dp)) {
+    Card(modifier.fillMaxWidth(), colors = today.cypherpunk.lievik.ui.theme.flatCardColors(), border = today.cypherpunk.lievik.ui.theme.flatCardBorder(), elevation = CardDefaults.cardElevation(0.dp)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (title != null) Text(title, style = MaterialTheme.typography.titleMedium)
             if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -237,27 +238,28 @@ fun ConfirmDialog(
     )
 }
 
-/** The web's relevance chip: "87%" in purple. */
+/** The web's score chip: the number in Jost, tinted by how well the post fits. */
 @Composable
 fun RelevanceChip(score: Int?, modifier: Modifier = Modifier) {
     if (score == null) return
     val (bg, fg) = relevanceColors(score)
     val description = stringResource(R.string.relevance_description, score)
-    Surface(color = bg, shape = RoundedCornerShape(6.dp), modifier = modifier.semantics { contentDescription = description }) {
+    Surface(color = bg, shape = RoundedCornerShape(4.dp), modifier = modifier.semantics { contentDescription = description }) {
         Text(
-            stringResource(R.string.percent, score),
+            score.toString(),
             color = fg,
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+            fontFamily = today.cypherpunk.lievik.ui.theme.Jost,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 15.sp,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
         )
     }
 }
 
 @Composable
 fun Tag(text: String, modifier: Modifier = Modifier) {
-    Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = RoundedCornerShape(6.dp), modifier = modifier) {
-        Text(text, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp))
+    Surface(color = MaterialTheme.colorScheme.surfaceVariant, contentColor = MaterialTheme.colorScheme.onSurfaceVariant, shape = RoundedCornerShape(4.dp), modifier = modifier) {
+        Text(text, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
     }
 }
 

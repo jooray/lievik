@@ -23,7 +23,7 @@ es:
       fr: "Francés"
     index:
       title: "Canales"
-      subtitle: "Dónde difundes el contenido que seleccionas"
+      subtitle: "Los grupos a los que escribes y lo que espera a cada uno."
       create_with_ai: "Crear con IA"
       create_channel: "Crear canal"
       empty_title: "Aún no hay canales"
@@ -32,6 +32,9 @@ es:
         one: "%{count} pendiente"
         other: "%{count} pendientes"
       view: "Ver"
+      last_sent: "último envío %{date}"
+      never_sent: "aún no enviaste nada"
+      waiting: "en espera"
     new:
       title: "Crear canal"
       subtitle: "Configura un nuevo canal de marketing"

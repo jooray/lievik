@@ -16,15 +16,35 @@ export default class extends Controller {
     this.checkNip07Extension()
     this.watchForegroundReturn()
     this.startPolling()
+    // A full page unload (tab closed, address typed) does not disconnect
+    // Stimulus, so catch it here. `persisted` means the page went into the
+    // back/forward cache and may come back, so leave the login pending then.
+    this.pagehideHandler = (event) => { if (!event.persisted) this.cancelPendingLogin() }
+    window.addEventListener("pagehide", this.pagehideHandler)
   }
 
   disconnect() {
+    window.removeEventListener("pagehide", this.pagehideHandler)
+    // Turbo navigated away from the login page: the pending login is abandoned.
+    this.cancelPendingLogin()
     this.stopPolling()
     if (this.nip07Timer) clearInterval(this.nip07Timer)
     if (this.staleTimer) clearTimeout(this.staleTimer)
     if (this.visibilityHandler) {
       document.removeEventListener("visibilitychange", this.visibilityHandler)
     }
+  }
+
+  // Tell the server the user left without signing in, so the relay listener
+  // stops now rather than at the end of the approval window. Not sent once a
+  // login succeeded (signedIn) - the callback consumes the session itself.
+  cancelPendingLogin() {
+    if (this.cancelSent || this.signedIn) return
+    this.cancelSent = true
+    const token = document.querySelector('meta[name="csrf-token"]')?.content
+    const body = new FormData()
+    if (token) body.append("authenticity_token", token)
+    navigator.sendBeacon?.("/auth/nostr/cancel", body)
   }
 
   // Extensions inject window.nostr asynchronously, so a single check on connect

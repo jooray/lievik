@@ -2,21 +2,21 @@ sk:
   sources:
     index:
       title: "Zdroje"
-      subtitle: "Nostr účty a RSS feedy, z ktorých vyberáte obsah"
+      subtitle: "Nostr účty a RSS feedy, z ktorých vyberáš obsah"
       refresh_all: "Obnoviť všetky"
       add_source: "Pridať zdroj"
       empty_title: "Žiadne zdroje"
-      empty_hint: "Začnite tým, že pridáte Nostr účet, ktorý chcete sledovať."
+      empty_hint: "Začni tým, že pridáš Nostr účet, ktorý chceš sledovať."
       distance: "Vzdialenosť: %{distance}"
       events:
         one: "%{count} príspevok"
         few: "%{count} príspevky"
         other: "%{count} príspevkov"
-      click_to_copy: "Kliknutím skopírujete"
+      click_to_copy: "Kliknutím skopíruješ"
       view_profile: "Zobraziť profil"
     new:
       title: "Pridať zdroj"
-      subtitle: "Pridajte Nostr účet, z ktorého chcete vyberať obsah"
+      subtitle: "Pridaj Nostr účet, z ktorého chceš vyberať obsah"
     edit:
       title: "Upraviť zdroj"
       danger_zone: "Nebezpečná zóna"
@@ -31,10 +31,6 @@ sk:
       distance: "vzdialenosť %{distance}"
       events: "Príspevky"
       ago: "pred %{time}"
-      event_types:
-        original: "Pôvodný"
-        reply: "Odpoveď"
-        repost: "Repost"
       view_details: "Zobraziť detail"
       empty: "Z tohto zdroja zatiaľ nie sú žiadne príspevky."
     form:
@@ -47,10 +43,10 @@ sk:
         nostr: "Nostr účet"
         rss: "RSS feed"
       name_placeholder: "Názov na zobrazenie (nepovinné)"
-      name_hint: "Ak pole necháte prázdne, doplní sa z profilu alebo feedu"
+      name_hint: "Ak pole necháš prázdne, doplní sa z profilu alebo feedu"
       description_placeholder: "Aký obsah z tohto zdroja chodí…"
       distance: "Vzdialenosť relevancie (0–10)"
-      distance_hint: "0 = váš vlastný obsah (najrelevantnejší), 10 = vzdialený kontakt (najmenej relevantný)"
+      distance_hint: "0 = tvoj vlastný obsah (najrelevantnejší), 10 = vzdialený kontakt (najmenej relevantný)"
       import_settings: "Nastavenia importu"
       include_replies: "Vrátane odpovedí"
       include_reposts: "Vrátane repostov"
@@ -59,26 +55,26 @@ sk:
       create: "Pridať zdroj"
       update: "Uložiť zdroj"
     create:
-      importing: "Zdroj je pridaný. Posledné príspevky sa importujú na pozadí, priebeh nájdete v Aktivite."
+      importing: "Zdroj je pridaný. Posledné príspevky sa importujú na pozadí, priebeh nájdeš v Aktivite."
       notice: "Zdroj je pridaný"
     update:
       notice: "Zdroj je uložený"
     destroy:
       notice: "Zdroj je zmazaný"
     refresh:
-      notice: "Zdroj %{name} sa obnovuje na pozadí. Priebeh nájdete v Aktivite."
-      notice_unnamed: "Zdroj sa obnovuje na pozadí. Priebeh nájdete v Aktivite."
+      notice: "Zdroj %{name} sa obnovuje na pozadí. Priebeh nájdeš v Aktivite."
+      notice_unnamed: "Zdroj sa obnovuje na pozadí. Priebeh nájdeš v Aktivite."
       unsupported: "Tento typ zdroja sa nedá obnoviť"
     refresh_all:
       notice:
-        one: "Na pozadí sa obnovuje %{count} zdroj. Priebeh nájdete v Aktivite."
-        few: "Na pozadí sa obnovujú %{count} zdroje. Priebeh nájdete v Aktivite."
-        other: "Na pozadí sa obnovuje %{count} zdrojov. Priebeh nájdete v Aktivite."
+        one: "Na pozadí sa obnovuje %{count} zdroj. Priebeh nájdeš v Aktivite."
+        few: "Na pozadí sa obnovujú %{count} zdroje. Priebeh nájdeš v Aktivite."
+        other: "Na pozadí sa obnovuje %{count} zdrojov. Priebeh nájdeš v Aktivite."
   js:
     source_form:
       nostr_label: "Verejný kľúč Nostr (npub)"
       rss_label: "URL feedu"
-      nostr_hint: "Zadajte npub alebo verejný kľúč účtu v hex formáte"
-      rss_hint: "Zadajte URL RSS alebo Atom feedu"
+      nostr_hint: "Zadaj npub alebo verejný kľúč účtu v hex formáte"
+      rss_hint: "Zadaj URL RSS alebo Atom feedu"
     clipboard:
       copy_failed: "Kopírovanie zlyhalo"

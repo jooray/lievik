@@ -1,6 +1,6 @@
 cs:
   auth:
-    sign_in_required: "Pro pokračování se přihlaste"
+    sign_in_required: "Pro pokračování se přihlas"
   common:
     cancel: "Zrušit"
     save: "Uložit"

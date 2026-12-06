@@ -1,12 +1,12 @@
 <div class="max-w-2xl mx-auto">
   <div class="mb-6">
-    <h1 class="text-2xl font-bold text-gray-900 dark:text-white"><%= t(".title") %></h1>
+    <h1 class="text-3xl font-semibold text-gray-900 dark:text-white"><%= t(".title") %></h1>
     <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
       <%= t(".subtitle") %>
     </p>
   </div>
 
-  <%= form_with model: @event, url: manual_events_path, class: "space-y-6 bg-white dark:bg-gray-800 shadow rounded-lg p-6" do |form| %>
+  <%= form_with model: @event, url: manual_events_path, class: "space-y-6 bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700/70 p-6" do |form| %>
     <% if @event.errors.any? %>
       <div class="rounded-md bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 p-4">
         <div class="flex items-start gap-3">

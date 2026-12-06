@@ -184,7 +184,7 @@
     <string name="channel_attr_description">Description</string>
     <string name="channel_attr_language">Language</string>
     <string name="channels_title">Channels</string>
-    <string name="channels_subtitle">Marketing outputs for curated content</string>
+    <string name="channels_subtitle">The groups you write to, and what is waiting for each.</string>
     <string name="channels_create_with_ai">Create with AI</string>
     <string name="channels_create_channel">Create Channel</string>
     <string name="channels_empty_title">No channels</string>
@@ -193,6 +193,11 @@
         <item quantity="one">%1$d pending</item>
         <item quantity="other">%1$d pending</item>
     </plurals>
+    <string name="dashboard_your_channels">Your channels</string>
+    <string name="dashboard_all_channels">All channels</string>
+    <string name="channels_last_sent">last sent %1$s</string>
+    <string name="channels_never_sent">nothing sent yet</string>
+    <string name="channels_waiting">waiting</string>
     <string name="channel_new_title">Create Channel</string>
     <string name="channel_new_subtitle">Set up a new marketing channel</string>
     <string name="channel_edit_title">Edit Channel</string>
@@ -426,7 +431,7 @@
     <string name="rag_example_topics">What are the main topics discussed recently?</string>
     <string name="rag_example_summary">Summarize discussions about [topic]</string>
     <string name="rag_example_person">What did [person] say about [topic]?</string>
-    <string name="rag_placeholder">Ask a question...</string>
+    <string name="rag_placeholder">Ask a question…</string>
     <string name="rag_question_required">Please enter a question</string>
     <string name="rag_thinking">Thinking...</string>
     <string name="rag_sources">Sources</string>

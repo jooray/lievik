@@ -14,6 +14,7 @@ default: &default
     # relay.nsec.app (the canonical bunker relay) is omitted while it returns 502;
     # re-add it once it recovers.
     auth_relays:
+      - wss://nostr.cypherpunk.today
       - wss://nos.lol
       - wss://relay.primal.net
       - wss://nostr.mom

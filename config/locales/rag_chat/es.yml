@@ -22,6 +22,7 @@ es:
       example_summary: "Resume las conversaciones sobre [tema]"
       example_person: "¿Qué dijo [persona] sobre [tema]?"
       placeholder: "Haz una pregunta…"
+      send: "Enviar"
   js:
     rag_chat:
       thinking: "Pensando…"

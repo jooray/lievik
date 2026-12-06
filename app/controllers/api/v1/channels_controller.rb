@@ -9,7 +9,8 @@ module Api
       def index
         channels = current_user.channels.order(:name).to_a
         pending = Channels::PendingCounts.for(channels)
-        render json: { channels: channels.map { |c| Serializers.channel(c, pending_count: pending[c.id] || 0) } }
+        last_sent = Channels::LastSent.for(channels)
+        render json: { channels: channels.map { |c| Serializers.channel(c, pending_count: pending[c.id] || 0, last_sent_at: last_sent[c.id]) } }
       end
 
       def show
@@ -25,7 +26,7 @@ module Api
       # The defaults the web's new-channel form starts from.
       def new
         channel = current_user.channels.build(prompt: Channel.default_prompt_template, content_style: current_user.default_content_style)
-        render json: { channel: Serializers.channel(channel).except(:id, :pending_count, :created_at, :updated_at) }
+        render json: { channel: Serializers.channel(channel).except(:id, :pending_count, :last_sent_at, :created_at, :updated_at) }
       end
 
       def create

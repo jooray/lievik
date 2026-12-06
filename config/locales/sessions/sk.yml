@@ -1,54 +1,54 @@
 sk:
   sessions:
     new:
-      subtitle: "Prihláste sa svojou Nostr identitou"
+      subtitle: "Prihlás sa svojou Nostr identitou"
       extension_heading: "Rozšírenie prehliadača"
       extension_button: "Pokračovať cez rozšírenie"
       signer_heading: "Aplikácia na podpisovanie"
       open_in_signer: "Otvoriť v podpisovači"
       signer_hint: "Amber, Amethyst alebo iný podpisovač v tomto zariadení"
-      scan_hint: "Naskenujte podpisovačom v inom zariadení"
+      scan_hint: "Naskenuj podpisovačom v inom zariadení"
       copy: "Kopírovať"
       bunker_heading: "Vložiť bunker odkaz"
-      bunker_hint: "V podpisovači vytvorte spojenie a vložte sem odkaz, ktorý vám dá."
+      bunker_hint: "V podpisovači vytvor spojenie a vlož sem odkaz, ktorý ti dá."
       bunker_label: "Bunker odkaz"
       connect: "Pripojiť"
       waiting: "Čaká sa na podpisovač…"
-      stale_notice: "Schválenie neprišlo? Počas schvaľovania nechajte túto kartu otvorenú alebo začnite znova s novým kódom."
+      stale_notice: "Schválenie neprišlo? Počas schvaľovania nechaj túto kartu otvorenú alebo začni znova s novým kódom."
       new_code: "Získať nový kód"
-      auth_challenge: "Podpisovač chce, aby ste to schválili v jeho vlastnom okne."
+      auth_challenge: "Podpisovač žiada schválenie vo svojom vlastnom okne."
       open_approval: "Otvoriť stránku na schválenie"
       expired: "Platnosť kódu z bezpečnostných dôvodov vypršala."
-      no_account: "Účet nepotrebujete. Vaša identita je váš Nostr kľúč."
+      no_account: "Účet nepotrebuješ. Tvoja identita je tvoj Nostr kľúč."
     unavailable:
       try_again: "Skúsiť znova"
     unavailable_reasons:
       busy:
         title: "Prihlasovanie je práve vyťažené"
-        message: "Naraz sa prihlasuje priveľa ľudí. Počkajte pár sekúnd a skúste to znova."
+        message: "Naraz sa prihlasuje priveľa ľudí. Počkaj pár sekúnd a skús to znova."
       rate_limited:
-        title: "Trochu spomaľte"
-        message: "V krátkom čase ste si vypýtali niekoľko prihlasovacích kódov. Počkajte asi minútu a skúste to znova."
+        title: "Trochu spomaľ"
+        message: "Za krátky čas prišlo priveľa žiadostí o prihlasovací kód. Počkaj asi minútu a skús to znova."
     bunker:
       invalid_link: "Toto nevyzerá ako použiteľný bunker odkaz. Mal by začínať na bunker:// a obsahovať aspoň jeden relay."
-      failed: "Spojenie sa nepodarilo nadviazať. Skúste to znova."
+      failed: "Spojenie sa nepodarilo nadviazať. Skús to znova."
     refresh_profile:
-      notice: "Váš profil sa na pozadí načítava z relayov. O chvíľu stránku obnovte."
+      notice: "Tvoj profil sa na pozadí načítava z relayov. O chvíľu stránku obnov."
     callback:
       failed: "Prihlásenie zlyhalo: dôkaz je neplatný alebo mu vypršala platnosť."
-      welcome: "Vitajte, %{name}!"
+      welcome: "Vitaj, %{name}!"
     destroy:
-      notice: "Boli ste odhlásení."
+      notice: "Odhlásili sme ťa."
   js:
     nostr_login:
-      paste_bunker_first: "Najprv vložte bunker odkaz z podpisovača."
+      paste_bunker_first: "Najprv vlož bunker odkaz z podpisovača."
       connecting: "Pripája sa…"
       bunker_unusable: "Tento bunker odkaz sa nedá použiť."
       waiting_approval: "Čaká sa na schválenie v podpisovači…"
-      server_unreachable: "Server je nedostupný. Skontrolujte pripojenie a skúste to znova."
-      no_extension: "Nenašlo sa žiadne rozšírenie NIP-07. Nainštalujte si nos2x, Alby alebo iné Nostr rozšírenie."
+      server_unreachable: "Server je nedostupný. Skontroluj pripojenie a skús to znova."
+      no_extension: "Nenašlo sa žiadne rozšírenie NIP-07. Nainštaluj si nos2x, Alby alebo iné Nostr rozšírenie."
       no_pubkey: "Z rozšírenia sa nepodarilo získať verejný kľúč."
       extension_error: "Chyba rozšírenia: %{message}"
       unknown_error: "neznáma chyba"
-      lost_connection: "Spojenie so serverom sa prerušilo. Obnovte stránku a skúste to znova."
+      lost_connection: "Spojenie so serverom sa prerušilo. Obnov stránku a skús to znova."
       extension_button: "Pokračovať cez rozšírenie"

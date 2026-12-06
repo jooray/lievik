@@ -1,6 +1,6 @@
 cs:
   channel_events:
-    no_selection: "Nevybrali jste žádné příspěvky"
+    no_selection: "Nejsou vybrané žádné příspěvky"
     bulk_mark_used:
       notice:
         one: "%{count} příspěvek byl označen jako použitý."

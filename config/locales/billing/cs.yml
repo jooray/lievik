@@ -5,33 +5,33 @@ cs:
     start_trial: Spustit zkušební období zdarma
     denied: Na načítání a hodnocení příspěvků potřebuje Lievik zkušební období nebo zaplacený čas.
     paywall: Funkce s AI potřebují zkušební období nebo zaplacený čas.
-    daily_cap: Dosáhli jste dnešního limitu pro tuto funkci. Obnoví se o půlnoci UTC.
-    unavailable: Platební systém neodpovídá, proto je tohle pozastavené. Zkuste to za minutu.
-    source_saved_paused: Zdroj je uložený. Lievik ho začne načítat, jakmile začne vaše zkušební období nebo zaplacený čas.
-    mcp_payment_required: Lievik na tohle potřebuje zkušební období nebo zaplacený čas. V Lieviku otevřete Platby a spusťte zkušební období zdarma nebo zaplaťte.
-    paid: Zaplaceno. Lievik máte aktivní do %{date}.
-    trial_started: Zkušební období vám běží do %{date}. Lievik právě načítá vaše zdroje.
+    daily_cap: Dnešní limit pro tuto funkci je vyčerpaný. Obnoví se o půlnoci UTC.
+    unavailable: Platební systém neodpovídá, proto je tohle pozastavené. Zkus to za minutu.
+    source_saved_paused: Zdroj je uložený. Lievik ho začne načítat, jakmile začne tvoje zkušební období nebo zaplacený čas.
+    mcp_payment_required: Lievik na tohle potřebuje zkušební období nebo zaplacený čas. V Lieviku otevři Platby a spusť zkušební období zdarma nebo zaplať.
+    paid: Zaplaceno. Lievik máš aktivní do %{date}.
+    trial_started: Zkušební období ti běží do %{date}. Lievik právě načítá tvoje zdroje.
     banner:
-      none: Lievik zatím nic nenačítá ani nehodnotí. Třídenní zkušební období zdarma začne, když přidáte nebo obnovíte zdroj, ohodnotíte příspěvky nebo použijete AI. Nebo hned tímto tlačítkem.
+      none: Lievik zatím nic nenačítá ani nehodnotí. Třídenní zkušební období zdarma začne, když přidáš nebo obnovíš zdroj, ohodnotíš příspěvky nebo použiješ AI. Nebo hned tímto tlačítkem.
       trial: Zkušební období zdarma do %{date}.
-      expired: Přístup skončil %{date}, Lievik proto přestal načítat a hodnotit. Vaše data tu zůstávají.
+      expired: Přístup skončil %{date}, Lievik proto přestal načítat a hodnotit. Tvoje data tu zůstávají.
       plans: Plány a platba
     errors:
       unknown_plan: Takový plán neexistuje.
-      sats_range: Zadejte %{min} až %{max} satů.
-      unavailable: Fakturu teď nešlo vytvořit. Zkuste to za minutu.
+      sats_range: Zadej %{min} až %{max} satů.
+      unavailable: Fakturu teď nešlo vytvořit. Zkus to za minutu.
     show:
       title: Platby
-      intro: Lievik načítá vaše zdroje, hodnotí příspěvky a odpovídá s AI, dokud máte zkušební období nebo zaplacený čas. Platí se předem v satech, takže není co rušit. I bez toho se přihlásíte a všechno, co už v Lieviku je, můžete používat.
+      intro: Lievik načítá tvoje zdroje, hodnotí příspěvky a odpovídá s AI, dokud máš zkušební období nebo zaplacený čas. Platí se předem v satech, takže není co rušit. I bez toho se přihlásíš a všechno, co už v Lieviku je, můžeš používat.
       status:
-        title: Váš přístup
+        title: Tvůj přístup
         active: Zaplaceno do %{date}.
         trial: Zkušební období zdarma do %{date}.
-        expired: Přístup skončil %{date}. Pokračovat můžete platbou níže.
-        none: Třídenní zkušební období zdarma jste ještě nespustili.
-        unknown: Platební systém je teď nedostupný. Zkuste to za minutu.
-        other: "%{product} máte aktivní do %{date}."
-        npub: 'Platby jsou vázané na váš přihlašovací klíč: %{npub}'
+        expired: Přístup skončil %{date}. Pokračovat můžeš platbou níže.
+        none: Třídenní zkušební období zdarma ještě nezačalo.
+        unknown: Platební systém je teď nedostupný. Zkus to za minutu.
+        other: "%{product} máš aktivní do %{date}."
+        npub: 'Platby jsou vázané na tvůj přihlašovací klíč: %{npub}'
       products:
         nalgorithm: nalgorithm
         emanator_ai: Emanator AI
@@ -39,20 +39,20 @@ cs:
       plans:
         price: "%{sats} satů / %{days} dní"
         pay: Zaplatit %{sats} satů
-        unavailable: Ceny teď nejde načíst, platební systém neodpovídá. Zkuste to za minutu.
+        unavailable: Ceny teď nejde načíst, platební systém neodpovídá. Zkus to za minutu.
         lievik:
           name: Lievik
-          covers: Načítání a hodnocení vašich zdrojů, chat s AI nad vaším obsahem a příspěvky psané s AI.
+          covers: Načítání a hodnocení tvých zdrojů, chat s AI nad tvým obsahem a příspěvky psané s AI.
         all_access:
           name: Všechny aplikace
           covers: Lievik, hostovaný nalgorithm (seřazený feed a hlasové přehledy) a psaní s AI v Emanatoru. Zvlášť stojí 35 000 satů.
       custom:
         title: Libovolná částka
-        help: Čas se připíše poměrně a přičte k tomu, co už máte. Minimum je %{min} satů, to stačí na %{days} dní Lieviku.
+        help: Čas se připíše poměrně a přičte k tomu, co už máš. Minimum je %{min} satů, to stačí na %{days} dní Lieviku.
         plan: Plán
         sats: Saty
         pay: Vytvořit fakturu
-      self_host_html: 'Lievik je open source. Když si ho spustíte sami s vlastním klíčem k AI, nic z toho se vás netýká: %{link}'
+      self_host_html: 'Lievik je open source. Když si ho spustíš na vlastním serveru s vlastním klíčem k AI, nic z toho se tě netýká: %{link}'
       terms: "Podmínky, vracení peněz a podpora"
       terms_url: "https://cypherpunk.today/cs/terms/"
   js:

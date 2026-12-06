@@ -174,7 +174,7 @@ RSpec.describe "Page rendering", type: :request do
         get channel_path(channel1)
 
         expect(response).to have_http_status(:ok)
-        expect(response.body).to include("90%")
+        expect(response.body).to match(/>\s*90\s*</)
       end
 
       it "renders the new channel form" do

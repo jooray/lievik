@@ -60,7 +60,7 @@ module Api
 
       def nostrconnect
         session_token = SecureRandom.hex(32)
-        connect = Nostr::LoginAdmission.start_connect do |data|
+        connect = Nostr::LoginAdmission.start_connect(app_url: request.base_url) do |data|
           NostrAuthSession.where(session_id: data[:session_id]).update_all(poll_token_digest: ApiToken.digest_for(session_token))
         end
         return render_busy if connect == :busy

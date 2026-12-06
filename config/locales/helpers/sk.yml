@@ -7,7 +7,8 @@ sk:
     event_types:
       original: "Pôvodný"
       reply: "Odpoveď"
-      repost: "Repost"
+      repost: "Zdieľanie"
+      long_form: "Článok"
     source_label:
       unknown: "Neznámy zdroj"
       manual: "Ručne pridané"

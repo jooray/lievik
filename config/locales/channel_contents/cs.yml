@@ -5,7 +5,7 @@ cs:
       published: "Publikováno"
     errors:
       no_source_events: "Nebyly nalezeny žádné zdrojové příspěvky"
-      instructions_required: "Zadejte pokyny pro AI."
+      instructions_required: "Zadej pokyny pro AI."
       nothing_to_refine: "Zatím není co doladit."
       unexpected: "Došlo k neočekávané chybě"
     create:
@@ -29,12 +29,12 @@ cs:
     editor_container:
       title_label: "Název"
       title_placeholder: "Název (nepovinný)"
-      editor_placeholder: "Napište obsah, nebo ho vygenerujte pomocí AI…"
-      content_placeholder: "Tady se zobrazí obsah vygenerovaný AI. Nebo začněte psát sami…"
+      editor_placeholder: "Napiš obsah, nebo ho vygeneruj pomocí AI…"
+      content_placeholder: "Tady se zobrazí obsah vygenerovaný AI. Nebo začni psát…"
       save_draft: "Uložit koncept"
     editor_streaming:
       generating: "Generuje se obsah…"
-      please_wait: "Počkejte, než AI připraví obsah"
+      please_wait: "Počkej, než AI připraví obsah"
       waiting: "Čeká se na odpověď…"
     generation_prompt_panel:
       heading: "Téma / zaměření"
@@ -54,19 +54,19 @@ cs:
       published_heading: "Publikovaný obsah"
       published_ago: "Publikováno před %{time}"
       empty: "Zatím tu není žádný vygenerovaný obsah."
-      empty_hint: "V zobrazení kanálu vyberte příspěvky a vytvořte z nich obsah."
+      empty_hint: "V zobrazení kanálu vyber příspěvky a vytvoř z nich obsah."
     new:
       heading: "Nový obsah"
       subtitle:
         one: "Vytvořit obsah z %{count} vybraného příspěvku"
         few: "Vytvořit obsah z %{count} vybraných příspěvků"
         other: "Vytvořit obsah z %{count} vybraných příspěvků"
-      no_events: "Nejsou vybrané žádné příspěvky. Vraťte se do kanálu a nejdřív nějaké vyberte."
+      no_events: "Nejsou vybrané žádné příspěvky. Vrať se do kanálu a nejdřív nějaké vyber."
       back_to_channel: "← Zpět na kanál"
       title_label: "Název"
       title_placeholder: "Název obsahu (nepovinný)"
       direction_label: "Téma / zaměření (nepovinné)"
-      direction_placeholder: "Např. „Toto číslo bude o mesh sítích, zapracujte to téma do textu“, „Zaměřte se na soukromí“, „Ať je to uvolněné a vtipné“…"
+      direction_placeholder: "Např. „Toto číslo bude o mesh sítích, zapracuj to téma do textu“, „Zaměř se na soukromí“, „Ať je to uvolněné a vtipné“…"
       direction_hint: "Nepovinné pokyny pro AI při generování obsahu."
       selected_events: "Vybrané zdrojové příspěvky (%{count})"
       submit: "Vytvořit koncept a otevřít editor"
@@ -78,8 +78,8 @@ cs:
       generate: "Vygenerovat pomocí AI"
       regenerate: "Vygenerovat znovu"
       ai_edit: "Úprava pomocí AI"
-      ai_edit_hint: "Napište AI, jak má obsah upravit"
-      refine_placeholder: "Např. „Zkraťte to“, „Přidejte výzvu k akci“, „Přeložte to do angličtiny“…"
+      ai_edit_hint: "Napiš AI, jak má obsah upravit"
+      refine_placeholder: "Např. „Zkrať to“, „Přidej výzvu k akci“, „Přelož to do angličtiny“…"
       apply_ai_edit: "Upravit pomocí AI"
       source_events: "Zdrojové příspěvky"
       events_used:
@@ -98,7 +98,7 @@ cs:
     show:
       default_title: "Publikovaný obsah"
       published_ago: "Publikováno před %{time}"
-      delete_confirm: "Opravdu chcete tento obsah smazat? Tuto akci nelze vrátit zpět."
+      delete_confirm: "Opravdu chceš tento obsah smazat? Tuto akci nelze vrátit zpět."
       content: "Obsah"
       copy_markdown: "Kopírovat Markdown"
       source_events: "Zdrojové příspěvky"
@@ -117,16 +117,16 @@ cs:
       instruction: "Pokyn: %{text}"
       refining: "Obsah se dolaďuje…"
       refinement_complete: "Doladění je hotové."
-      instructions_required: "Zadejte pokyny pro AI"
+      instructions_required: "Zadej pokyny pro AI"
       generic_error: "Došlo k chybě"
       error: "Chyba: %{message}"
-      connection_error: "Chyba připojení. Zkuste to znovu."
-      request_failed: "Požadavek selhal (%{status}). Zkuste to znovu."
-      connection_lost: "Spojení se přerušilo. Zkuste to znovu."
+      connection_error: "Chyba připojení. Zkus to znovu."
+      request_failed: "Požadavek selhal (%{status}). Zkus to znovu."
+      connection_lost: "Spojení se přerušilo. Zkus to znovu."
     content_editor:
       save_draft: "Uložit koncept"
       save_changes: "Uložit změny"
     template_selector:
       replace_confirm: "Nahradit aktuální obsah touto šablonou?"
     markdown_editor:
-      placeholder: "Sem napište obsah…"
+      placeholder: "Sem napiš obsah…"

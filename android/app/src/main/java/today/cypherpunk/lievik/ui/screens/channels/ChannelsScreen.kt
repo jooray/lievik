@@ -1,5 +1,14 @@
 package today.cypherpunk.lievik.ui.screens.channels
 
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import today.cypherpunk.lievik.util.Times
+import today.cypherpunk.lievik.ui.theme.Jost
+import today.cypherpunk.lievik.ui.theme.LievikColors
+import today.cypherpunk.lievik.ui.theme.flatCardColors
+import today.cypherpunk.lievik.ui.theme.flatCardBorder
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -55,6 +64,9 @@ import today.cypherpunk.lievik.ui.nav.Routes
 class ChannelsViewModel(private val container: AppContainer) : ViewModel() {
     val channels = container.dao.channels().map { rows -> rows.map { it.toModel() } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+    /** channel id → when something was last sent to it, as on the web's channel list */
+    val lastSent = container.dao.channelLastSent().map { rows -> rows.associate { it.channelId to it.lastSentAt } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
     val refreshing = MutableStateFlow(false)
 
     fun sync() = viewModelScope.launch {
@@ -70,6 +82,7 @@ fun ChannelsScreen(nav: NavController) {
     val vm = appViewModel { ChannelsViewModel(it) }
     val channels by vm.channels.collectAsState()
     val refreshing by vm.refreshing.collectAsState()
+    val lastSent by vm.lastSent.collectAsState()
     ScreenScaffold(
         title = stringResource(R.string.channels_title),
         actions = {
@@ -95,35 +108,50 @@ fun ChannelsScreen(nav: NavController) {
                 }
                 else -> LazyColumn(contentPadding = PaddingValues(16.dp, 8.dp, 16.dp, 96.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     item { Hint(stringResource(R.string.channels_subtitle)) }
-                    items(list, key = { it.id }) { channel -> ChannelRow(channel) { nav.navigate(Routes.channel(channel.id)) } }
+                    items(list, key = { it.id }) { channel -> ChannelRow(channel, lastSent[channel.id]) { nav.navigate(Routes.channel(channel.id)) } }
                 }
             }
         }
     }
 }
 
+/**
+ * One audience: what is waiting for it and when it last got something. Same row
+ * as the web's channel list (app/views/channels/_audience_list.html.erb).
+ */
 @Composable
-private fun ChannelRow(channel: Channel, onOpen: () -> Unit) {
+internal fun ChannelRow(channel: Channel, lastSentAt: String?, onOpen: () -> Unit) {
+    val status = LievikColors.status
     Card(
         Modifier.fillMaxWidth().clickable(onClick = onOpen),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(1.dp),
+        colors = flatCardColors(), border = flatCardBorder(),
+        elevation = CardDefaults.cardElevation(0.dp),
     ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(channel.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                channel.language?.let { Tag(it.uppercase()) }
-            }
-            channel.description?.takeIf { it.isNotBlank() }?.let {
-                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (channel.pendingCount > 0) {
-                    Badge(containerColor = MaterialTheme.colorScheme.primary) {
-                        Text(pluralStringResource(R.plurals.channels_pending, channel.pendingCount, channel.pendingCount), modifier = Modifier.padding(horizontal = 4.dp))
-                    }
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(channel.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    channel.language?.let { Tag(it.uppercase()) }
                 }
-                Tag(stringResource(R.string.channel_threshold, channel.settings.relevanceThreshold.toString()))
+                val sentText = lastSentAt?.let { stringResource(R.string.channels_last_sent, Times.relative(it)) }
+                Text(
+                    sentText ?: stringResource(R.string.channels_never_sent),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (sentText != null) status.sent else status.waiting,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+                channel.description?.takeIf { it.isNotBlank() }?.let {
+                    Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
+            }
+            Spacer(Modifier.width(16.dp))
+            Column(horizontalAlignment = Alignment.End) {
+                Text(
+                    Times.number(channel.pendingCount),
+                    fontFamily = Jost, fontWeight = FontWeight.SemiBold, fontSize = 26.sp, lineHeight = 26.sp,
+                    color = if (channel.pendingCount > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline,
+                )
+                Text(stringResource(R.string.channels_waiting), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lievik mark: one post routed to three audiences (sent, not yet, below threshold).
+     Same drawing as public/icon.svg on the web, scaled into the adaptive-icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.19" android:scaleY="0.19" android:translateX="6.12" android:translateY="5.36">
+        <path android:strokeColor="#FF000000" android:strokeWidth="20" android:strokeLineCap="round" android:fillColor="#00000000"
+            android:pathData="M150,256 C215,256 205,156 262,156"/>
+        <path android:strokeColor="#FF000000" android:strokeWidth="20" android:strokeLineCap="round" android:fillColor="#00000000"
+            android:pathData="M150,256 L262,256"/>
+        <path android:strokeColor="#FF000000" android:strokeWidth="20" android:strokeLineCap="round" android:fillColor="#00000000"
+            android:pathData="M150,256 C215,256 205,356 262,356"/>
+        <path android:fillColor="#FF000000" android:pathData="M134,212 a44,44 0 1,0 0.01,0 z"/>
+        <path android:fillColor="#FF000000" android:pathData="M298,122 h100 a16,16 0 0 1 16,16 v36 a16,16 0 0 1 -16,16 h-100 a16,16 0 0 1 -16,-16 v-36 a16,16 0 0 1 16,-16 z"/>
+        <path android:fillColor="#FF000000" android:pathData="M298,222 h100 a16,16 0 0 1 16,16 v36 a16,16 0 0 1 -16,16 h-100 a16,16 0 0 1 -16,-16 v-36 a16,16 0 0 1 16,-16 z"/>
+        <path android:fillColor="#FF000000" android:pathData="M298,322 h100 a16,16 0 0 1 16,16 v36 a16,16 0 0 1 -16,16 h-100 a16,16 0 0 1 -16,-16 v-36 a16,16 0 0 1 16,-16 z"/>
+    </group>
+</vector>

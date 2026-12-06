@@ -38,7 +38,8 @@
     <%# Installable PWA. The service worker caches only digest-stamped assets;
         app freshness is handled by the version poller on <body>. %>
     <link rel="manifest" href="/manifest">
-    <meta name="theme-color" content="#6d4bc3">
+    <meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1c1d1f" media="(prefers-color-scheme: dark)">
 
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
 <%# The markdown editor is a bundle of its own, not part of application.js, and
@@ -47,7 +48,7 @@
     <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
   </head>
 
-  <body class="h-full bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100"
+  <body class="h-full bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100"
         data-controller="app-version"
         data-app-version-current-value="<%= Lievik::BUILD_VERSION %>"
         data-app-version-url-value="<%= app_version_path %>">

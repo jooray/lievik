@@ -16,7 +16,7 @@ class SessionsController < ApplicationController
     # instead of holding a worker + capacity slot until the approval window ends.
     consume_pending_sessions!
 
-    @connect_data = Nostr::LoginAdmission.start_connect(max_active: MAX_ACTIVE_AUTH_SESSIONS) do |connect_data|
+    @connect_data = Nostr::LoginAdmission.start_connect(max_active: MAX_ACTIVE_AUTH_SESSIONS, app_url: request.base_url) do |connect_data|
       session[:nostr_nip07_challenge] = SecureRandom.hex(32)
       session[:nostr_connect_session_id] = connect_data[:session_id]
     end
@@ -27,6 +27,15 @@ class SessionsController < ApplicationController
 
     # Generate QR code
     @qr_code = RQRCode::QRCode.new(@connect_data[:uri])
+  end
+
+  # The login page was left without signing in. Drop its pending nostrconnect
+  # session so the NIP-46 supervisor stops listening for it now instead of for
+  # the rest of the approval window (it exits once nothing is pending).
+  def cancel
+    consume_pending_sessions!
+    session.delete(:nostr_connect_session_id)
+    head :no_content
   end
 
   # bunker:// login. The user pastes a URI naming their signer, so we replace

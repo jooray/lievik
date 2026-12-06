@@ -27,7 +27,7 @@
     </div>
   </div>
 
-  <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-4">
+  <div class="bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700/70 p-4">
     <p class="text-sm text-gray-500 dark:text-gray-400 truncate" title="<%= @source.identifier %>">
       <%= @source.identifier %>
     </p>
@@ -36,7 +36,7 @@
     <% end %>
   </div>
 
-  <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
+  <div class="bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700/70 overflow-hidden">
     <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
       <h2 class="text-lg font-medium text-gray-900 dark:text-white"><%= t(".events") %></h2>
     </div>
@@ -44,25 +44,24 @@
     <% if @events.any? %>
       <ul class="divide-y divide-gray-200 dark:divide-gray-700">
         <% @events.each do |event| %>
-          <li class="px-4 py-4 sm:px-6 hover:bg-gray-50 dark:hover:bg-gray-700">
-            <p class="text-sm text-gray-900 dark:text-gray-100 whitespace-pre-wrap">
-              <%= render_nostr_content(truncate(event.content, length: 300)) %>
-            </p>
-            <div class="mt-2 flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
+          <li class="px-4 py-4 sm:px-6 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+            <%# whitespace-pre-wrap keeps any template indent inside the tag, so no newline here %>
+            <p class="text-sm text-gray-900 dark:text-gray-100 whitespace-pre-wrap"><%= render_nostr_content(truncate(event.content, length: 300)) %></p>
+            <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
               <span><%= t(".ago", time: time_ago_in_words(event.published_at)) %></span>
-              <span>&middot;</span>
-              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium <%= event.original? ? 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200' : 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200' %>">
-                <%= t(".event_types.#{event.event_type}", default: event.event_type.capitalize) %>
+              <span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200">
+                <%= event_type_label(event.event_type) %>
               </span>
-              <span>&middot;</span>
               <%= link_to t(".view_details"), event_path(event), class: "text-purple-600 dark:text-purple-400 hover:underline" %>
             </div>
           </li>
         <% end %>
       </ul>
-      <div class="px-4 py-3 bg-gray-50 dark:bg-gray-700 border-t border-gray-200 dark:border-gray-700">
-        <%= paginate @events %>
-      </div>
+      <% if @events.total_pages > 1 %>
+        <div class="px-4 py-3 bg-gray-50 dark:bg-gray-700 border-t border-gray-200 dark:border-gray-700">
+          <%= paginate @events %>
+        </div>
+      <% end %>
     <% else %>
       <div class="p-10 text-center">
         <p class="text-sm text-gray-500 dark:text-gray-400"><%= t(".empty") %></p>

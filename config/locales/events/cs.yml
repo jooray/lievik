@@ -31,7 +31,7 @@ cs:
       rerate_all: "Znovu ohodnotit vše (%{count})"
       rerate_one: "Znovu ohodnotit příspěvek"
       empty_title: "Zatím žádné příspěvky"
-      empty_body: "Přidejte zdroje a obnovte je, aby se načetly příspěvky."
+      empty_body: "Přidej zdroje a obnov je, aby se načetly příspěvky."
     show:
       back: "Zpět na příspěvky"
       title: "Detail příspěvku"
@@ -52,7 +52,7 @@ cs:
       raw_truncated_note: "Zobrazeno prvních %{shown} z %{total} znaků."
     bulk_rate:
       no_match: "Aktuálním filtrům neodpovídá žádný příspěvek"
-      no_channels: "Nemáte žádný kanál, podle kterého by šlo hodnotit. Nejdřív si ho vytvořte."
+      no_channels: "Nemáš žádný kanál, podle kterého by šlo hodnotit. Nejdřív si ho vytvoř."
       channels:
         one: "pro 1 kanál"
         few: "pro %{count} kanály"
@@ -66,11 +66,11 @@ cs:
         few: "Opětovné hodnocení %{count} odpovídajících příspěvků je ve frontě %{channels}."
         other: "Opětovné hodnocení %{count} odpovídajících příspěvků je ve frontě %{channels}."
       skipped:
-        one: "1 starší příspěvek byl přeskočen: jeden požadavek ohodnotí nejvýš %{max} příspěvků. Zužte filtry nebo akci zopakujte pro zbytek."
-        few: "%{count} starší příspěvky byly přeskočeny: jeden požadavek ohodnotí nejvýš %{max} příspěvků. Zužte filtry nebo akci zopakujte pro zbytek."
-        other: "%{count} starších příspěvků bylo přeskočeno: jeden požadavek ohodnotí nejvýš %{max} příspěvků. Zužte filtry nebo akci zopakujte pro zbytek."
+        one: "1 starší příspěvek byl přeskočen: jeden požadavek ohodnotí nejvýš %{max} příspěvků. Zuž filtry nebo akci zopakuj pro zbytek."
+        few: "%{count} starší příspěvky byly přeskočeny: jeden požadavek ohodnotí nejvýš %{max} příspěvků. Zuž filtry nebo akci zopakuj pro zbytek."
+        other: "%{count} starších příspěvků bylo přeskočeno: jeden požadavek ohodnotí nejvýš %{max} příspěvků. Zuž filtry nebo akci zopakuj pro zbytek."
     bulk_mark_used:
-      no_channels_selected: "Nevybrali jste žádný kanál"
+      no_channels_selected: "Není vybraný žádný kanál"
       marked_used:
         one: "Označeno jako použité v 1 kanálu"
         few: "Označeno jako použité ve %{count} kanálech"

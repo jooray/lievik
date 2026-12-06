@@ -182,9 +182,16 @@ module Nostr
 
     private
 
+    def quietly(&block)
+      logger = ActiveRecord::Base.logger
+      logger.respond_to?(:silence) ? logger.silence(&block) : block.call
+    end
+
     def refresh_registry
+      # Runs every POLL_INTERVAL: keep this query out of the log, it would
+      # otherwise print a line a second for as long as a login is pending.
       records = ActiveRecord::Base.connection_pool.with_connection do
-        NostrAuthSession.active.where(authenticated_pubkey: nil).to_a
+        quietly { NostrAuthSession.active.where(authenticated_pubkey: nil).to_a }
       end
       @registry.sync(records)
     end

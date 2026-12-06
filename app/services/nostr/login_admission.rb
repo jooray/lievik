@@ -18,7 +18,7 @@ module Nostr
     # login is being admitted right now or too many are pending. Yields the
     # connect data inside the admission window (the web stores its session ids
     # there). A failure after the session was created destroys it again.
-    def self.start_connect(max_active: MAX_ACTIVE_AUTH_SESSIONS)
+    def self.start_connect(max_active: MAX_ACTIVE_AUTH_SESSIONS, app_url: nil)
       # Serialize session creation so a burst can't slip past the capacity check.
       admission_token = SecureRandom.hex(16)
       admitted = Rails.cache.write(ADMISSION_KEY, admission_token, expires_in: 10.seconds, unless_exist: true)
@@ -29,7 +29,7 @@ module Nostr
         NostrAuthSession.cleanup_expired!
         return :busy if NostrAuthSession.active.where(authenticated_pubkey: nil).count >= max_active
 
-        connect_data = Nostr::AuthService.new.generate_connect_uri
+        connect_data = Nostr::AuthService.new.generate_connect_uri(app_url: app_url)
         yield connect_data if block_given?
 
         # Ensure the multiplexed listener is running — it will pick up this

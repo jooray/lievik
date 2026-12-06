@@ -2,6 +2,7 @@ Rails.application.routes.draw do
   # Authentication
   get "/auth/nostr", to: "sessions#new", as: :nostr_login
   get "/auth/nostr/poll", to: "sessions#poll", as: :auth_nostr_poll
+  post "/auth/nostr/cancel", to: "sessions#cancel", as: :auth_nostr_cancel
   get "/auth/nostr/callback", to: "sessions#callback", as: :auth_nostr_callback
   post "/auth/nostr/callback", to: "sessions#callback"
   # bunker:// — the signer-initiated flow, where the user pastes a URI

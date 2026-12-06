@@ -155,8 +155,8 @@ fun ContentListScreen(channelId: Long, nav: NavController) {
 private fun ContentRow(content: ChannelContent, draft: Boolean, onOpen: () -> Unit) {
     Card(
         Modifier.fillMaxWidth().clickable(onClick = onOpen),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(1.dp),
+        colors = today.cypherpunk.lievik.ui.theme.flatCardColors(), border = today.cypherpunk.lievik.ui.theme.flatCardBorder(),
+        elevation = CardDefaults.cardElevation(0.dp),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(

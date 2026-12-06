@@ -2,29 +2,225 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Solarized-inspired dark theme colors */
+/* Lievik "Soft Sutnar" world.
+ *
+ * The views are written in stock Tailwind colour names (gray, purple, green,
+ * yellow, red, blue). Rather than rewrite ~2,300 class names, the scales
+ * themselves are redefined here, so every existing utility lands in the new
+ * palette, in light and dark alike:
+ *
+ *   gray   -> warm paper / graphite neutrals (ground, text, rules)
+ *   purple -> slate "route" blue: links, primary actions, active navigation
+ *   blue   -> the same route blue (informational badges)
+ *   green  -> sage: sent, success, high fit
+ *   yellow -> ochre: not sent yet, middling fit, warnings
+ *   red    -> clay: errors, destructive actions
+ *
+ * Colour is reserved for those jobs. Everything else stays neutral. */
 @theme {
-  --color-dark-base: #0a0a0a;
-  --color-dark-surface: #141414;
-  --color-dark-elevated: #1c1c1c;
-  --color-dark-hover: #262626;
-  --color-dark-border: #2a2a2a;
-  --color-dark-muted: #525252;
-  --color-dark-text: #e5e5e5;
-  --color-dark-text-secondary: #a3a3a3;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Jost", ui-sans-serif, system-ui, sans-serif;
 
-  /* Accent - warm amber/orange instead of blue */
-  --color-accent: #d97706;
-  /* Button fills only. White on #d97706 is 3.19:1 — below the 4.5:1 floor for
-     button labels, so every primary button in dark mode was failing contrast.
-     White on #a54d06 is 5.73:1. Kept separate from --color-accent so borders
-     and focus rings keep the brighter amber, where the floor is 3:1. */
-  --color-accent-strong: #a54d06;
-  --color-accent-light: #fbbf24;
-  --color-accent-muted: #92400e;
+  --color-gray-50: #f8f7f4;
+  --color-gray-100: #f1f0ec;
+  --color-gray-200: #e4e2dc;
+  --color-gray-300: #cfccc4;
+  --color-gray-400: #a6a39c;
+  --color-gray-500: #77756f;
+  --color-gray-600: #5b5a57;
+  --color-gray-700: #3e3f43;
+  --color-gray-800: #2c2d31;
+  --color-gray-900: #202124;
+  --color-gray-950: #17181a;
+
+  --color-purple-50: #eef2f7;
+  --color-purple-100: #e0e7f0;
+  --color-purple-200: #c5d2e2;
+  --color-purple-300: #a2b5cd;
+  --color-purple-400: #86a0c0;
+  --color-purple-500: #5f7fa6;
+  --color-purple-600: #4a6a91;
+  --color-purple-700: #3d5879;
+  --color-purple-800: #324861;
+  --color-purple-900: #2a3b4f;
+  --color-purple-950: #1c2734;
+
+  --color-blue-50: #eef2f7;
+  --color-blue-100: #e0e7f0;
+  --color-blue-200: #c5d2e2;
+  --color-blue-300: #a2b5cd;
+  --color-blue-400: #86a0c0;
+  --color-blue-500: #5f7fa6;
+  --color-blue-600: #4a6a91;
+  --color-blue-700: #3d5879;
+  --color-blue-800: #324861;
+  --color-blue-900: #2a3b4f;
+  --color-blue-950: #1c2734;
+  --color-indigo-50: #eef2f7;
+  --color-indigo-100: #e0e7f0;
+  --color-indigo-500: #5f7fa6;
+  --color-indigo-600: #4a6a91;
+  --color-indigo-700: #3d5879;
+
+  --color-green-50: #f0f5f1;
+  --color-green-100: #e1ebe3;
+  --color-green-200: #c6d9ca;
+  --color-green-300: #a5c2ab;
+  --color-green-400: #8db394;
+  --color-green-500: #6a9174;
+  --color-green-600: #52755b;
+  --color-green-700: #44604b;
+  --color-green-800: #384e3e;
+  --color-green-900: #2f3f34;
+  --color-green-950: #1c251f;
+  --color-emerald-50: #f0f5f1;
+  --color-emerald-100: #e1ebe3;
+  --color-emerald-500: #6a9174;
+  --color-emerald-600: #52755b;
+  --color-emerald-700: #44604b;
+
+  --color-yellow-50: #fbf6e8;
+  --color-yellow-100: #f5ebcc;
+  --color-yellow-200: #ecd9a0;
+  --color-yellow-300: #e3c577;
+  --color-yellow-400: #dbb862;
+  --color-yellow-500: #c39a3f;
+  --color-yellow-600: #94722b;
+  --color-yellow-700: #7a5d26;
+  --color-yellow-800: #654c23;
+  --color-yellow-900: #53401f;
+  --color-yellow-950: #2e2311;
+  --color-amber-50: #fbf6e8;
+  --color-amber-100: #f5ebcc;
+  --color-amber-200: #ecd9a0;
+  --color-amber-300: #e3c577;
+  --color-amber-400: #dbb862;
+  --color-amber-500: #c39a3f;
+  --color-amber-600: #94722b;
+  --color-amber-700: #7a5d26;
+  --color-amber-800: #654c23;
+  --color-amber-900: #53401f;
+  --color-amber-950: #2e2311;
+
+  --color-red-50: #fbf1ee;
+  --color-red-100: #f5e1da;
+  --color-red-200: #ecc4b7;
+  --color-red-300: #dea08d;
+  --color-red-400: #d68a74;
+  --color-red-500: #c2694f;
+  --color-red-600: #a8533c;
+  --color-red-700: #8a4332;
+  --color-red-800: #70392c;
+  --color-red-900: #5d3227;
+  --color-red-950: #331812;
+  --color-orange-50: #fbf1ee;
+  --color-orange-100: #f5e1da;
+  --color-orange-500: #c2694f;
+  --color-orange-600: #a8533c;
+  --color-orange-700: #8a4332;
+  --color-rose-500: #c2694f;
+  --color-rose-600: #a8533c;
+  --color-pink-500: #c2694f;
+  --color-pink-600: #a8533c;
+
+  /* Named roles, for the few places that style outside utilities. */
+  --color-paper: #f3f2ee;
+  --color-ink: #2d2f33;
+  --color-route: #5f7fa6;
+  --color-sent: #6a9174;
+  --color-pending: #dbb862;
+  --color-clay: #c2694f;
+
+  /* Kept for the editor/markdown rules further down. */
+  --color-dark-base: #1c1d1f;
+  --color-dark-surface: #2c2d31;
+  --color-dark-elevated: #3e3f43;
+  --color-dark-hover: #45464b;
+  --color-dark-border: #3e3f43;
+  --color-dark-muted: #77756f;
+  --color-dark-text: #ebe9e4;
+  --color-dark-text-secondary: #b3b0a8;
+  --color-accent: #86a0c0;
+  --color-accent-strong: #4a6a91;
+  --color-accent-light: #a2b5cd;
+  --color-accent-muted: #3d5879;
 }
 
-/* Custom styles */
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("jost-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("jost-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .dark body {
+    background-color: var(--color-dark-base);
+    color: var(--color-dark-text);
+  }
+  /* Headings and numerals speak in Jost; dense body text stays on the system face. */
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  h1 {
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background-color: var(--color-purple-200);
+    color: var(--color-ink);
+  }
+  .dark ::selection {
+    background-color: var(--color-purple-800);
+    color: var(--color-dark-text);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-purple-500);
+    outline-offset: 2px;
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+  input, textarea {
+    caret-color: var(--color-purple-600);
+  }
+  * {
+    scrollbar-color: var(--color-gray-300) transparent;
+  }
+  .dark * {
+    scrollbar-color: var(--color-gray-700) transparent;
+  }
+}
+
+/* Score numerals and other tabular data. */
+.font-display {
+  font-family: var(--font-display);
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -39,124 +235,99 @@
   overflow: hidden;
 }
 
-/* Modern dark mode overrides - Solarized dark inspired */
-.dark {
-  --tw-bg-opacity: 1;
+/* Dark mode: the scales above already resolve to soft graphite. These few
+ * rules lift the secondary text tones that sit too close to the dark surfaces
+ * (gray-500 on gray-800 is under 4.5:1), and keep form controls on the
+ * elevated tone. No !important: specificity is enough. */
+.dark .text-gray-500:not([class*="dark:text-"]),
+.dark .text-gray-600:not([class*="dark:text-"]) {
+  color: var(--color-gray-400);
+}
+.dark .text-gray-700:not([class*="dark:text-"]),
+.dark .text-gray-800:not([class*="dark:text-"]),
+.dark .text-gray-900:not([class*="dark:text-"]) {
+  color: var(--color-dark-text);
+}
+.dark .bg-white:not([class*="dark:bg-"]),
+.dark .bg-gray-50:not([class*="dark:bg-"]) {
+  background-color: var(--color-gray-800);
+}
+/* Fallback for fields without their own dark styling; a field that sets
+   dark:bg-* keeps it (this rule is unlayered and would otherwise win). */
+.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="hidden"]):not([class*="dark:bg-"]),
+.dark textarea:not([class*="dark:bg-"]),
+.dark select:not([class*="dark:bg-"]) {
+  background-color: var(--color-gray-900);
+  border-color: var(--color-gray-700);
+  color: var(--color-dark-text);
 }
 
-/* Base backgrounds */
-.dark body {
-  background-color: var(--color-dark-base);
+/* Text fields. Tailwind 4 ships no form reset worth the name (no forms
+   plugin here), so a field whose classes only say `rounded-md border-gray-300`
+   would render with no border and no padding. This is the base; it sits in
+   the base layer so any utility on the element (px-4, border-0, bg-*) wins. */
+@layer base {
+  input:where(:not([type]), [type="text"], [type="url"], [type="email"], [type="password"],
+              [type="number"], [type="search"], [type="tel"], [type="date"],
+              [type="datetime-local"], [type="time"]),
+  textarea,
+  select {
+    border: 1px solid var(--color-gray-300);
+    border-radius: 0.375rem;
+    background-color: #fff;
+    padding: 0.5rem 0.75rem;
+    line-height: 1.5;
+  }
+  select {
+    padding-right: 2.25rem;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2377756f' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.6rem center;
+    background-repeat: no-repeat;
+    background-size: 1.1em 1.1em;
+  }
+  input:where(:not([type]), [type="text"], [type="url"], [type="email"], [type="password"],
+              [type="number"], [type="search"], [type="tel"], [type="date"],
+              [type="datetime-local"], [type="time"]):focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--color-blue-500);
+    outline-offset: -1px;
+    border-color: var(--color-blue-500);
+  }
+  input[type="range"], input[type="checkbox"], input[type="radio"] {
+    accent-color: var(--color-blue-600);
+  }
 }
 
-/* Override gray-800 backgrounds to use our darker surface */
-.dark .bg-gray-800 {
-  background-color: var(--color-dark-surface) !important;
+/* The OverType editor gets the same frame as a text field, and its toolbar
+   wraps on a phone instead of running off the right edge. */
+.lievik-editor {
+  border: 1px solid var(--color-gray-300);
+  border-radius: 0.375rem;
+  overflow: hidden;
+}
+.dark .lievik-editor {
+  border-color: var(--color-gray-700);
+}
+.lievik-editor .overtype-toolbar {
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--color-gray-200);
+}
+.dark .lievik-editor .overtype-toolbar {
+  border-bottom-color: var(--color-gray-700);
 }
 
-/* Override gray-700 to our elevated surface */
-.dark .bg-gray-700,
-.dark .dark\:bg-gray-700 {
-  background-color: var(--color-dark-elevated) !important;
+/* Shadows: a 1px lift, never a glow. */
+.shadow-sm {
+  box-shadow: 0 1px 0 rgb(45 47 51 / 0.06), 0 1px 2px rgb(45 47 51 / 0.05);
 }
-
-/* Override gray-900 to pure black */
-.dark .bg-gray-900,
-.dark .dark\:bg-gray-900 {
-  background-color: var(--color-dark-base) !important;
+.shadow {
+  box-shadow: 0 1px 0 rgb(45 47 51 / 0.07), 0 2px 6px -2px rgb(45 47 51 / 0.08);
 }
-
-/* Hover states - properly visible */
-.dark .hover\:bg-gray-50:hover,
-.dark .dark\:hover\:bg-gray-700:hover,
-.dark .dark\:hover\:bg-gray-750:hover {
-  background-color: var(--color-dark-hover) !important;
-}
-
-/* Border colors */
-.dark .border-gray-200,
-.dark .dark\:border-gray-700,
-.dark .border-gray-700,
-.dark .divide-gray-700 > * + * {
-  border-color: var(--color-dark-border) !important;
-}
-
-/* Text colors - ensure readability */
-.dark .text-gray-900,
-.dark .dark\:text-white,
-.dark .dark\:text-gray-100 {
-  color: var(--color-dark-text) !important;
-}
-
-.dark .text-gray-500,
-.dark .dark\:text-gray-400,
-.dark .text-gray-400 {
-  color: var(--color-dark-text-secondary) !important;
-}
-
-/* Purple accent - warmer tone */
-.dark .text-purple-600,
-.dark .dark\:text-purple-400 {
-  color: var(--color-accent-light) !important;
-}
-
-.dark .bg-purple-600 {
-  background-color: var(--color-accent-strong) !important;
-}
-
-.dark .bg-purple-600:hover,
-.dark .hover\:bg-purple-700:hover {
-  background-color: var(--color-accent-muted) !important;
-}
-
-/* Purple muted backgrounds */
-.dark .bg-purple-50,
-.dark .dark\:bg-purple-900\/20 {
-  background-color: rgba(217, 119, 6, 0.1) !important;
-}
-
-.dark .text-purple-800,
-.dark .dark\:text-purple-200 {
-  color: var(--color-accent-light) !important;
-}
-
-.dark .text-purple-700,
-.dark .dark\:text-purple-300 {
-  color: #fcd34d !important;
-}
-
-/* Green accents for scores */
-.dark .text-green-600,
-.dark .dark\:text-green-400 {
-  color: #4ade80 !important;
-}
-
-/* Navigation sidebar */
-.dark nav {
-  background-color: var(--color-dark-surface) !important;
-  border-color: var(--color-dark-border) !important;
-}
-
-/* Cards and elevated surfaces */
 .dark .shadow,
 .dark .shadow-sm {
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.5), 0 1px 2px -1px rgba(0, 0, 0, 0.5) !important;
-}
-
-/* Form inputs */
-.dark input,
-.dark textarea,
-.dark select {
-  background-color: var(--color-dark-elevated) !important;
-  border-color: var(--color-dark-border) !important;
-  color: var(--color-dark-text) !important;
-}
-
-.dark input:focus,
-.dark textarea:focus,
-.dark select:focus {
-  border-color: var(--color-accent) !important;
-  --tw-ring-color: var(--color-accent) !important;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.35);
 }
 
 /* EasyMDE toolbar icons.
@@ -303,11 +474,11 @@
 }
 
 .dark .EasyMDEContainer .cm-link {
-  color: #38bdf8;
+  color: var(--color-blue-300);
 }
 
 .dark .EasyMDEContainer .cm-url {
-  color: #4ade80;
+  color: var(--color-green-300);
 }
 
 /* Markdown rendering for published/generated content */
@@ -317,7 +488,7 @@
 .markdown-content h4,
 .markdown-content h5,
 .markdown-content h6 {
-  color: #111827;
+  color: var(--color-gray-900);
   font-weight: 700;
   line-height: 1.2;
   margin-top: 1.5rem;
@@ -363,7 +534,7 @@
 }
 
 .markdown-content a {
-  color: #2563eb;
+  color: var(--color-blue-600);
   text-decoration: underline;
 }
 
@@ -376,20 +547,20 @@
 }
 
 .markdown-content blockquote {
-  border-left: 4px solid #d1d5db;
-  color: #4b5563;
+  border-left: 4px solid var(--color-gray-300);
+  color: var(--color-gray-600);
   padding-left: 1rem;
 }
 
 .markdown-content code {
-  background-color: #f3f4f6;
+  background-color: var(--color-gray-100);
   border-radius: 0.25rem;
   font-size: 0.875em;
   padding: 0.125rem 0.25rem;
 }
 
 .markdown-content pre {
-  background-color: #111827;
+  background-color: var(--color-gray-900);
   border-radius: 0.5rem;
   color: #f9fafb;
   overflow-x: auto;
@@ -411,7 +582,7 @@
 }
 
 .dark .markdown-content a {
-  color: #60a5fa;
+  color: var(--color-blue-400);
 }
 
 .dark .markdown-content blockquote {
@@ -424,7 +595,7 @@
 }
 
 .dark .markdown-content pre {
-  background-color: #0b1220;
+  background-color: var(--color-gray-950);
 }
 
 /* Mobile header */

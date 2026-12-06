@@ -23,7 +23,7 @@ en:
       fr: "French"
     index:
       title: "Channels"
-      subtitle: "Marketing outputs for curated content"
+      subtitle: "The groups you write to, and what is waiting for each."
       create_with_ai: "Create with AI"
       create_channel: "Create Channel"
       empty_title: "No channels"
@@ -32,6 +32,9 @@ en:
         one: "%{count} pending"
         other: "%{count} pending"
       view: "View"
+      last_sent: "last sent %{date}"
+      never_sent: "nothing sent yet"
+      waiting: "waiting"
     new:
       title: "Create Channel"
       subtitle: "Set up a new marketing channel"

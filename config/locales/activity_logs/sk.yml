@@ -77,7 +77,7 @@ sk:
         few: "%{count} vývojárske logy"
         other: "%{count} vývojárskych logov"
       empty_title: "Zatiaľ žiadna aktivita"
-      empty_hint: "Aktivita sa tu zobrazí, keď obnovíte zdroje alebo ohodnotíte príspevky."
+      empty_hint: "Aktivita sa tu zobrazí, keď obnovíš zdroje alebo ohodnotíš príspevky."
     job_progress_card:
       cancel: "Zrušiť úlohu"
       confirm_cancel: "Zrušiť túto úlohu?"
@@ -99,7 +99,7 @@ sk:
       raw_response: "Surová odpoveď"
       load_more: "Načítať ďalšie"
       empty_title: "Žiadne vývojárske logy"
-      empty_hint: "Podrobné logy sa tu zobrazia, keď spustíte hodnotenie alebo import."
+      empty_hint: "Podrobné logy sa tu zobrazia, keď spustíš hodnotenie alebo import."
     cancel:
       notice: "Úloha je zrušená."
       already_finished: "Úloha už je %{status}."

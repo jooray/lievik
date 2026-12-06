@@ -11,6 +11,10 @@ class DashboardController < ApplicationController
     @events_count = stats[:events]
     @embedded_count = stats[:embedded]
 
+    @channels = current_user.channels.order(:name).to_a
+    @pending_event_counts = Channels::PendingCounts.for(@channels)
+    @last_sent_at = Channels::LastSent.for(@channels)
+
     # Active background jobs. Sweep this user's stale logs first: the recurring
     # sweep is the primary path, but it rides on a scheduler that can itself be
     # down (and once was, for days), and the visible symptom is a dashboard full

@@ -5,7 +5,7 @@ sk:
       published: "Publikované"
     errors:
       no_source_events: "Nenašli sa žiadne zdrojové príspevky"
-      instructions_required: "Zadajte pokyny pre AI."
+      instructions_required: "Zadaj pokyny pre AI."
       nothing_to_refine: "Zatiaľ nie je čo doladiť."
       unexpected: "Nastala neočakávaná chyba"
     create:
@@ -29,8 +29,8 @@ sk:
     editor_container:
       title_label: "Názov"
       title_placeholder: "Názov (nepovinný)"
-      editor_placeholder: "Napíšte obsah alebo ho vygenerujte pomocou AI…"
-      content_placeholder: "Tu sa zobrazí obsah od AI, alebo začnite písať sami…"
+      editor_placeholder: "Napíš obsah alebo ho vygeneruj pomocou AI…"
+      content_placeholder: "Tu sa zobrazí obsah od AI, alebo začni písať…"
       save_draft: "Uložiť koncept"
     editor_streaming:
       generating: "Generuje sa obsah…"
@@ -54,19 +54,19 @@ sk:
       published_heading: "Publikovaný obsah"
       published_ago: "Publikované pred %{time}"
       empty: "Zatiaľ tu nie je žiadny vygenerovaný obsah."
-      empty_hint: "V zobrazení kanála vyberte príspevky a vytvorte z nich obsah."
+      empty_hint: "V zobrazení kanála vyber príspevky a vytvor z nich obsah."
     new:
       heading: "Nový obsah"
       subtitle:
         one: "Vytvoriť obsah z %{count} vybraného príspevku"
         few: "Vytvoriť obsah z %{count} vybraných príspevkov"
         other: "Vytvoriť obsah z %{count} vybraných príspevkov"
-      no_events: "Nie sú vybrané žiadne príspevky. Vráťte sa do kanála a najprv nejaké vyberte."
+      no_events: "Nie sú vybrané žiadne príspevky. Vráť sa do kanála a najprv nejaké vyber."
       back_to_channel: "← Späť na kanál"
       title_label: "Názov"
       title_placeholder: "Názov obsahu (nepovinný)"
       direction_label: "Téma / smerovanie (nepovinné)"
-      direction_placeholder: "Napr. „Toto číslo bude o mesh sieťach, zapracujte túto tému do textu“, „Zamerajte sa na súkromie“, „Nech je to uvoľnené a vtipné“…"
+      direction_placeholder: "Napr. „Toto číslo bude o mesh sieťach, zapracuj túto tému do textu“, „Zameraj sa na súkromie“, „Nech je to uvoľnené a vtipné“…"
       direction_hint: "Nepovinné pokyny pre AI pri generovaní obsahu."
       selected_events: "Vybrané zdrojové príspevky (%{count})"
       submit: "Vytvoriť koncept a otvoriť editor"
@@ -78,8 +78,8 @@ sk:
       generate: "Vygenerovať pomocou AI"
       regenerate: "Vygenerovať znova"
       ai_edit: "Úprava pomocou AI"
-      ai_edit_hint: "Napíšte AI, ako má obsah upraviť"
-      refine_placeholder: "Napr. „Skráťte to“, „Pridajte výzvu na akciu“, „Preložte to do angličtiny“…"
+      ai_edit_hint: "Napíš AI, ako má obsah upraviť"
+      refine_placeholder: "Napr. „Skráť to“, „Pridaj výzvu na akciu“, „Prelož to do angličtiny“…"
       apply_ai_edit: "Upraviť pomocou AI"
       source_events: "Zdrojové príspevky"
       events_used:
@@ -98,7 +98,7 @@ sk:
     show:
       default_title: "Publikovaný obsah"
       published_ago: "Publikované pred %{time}"
-      delete_confirm: "Naozaj chcete tento obsah zmazať? Nedá sa to vrátiť."
+      delete_confirm: "Naozaj chceš tento obsah zmazať? Nedá sa to vrátiť."
       content: "Obsah"
       copy_markdown: "Kopírovať Markdown"
       source_events: "Zdrojové príspevky"
@@ -117,16 +117,16 @@ sk:
       instruction: "Pokyn: %{text}"
       refining: "Obsah sa dolaďuje…"
       refinement_complete: "Doladenie je hotové."
-      instructions_required: "Zadajte pokyny pre AI"
+      instructions_required: "Zadaj pokyny pre AI"
       generic_error: "Nastala chyba"
       error: "Chyba: %{message}"
-      connection_error: "Chyba pripojenia. Skúste to znova."
-      request_failed: "Požiadavka zlyhala (%{status}). Skúste to znova."
-      connection_lost: "Spojenie sa prerušilo. Skúste to znova."
+      connection_error: "Chyba pripojenia. Skús to znova."
+      request_failed: "Požiadavka zlyhala (%{status}). Skús to znova."
+      connection_lost: "Spojenie sa prerušilo. Skús to znova."
     content_editor:
       save_draft: "Uložiť koncept"
       save_changes: "Uložiť zmeny"
     template_selector:
       replace_confirm: "Nahradiť aktuálny obsah touto šablónou?"
     markdown_editor:
-      placeholder: "Sem napíšte obsah…"
+      placeholder: "Sem napíš obsah…"

@@ -19,6 +19,7 @@ class ChannelsController < ApplicationController
   def index
     @channels = current_user.channels.order(:name)
     @pending_event_counts = Channels::PendingCounts.for(@channels)
+    @last_sent_at = Channels::LastSent.for(@channels)
   end
 
   def show

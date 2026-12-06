@@ -1,9 +1,9 @@
 <%= turbo_stream_from "activity_logs_#{current_user.id}" %>
 
 <div class="space-y-6">
-  <div class="flex items-center justify-between">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
     <div>
-      <h1 class="text-2xl font-bold text-gray-900 dark:text-white"><%= t(".title") %></h1>
+      <h1 class="text-3xl font-semibold text-gray-900 dark:text-white"><%= t(".title") %></h1>
       <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
         <%= t(".subtitle") %>
       </p>
@@ -37,7 +37,7 @@
   </div>
 
   <!-- Activity History -->
-  <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
+  <div class="bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700/70 overflow-hidden">
     <div class="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
       <h2 class="text-lg font-medium text-gray-900 dark:text-white"><%= t(".history") %></h2>
     </div>
@@ -140,9 +140,11 @@
     <% end %>
 
     <% if @activity_logs.any? %>
-      <div class="px-4 py-3 bg-gray-50 dark:bg-gray-700 border-t border-gray-200 dark:border-gray-700">
-        <%= paginate @activity_logs %>
-      </div>
+      <% if @activity_logs.total_pages > 1 %>
+        <div class="px-4 py-3 bg-gray-50 dark:bg-gray-700 border-t border-gray-200 dark:border-gray-700">
+          <%= paginate @activity_logs %>
+        </div>
+      <% end %>
     <% end %>
   </div>
 </div>

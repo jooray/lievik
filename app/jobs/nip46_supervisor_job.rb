@@ -14,6 +14,20 @@ class Nip46SupervisorJob < ApplicationJob
   LOCK_TTL = 30 # seconds; renewed by the heartbeat while the supervisor runs
 
   def perform
+    # Development without a separate worker (plain `rails server`, async
+    # adapter): the job runs inside the web process, wrapped in the Rails
+    # executor. A code reload waits for every executor-wrapped job to finish,
+    # and this one runs for minutes, so the first request after a file change
+    # hangs until the login window expires. Run the loop in a plain thread
+    # instead, outside the executor, so reloading never waits for it.
+    if in_process_with_reloading?
+      Thread.new { supervise }
+    else
+      supervise
+    end
+  end
+
+  def supervise
     token = SecureRandom.hex(16)
     return unless Rails.cache.write(LOCK_KEY, token, unless_exist: true, expires_in: LOCK_TTL)
 
@@ -35,6 +49,11 @@ class Nip46SupervisorJob < ApplicationJob
   end
 
   private
+
+  def in_process_with_reloading?
+    Rails.application.config.enable_reloading &&
+      self.class.queue_adapter.is_a?(ActiveJob::QueueAdapters::AsyncAdapter)
+  end
 
   # Keep the singleton lock fresh while we run, and stop the supervisor promptly
   # if the lock is lost (e.g. another process took over).

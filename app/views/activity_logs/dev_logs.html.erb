@@ -3,13 +3,13 @@
 <%= turbo_frame_tag "dev_logs" do %>
 <div class="space-y-4">
   <% if @dev_logs.any? %>
-    <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
+    <div class="bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700/70 overflow-hidden">
       <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700">
         <h3 class="font-medium text-sm text-gray-900 dark:text-white"><%= t(".heading", total: @dev_logs.total_count) %></h3>
       </div>
       <ul class="divide-y divide-gray-200 dark:divide-gray-700">
         <% @dev_logs.each do |log| %>
-          <li class="px-4 py-4 hover:bg-gray-50 dark:hover:bg-gray-700">
+          <li class="px-4 py-4 hover:bg-gray-50 dark:hover:bg-gray-700/50">
             <div class="flex items-start gap-3">
               <div class="flex-shrink-0 flex flex-col items-center gap-1">
                 <span class="w-8 h-8 rounded-full bg-gradient-to-r <%= case log.log_type

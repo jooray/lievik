@@ -285,7 +285,7 @@ fun stripJsonBlocks(text: String): String = JSON_FENCE.replace(text, "").trim()
 @Composable
 private fun ProposalCardView(card: ProposalCard, onChange: ((ProposalCard) -> ProposalCard) -> Unit, onRemove: () -> Unit) {
     val c = card.channel
-    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), elevation = CardDefaults.cardElevation(1.dp)) {
+    Card(Modifier.fillMaxWidth(), colors = today.cypherpunk.lievik.ui.theme.flatCardColors(), border = today.cypherpunk.lievik.ui.theme.flatCardBorder(), elevation = CardDefaults.cardElevation(0.dp)) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(card.selected, onCheckedChange = { v -> onChange { it.copy(selected = v) } })

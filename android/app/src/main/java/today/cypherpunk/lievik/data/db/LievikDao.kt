@@ -29,6 +29,10 @@ interface LievikDao {
     @Query("SELECT * FROM channels ORDER BY name COLLATE NOCASE ASC")
     fun channels(): Flow<List<ChannelEntity>>
 
+    /** When each channel last had something marked used (ISO strings sort by time). */
+    @Query("SELECT ce_channel_id AS channelId, MAX(ce_used_at) AS lastSentAt FROM channel_events WHERE ce_used = 1 AND ce_used_at IS NOT NULL GROUP BY ce_channel_id")
+    fun channelLastSent(): Flow<List<ChannelLastSent>>
+
     @Query("SELECT * FROM channels WHERE id = :id")
     fun channel(id: Long): Flow<ChannelEntity?>
 
@@ -164,3 +168,5 @@ interface LievikDao {
 }
 
 data class UsageCounts(val unused: Int?, val used: Int?)
+
+data class ChannelLastSent(val channelId: Long, val lastSentAt: String?)

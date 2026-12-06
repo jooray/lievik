@@ -1,7 +1,7 @@
 <div class="space-y-6">
-  <div class="flex items-center justify-between">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
     <div>
-      <h1 class="text-2xl font-bold text-gray-900 dark:text-white"><%= t(".title") %></h1>
+      <h1 class="text-3xl font-semibold text-gray-900 dark:text-white"><%= t(".title") %></h1>
       <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
         <%= t(".subtitle", count: @events.total_count) %>
       </p>
@@ -9,11 +9,11 @@
   </div>
 
   <!-- Filters -->
-  <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-4">
-    <%= form_with url: events_path, method: :get, class: "flex flex-wrap gap-4 items-end" do |f| %>
+  <div class="bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700/70 p-4">
+    <%= form_with url: events_path, method: :get, class: "grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:gap-4 sm:items-end" do |f| %>
       <div>
         <%= f.label :search, t(".search"), class: "block text-sm font-medium text-gray-700 dark:text-gray-300" %>
-        <%= f.text_field :search, value: params[:search], placeholder: t(".search_placeholder"), class: "mt-1 block rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-purple-500 focus:ring-purple-500 sm:text-sm" %>
+        <%= f.text_field :search, value: params[:search], placeholder: t(".search_placeholder"), class: "mt-1 block w-full sm:w-auto rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white text-sm" %>
       </div>
       <div>
         <%= f.label :source_id, t(".source"), class: "block text-sm font-medium text-gray-700 dark:text-gray-300" %>
@@ -22,14 +22,14 @@
         <%= f.select :source_id,
             options_from_collection_for_select(@filter_sources, :id, ->(s) { source_label(s) }, params[:source_id]),
             { include_blank: t(".all_sources") },
-            class: "mt-1 block rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-purple-500 focus:ring-purple-500 sm:text-sm" %>
+            class: "mt-1 block w-full sm:w-auto rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white text-sm" %>
       </div>
       <div>
         <%= f.label :event_type, t(".type"), class: "block text-sm font-medium text-gray-700 dark:text-gray-300" %>
         <%= f.select :event_type,
-            %w[original reply repost].map { |type| [event_type_label(type), type] },
+            %w[original reply repost long_form].map { |type| [event_type_label(type), type] },
             { include_blank: t(".all_types") },
-            class: "mt-1 block rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-purple-500 focus:ring-purple-500 sm:text-sm" %>
+            class: "mt-1 block w-full sm:w-auto rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white text-sm" %>
       </div>
       <div>
         <%= f.submit t(".filter"), class: "inline-flex justify-center rounded-md border border-transparent bg-purple-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 cursor-pointer" %>
@@ -50,7 +50,7 @@
 
   <div data-controller="bulk-select" class="space-y-4" data-bulk-select-total-value="<%= rate_count %>">
     <%= form_with url: bulk_rate_events_path(rate_filters), method: :post, data: { bulk_select_target: "form" } do %>
-      <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
+      <div class="bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700/70 overflow-hidden">
         <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
           <div class="flex items-center gap-4">
             <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
@@ -72,7 +72,7 @@
         <% if @events.any? %>
           <ul class="divide-y divide-gray-200 dark:divide-gray-700">
             <% @events.each do |event| %>
-              <li class="px-4 py-4 hover:bg-gray-50 dark:hover:bg-gray-700">
+              <li class="px-4 py-4 hover:bg-gray-50 dark:hover:bg-gray-700/50">
                 <div class="flex items-start gap-4">
                   <input type="checkbox" name="event_ids[]" value="<%= event.id %>" data-action="change->bulk-select#updateCount" data-bulk-select-target="checkbox" class="mt-1 rounded border-gray-300 dark:border-gray-600 text-purple-600 focus:ring-purple-500">
                   <div class="flex-1 min-w-0">
@@ -82,9 +82,7 @@
                           <p data-event-expander-target="short" class="text-sm text-gray-900 dark:text-gray-100">
                             <%= nostr_content_preview(event, length: 300) %>
                           </p>
-                          <p data-event-expander-target="full" class="hidden text-sm text-gray-900 dark:text-gray-100 whitespace-pre-wrap">
-                            <%= render_nostr_content(event.content) %>
-                          </p>
+                          <p data-event-expander-target="full" class="hidden text-sm text-gray-900 dark:text-gray-100 whitespace-pre-wrap"><%= render_nostr_content(event.content) %></p>
                         <% else %>
                           <p class="text-sm text-gray-900 dark:text-gray-100">
                             <%= render_nostr_content(event.content) %>
@@ -97,18 +95,15 @@
                         </button>
                       <% end %>
                     </div>
-                    <div class="mt-2 flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
+                    <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-gray-500 dark:text-gray-400">
                       <span><%= t("events.from_source", source: source_label(event.source)) %></span>
-                      <span>&middot;</span>
                       <span><%= time_ago(event.published_at) %></span>
-                      <span>&middot;</span>
-                      <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium <%= event.original? ? 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200' : 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200' %>">
+                      <span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200">
                         <%= event_type_label(event.event_type) %>
                       </span>
-                      <span>&middot;</span>
                       <%= link_to t("events.view_details"), event_path(event), class: "text-purple-600 dark:text-purple-400 hover:underline" %>
-                      <button type="submit" form="rerate-event-<%= event.id %>" data-turbo-confirm="<%= t("events.rerate_one_confirm") %>" title="<%= t(".rerate_one") %>" aria-label="<%= t(".rerate_one") %>" class="ml-2 inline-flex items-center px-2 py-0.5 bg-purple-500 hover:bg-purple-600 text-white text-xs font-medium rounded-full shadow-sm">
-                        <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <button type="submit" form="rerate-event-<%= event.id %>" data-turbo-confirm="<%= t("events.rerate_one_confirm") %>" title="<%= t(".rerate_one") %>" aria-label="<%= t(".rerate_one") %>" class="ml-auto inline-flex items-center justify-center h-7 w-7 rounded-md text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-purple-700 dark:hover:text-purple-300">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
                         </svg>
                       </button>
@@ -117,8 +112,8 @@
                     <% if chips.any? %>
                       <div class="mt-2 flex flex-wrap gap-2">
                         <% chips.each do |ce| %>
-                          <%= link_to channel_path(ce.channel, selected_event: event.id), class: "inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium #{relevance_score_class(ce.relevance_score)} hover:ring-1 hover:ring-purple-400 transition-all" do %>
-                            <%= ce.channel.name %> <%= ce.relevance_score %>%
+                          <%= link_to channel_path(ce.channel, selected_event: event.id), class: "inline-flex items-center px-2 py-0.5 rounded text-xs font-medium tabular #{relevance_score_class(ce.relevance_score)} hover:ring-1 hover:ring-purple-400 transition-colors" do %>
+                            <span class="truncate max-w-[16rem]"><%= ce.channel.name %></span><span class="ml-2 font-display font-semibold text-[13px]"><%= ce.relevance_score %></span>
                           <% end %>
                         <% end %>
                       </div>

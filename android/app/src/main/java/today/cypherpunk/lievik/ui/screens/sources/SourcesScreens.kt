@@ -155,8 +155,8 @@ fun SourcesScreen(nav: NavController) {
 private fun SourceRow(source: Source, onOpen: () -> Unit, onRefresh: () -> Unit) {
     Card(
         Modifier.fillMaxWidth().clickable(onClick = onOpen),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(1.dp),
+        colors = today.cypherpunk.lievik.ui.theme.flatCardColors(), border = today.cypherpunk.lievik.ui.theme.flatCardBorder(),
+        elevation = CardDefaults.cardElevation(0.dp),
     ) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             if (source.sourceType == "rss") Icon(Icons.Filled.RssFeed, contentDescription = null, modifier = Modifier.padding(6.dp))

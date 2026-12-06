@@ -7,15 +7,16 @@ es:
       github_label: "Ver el código en GitHub"
       theme_label: "Cambiar el tema de color"
       language_label: "Idioma"
-      nav_launch: "Abrir la app"
+      nav_launch: "Abrir Lievik"
       nav_pricing: "Precios"
       hero:
         eyebrow: "Selección de contenido hecha para Nostr"
         headline_html: "Lo que importa,<br />para <em>quien importa.</em>"
-        lede: "Lievik es un sitio tranquilo para decidir quién tiene que enterarse de qué. Reúne lo que publicas y lo que sigues, describe para quién escribes y te enseña qué vale la pena mandarle a cada grupo."
+        lede: "Lievik lee lo que publicas y lo que sigues. Describe los grupos a los que escribes y te enseña qué vale la pena mandarle a cada uno."
         launch: "Abrir Lievik"
         see_how: "Ver cómo funciona"
-        quiet_note: "Entras con tu identidad de Nostr. Sin correo ni contraseña."
+        quiet_note: "Entras con tu identidad de Nostr en lugar de un correo y una contraseña."
+        price: "3 días gratis, luego 15.000 sats cada 30 días."
       desk:
         aria_label: "Ilustración: Lievik decide a qué audiencias le sirve una nota de Nostr"
         label: "Tu mesa de reparto"
@@ -50,17 +51,17 @@ es:
           copy: "Apunta qué recibió cada grupo, y la próxima actualización empezará por lo que ya sabes, no por suposiciones."
       how:
         eyebrow: "Cómo funciona Lievik"
-        heading: "Un solo sitio para todas tus conversaciones."
-        subheading: "Parte de cómo ya publicas y sigues a otra gente en Nostr."
+        heading: "De lo que publicas a quien debería leerlo."
+        subheading: "Empieza por lo que ya tienes en Nostr: tus notas y la gente a la que sigues."
         gather:
-          title: "Reúne lo que te llega"
-          copy: "Añade tu identidad de Nostr, las cuentas que sigues y los feeds RSS de los que te fías. Sus notas, artículos y enlaces acaban en el mismo sitio."
+          title: "Añade lo que publicas"
+          copy: "Añade tu identidad de Nostr, las cuentas que sigues y los feeds RSS de los que te fías. Sus notas, artículos y enlaces acaban en una sola lista."
         name:
-          title: "Ponle nombre a cada audiencia"
+          title: "Describe cada grupo"
           copy: "Crea un canal por cada grupo real al que escribes y cuenta con tus palabras qué le importa."
         share:
-          title: "Comparte con criterio"
-          copy: "Lievik ordena por relevancia, te ayuda a redactar la actualización y recuerda lo que ya usaste."
+          title: "Escribe con lo que encaja"
+          copy: "Lievik ordena lo que encaja con cada grupo y te ayuda a redactar la actualización. También recuerda lo que ya enviaste."
       install:
         eyebrow: "Móvil, tablet, ordenador"
         heading: "Instálalo como una app, en cualquier dispositivo."
@@ -88,9 +89,9 @@ es:
       pricing:
         eyebrow: "Precios"
         heading: "Tres días gratis. Si te sirve, pagas en sats."
-        subheading: "Tu clave de Nostr es la cuenta. Sin correo, sin tarjeta y sin suscripción que cancelar."
+        subheading: "Tu clave de Nostr es tu cuenta. Cuando quieras más días, pagas por Lightning, y nada se renueva solo."
         lievik:
-          label: "LIEVIK"
+          label: "Lievik"
           price: "3 días gratis"
           then: "después, 15.000 sats cada 30 días"
           trial: "La prueba empieza la primera vez que añades una fuente, la actualizas, pides valorar notas o le preguntas a la IA. Iniciar sesión no la activa."
@@ -98,14 +99,14 @@ es:
           pro_rata: "Paga la cantidad que quieras por Lightning y se abona por días: 7.500 sats son 15 días, mínimo 1.000."
           keep_days: "Si pagas durante la prueba, conservas los días que te quedaban."
         bundle:
-          label: "ACCESO TOTAL"
+          label: "Acceso total"
           price: "25.000 sats"
           then: "cada 30 días, para tres apps"
           covers_html: "Lievik, <a href=\"https://nalgorithm.cypherpunk.today\">nalgorithm</a> alojado (un feed de Nostr ordenado y resúmenes de voz) y la escritura con IA de <a href=\"https://emanator.cypherpunk.today\">Emanator</a> (un programador de publicaciones para Nostr)."
           saving: "Por separado cuestan 35.000 sats."
           keep_days: "Conservas los días que ya hubieras pagado en cualquiera de ellas."
         self_host:
-          label: "EN TU SERVIDOR"
+          label: "En tu servidor"
           price: "Gratis"
           then: "con tu propia clave de IA"
           copy_html: "Lievik es de código abierto. <a href=\"https://github.com/jooray/lievik\">Ejecútalo tú mismo</a> y no hay nada que pagar."
@@ -118,8 +119,26 @@ es:
         privacy: "Tu navegador se conecta a relays de Nostr y a los servidores de las imágenes de las publicaciones."
       closing:
         eyebrow: "Nuestra casa es Nostr"
-        heading: "Que cada mensaje parezca escrito para quien lo lee."
-        launch: "Abrir la app"
+        heading: "Manda a cada grupo lo que le interesa."
+        launch: "Abrir Lievik"
+      figure:
+        sent: "enviado el 12 nov"
+        not_sent: "aún no enviado"
+        below: "bajo el umbral"
+        sample: "Datos de ejemplo"
+        aria_label: "Una publicación de ejemplo puntuada para tres públicos"
+      story:
+        heading: "Hice Lievik para mí."
+        p1: "Publico todo el tiempo: notas en Nostr, artículos en mi blog, episodios de pódcast, cursos. Y escribo a muchos grupos distintos: un boletín, varios grupos de Signal, gente de los eventos que organizo, oyentes. Algunos saben de mí una vez al mes; otros, una vez al año."
+        p2: "Cada vez que me sentaba a escribir a uno de ellos volvían las mismas preguntas. ¿Qué he hecho desde la última vez que les escribí? ¿Qué parte de eso les importa de verdad? ¿Ya se lo había enviado? Las respuestas estaban repartidas entre feeds y mi cabeza, y se me olvidaban cosas."
+        p3: "Lievik guarda esa memoria por mí. Lee lo que publico, lo puntúa para cada grupo al que escribo y recuerda qué recibió ya cada uno. Lo uso cada vez que escribo. Es de código abierto y tú también puedes usarlo."
+        signature_html: "<a href=\"https://juraj.bednar.io/\">Juraj</a> - autor de Lievik"
+      screens:
+        heading: "Así se ve."
+        copy: "Son capturas de la app real con datos de ejemplo. Para escribir va mejor el ordenador; el móvil sirve para echar un vistazo."
+        channels_caption: "Canales: qué espera a cada público y cuándo le escribiste por última vez"
+        channel_caption: "Un canal: publicaciones ordenadas según encajan, con el motivo"
+        phone_caption: "En el móvil"
       footer:
         tagline: "© Lievik. Lo que importa, para quien importa."
         sign_in: "Inicia sesión con NIP-07 o con un firmador remoto NIP-46."

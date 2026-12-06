@@ -231,8 +231,9 @@ longer exists, upserts the rest, and stores `server_time` as the next `since` on
 `{"id","source_type":"nostr|rss|manual","identifier","name","description","distance","settings":{"include_replies","include_reposts","import_days"},"event_count","created_at","updated_at"}`
 
 **Channel**
-`{"id","name","description","language","prompt","content_prompt","content_language","content_style","settings":{"relevance_threshold":50,"humanize_output":true},"pending_count","created_at","updated_at"}`
-(`pending_count`: unused events at or above the threshold, as on the web channel list)
+`{"id","name","description","language","prompt","content_prompt","content_language","content_style","settings":{"relevance_threshold":50,"humanize_output":true},"pending_count","last_sent_at","created_at","updated_at"}`
+(`pending_count`: unused events at or above the threshold, as on the web channel list;
+`last_sent_at`: when an event in this channel was last marked used, or null; list only)
 
 **Event**
 ```json
@@ -302,7 +303,7 @@ ratings, best first (like the web cards), so `used` is always false there.
 
 - `GET /api/v1/channels` → `{"channels":[Channel…]}` (with `pending_count`)
 - `GET /api/v1/channels/:id` → `{"channel":Channel,"used_count","unused_count","default_prompt_template"}`
-- `GET /api/v1/channels/new` → `{"channel": {…Channel without id/pending_count/timestamps…}}` (defaults: prompt template, the user's content_style)
+- `GET /api/v1/channels/new` → `{"channel": {…Channel without id/pending_count/last_sent_at/timestamps…}}` (defaults: prompt template, the user's content_style)
 - `POST /api/v1/channels` `{"channel":{"name","description","language","prompt"}}` → `201 {"channel","notice","queued":N}`
 - `PATCH /api/v1/channels/:id` `{"channel":{name, description, language, prompt, content_prompt, content_language, content_style, settings:{relevance_threshold, humanize_output}}}`
   (the web's edit and settings forms combined) → `{"channel","notice"}`. `settings` is merged

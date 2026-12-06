@@ -15,8 +15,8 @@ event_open_on_web: {en: "%1$s (web)", sk: "%1$s (web)", cs: "%1$s (web)", es: "%
 
 error_session_ended:
   en: Your session ended. Please sign in again.
-  sk: Vaše prihlásenie skončilo. Prihláste sa znova.
-  cs: Vaše přihlášení skončilo. Přihlaste se znovu.
+  sk: Tvoje prihlásenie skončilo. Prihlás sa znova.
+  cs: Tvoje přihlášení skončilo. Přihlas se znovu.
   es: Tu sesión ha terminado. Vuelve a iniciar sesión.
 error_unexpected:
   en: The server sent a response the app can't read.
@@ -25,20 +25,20 @@ error_unexpected:
   es: El servidor envió una respuesta que la app no puede leer.
 error_server:
   en: Something went wrong on the server (%1$d). Try again in a moment.
-  sk: Na serveri sa niečo pokazilo (%1$d). Skúste to o chvíľu znova.
-  cs: Na serveru se něco pokazilo (%1$d). Zkuste to za chvíli znovu.
+  sk: Na serveri sa niečo pokazilo (%1$d). Skús to o chvíľu znova.
+  cs: Na serveru se něco pokazilo (%1$d). Zkus to za chvíli znovu.
   es: Algo salió mal en el servidor (%1$d). Inténtalo de nuevo en un momento.
 error_rate_limited:
   en: Too many requests. Wait a moment and try again.
-  sk: Príliš veľa požiadaviek. Chvíľu počkajte a skúste to znova.
-  cs: Příliš mnoho požadavků. Chvíli počkejte a zkuste to znovu.
+  sk: Príliš veľa požiadaviek. Chvíľu počkaj a skús to znova.
+  cs: Příliš mnoho požadavků. Chvíli počkej a zkus to znovu.
   es: Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.
 
-offline_title: {en: You're offline, sk: Ste offline, cs: Jste offline, es: Estás sin conexión}
+offline_title: {en: You're offline, sk: Si offline, cs: Jsi offline, es: Estás sin conexión}
 offline_body:
   en: This needs a connection to the server. Everything already synced is still available.
-  sk: Toto potrebuje spojenie so serverom. Všetko, čo je už synchronizované, máte stále k dispozícii.
-  cs: Tohle potřebuje spojení se serverem. Vše, co už je synchronizované, máte stále k dispozici.
+  sk: Toto potrebuje spojenie so serverom. Všetko, čo je už synchronizované, máš stále k dispozícii.
+  cs: Tohle potřebuje spojení se serverem. Vše, co už je synchronizované, máš stále k dispozici.
   es: Esto necesita conexión con el servidor. Todo lo ya sincronizado sigue disponible.
 offline_banner:
   en: Offline — showing saved data
@@ -69,8 +69,8 @@ sync_failed:
 update_required_title: {en: Update required, sk: Je potrebná aktualizácia, cs: Je nutná aktualizace, es: Actualización necesaria}
 update_required_body:
   en: This version of Lievik is too old for the server. Install the latest version to continue.
-  sk: Táto verzia Lieviku je pre server príliš stará. Ak chcete pokračovať, nainštalujte si najnovšiu verziu.
-  cs: Tato verze Lieviku je pro server příliš stará. Chcete-li pokračovat, nainstalujte si nejnovější verzi.
+  sk: Táto verzia Lieviku je pre server príliš stará. Ak chceš pokračovať, nainštaluj si najnovšiu verziu.
+  cs: Tato verze Lieviku je pro server příliš stará. Pokud chceš pokračovat, nainstaluj si nejnovější verzi.
   es: Esta versión de Lievik es demasiado antigua para el servidor. Instala la última versión para continuar.
 update_download: {en: Download update, sk: Stiahnuť aktualizáciu, cs: Stáhnout aktualizaci, es: Descargar actualización}
 update_available:
@@ -84,13 +84,13 @@ login_this_phone_heading: {en: Signer on this phone, sk: Podpisovač v tomto tel
 login_sign_in_with: {en: Sign in with %1$s, sk: Prihlásiť sa cez %1$s, cs: Přihlásit se přes %1$s, es: Iniciar sesión con %1$s}
 login_nip55_hint:
   en: "The signer asks twice: to share your public key, then to sign the login request."
-  sk: "Podpisovač sa opýta dvakrát: či môže zdieľať váš verejný kľúč a potom či môže podpísať žiadosť o prihlásenie."
-  cs: "Podepisovač se zeptá dvakrát: zda může sdílet váš veřejný klíč a potom zda může podepsat žádost o přihlášení."
+  sk: "Podpisovač sa opýta dvakrát: či môže zdieľať tvoj verejný kľúč a potom či môže podpísať žiadosť o prihlásenie."
+  cs: "Podepisovač se zeptá dvakrát: zda může sdílet tvůj veřejný klíč a potom zda může podepsat žádost o přihlášení."
   es: "El firmante te preguntará dos veces: para compartir tu clave pública y para firmar la solicitud de inicio de sesión."
 login_no_signer:
   en: No signer app is installed on this phone. Install Amber, or connect a signer on another device below.
-  sk: V tomto telefóne nie je nainštalovaný žiadny podpisovač. Nainštalujte si Amber alebo nižšie pripojte podpisovač na inom zariadení.
-  cs: V tomto telefonu není nainstalovaný žádný podepisovač. Nainstalujte si Amber nebo níže připojte podepisovač na jiném zařízení.
+  sk: V tomto telefóne nie je nainštalovaný žiadny podpisovač. Nainštaluj si Amber alebo nižšie pripoj podpisovač na inom zariadení.
+  cs: V tomto telefonu není nainstalovaný žádný podepisovač. Nainstaluj si Amber nebo níže připoj podepisovač na jiném zařízení.
   es: No hay ninguna app firmante instalada en este teléfono. Instala Amber o conecta abajo un firmante en otro dispositivo.
 login_get_amber: {en: Get Amber, sk: Stiahnuť Amber, cs: Stáhnout Amber, es: Obtener Amber}
 login_signer_cancelled:
@@ -109,13 +109,13 @@ login_advanced: {en: Advanced, sk: Rozšírené, cs: Pokročilé, es: Avanzado}
 login_server_label: {en: Server, sk: Server, cs: Server, es: Servidor}
 login_server_hint:
   en: For a self-hosted Lievik. Keep the default to use lievik.cypherpunk.today.
-  sk: Pre vlastnú inštaláciu Lieviku. Ak chcete používať lievik.cypherpunk.today, ponechajte predvolenú hodnotu.
-  cs: Pro vlastní instalaci Lieviku. Chcete-li používat lievik.cypherpunk.today, ponechte výchozí hodnotu.
+  sk: Pre vlastnú inštaláciu Lieviku. Ak chceš používať lievik.cypherpunk.today, nechaj predvolenú hodnotu.
+  cs: Pro vlastní instalaci Lieviku. Pokud chceš používat lievik.cypherpunk.today, nech výchozí hodnotu.
   es: Para un Lievik autoalojado. Deja el valor predeterminado para usar lievik.cypherpunk.today.
 login_server_invalid:
   en: Enter an address that starts with https://
-  sk: Zadajte adresu, ktorá začína https://
-  cs: Zadejte adresu, která začíná https://
+  sk: Zadaj adresu, ktorá začína https://
+  cs: Zadej adresu, která začíná https://
   es: Introduce una dirección que empiece por https://
 login_server_insecure:
   en: Without https:// your login travels unencrypted.
@@ -142,7 +142,7 @@ percent: {en: "%1$d%%", sk: "%1$d %%", cs: "%1$d %%", es: "%1$d %%"}
 relevance_description: {en: "Relevance %1$d%%", sk: "Relevancia %1$d %%", cs: "Relevance %1$d %%", es: "Relevancia %1$d %%"}
 linked_content: {en: Linked content, sk: Prepojený obsah, cs: Propojený obsah, es: Contenido enlazado}
 discard: {en: Discard, sk: Zahodiť, cs: Zahodit, es: Descartar}
-unsaved_changes: {en: You have unsaved changes., sk: Máte neuložené zmeny., cs: Máte neuložené změny., es: Tienes cambios sin guardar.}
+unsaved_changes: {en: You have unsaved changes., sk: Máš neuložené zmeny., cs: Máš neuložené změny., es: Tienes cambios sin guardar.}
 activity_stale: {en: stale, sk: zaseknuté, cs: zaseknuté, es: atascado}
 token_this_device: {en: This device, sk: Toto zariadenie, cs: Toto zařízení, es: Este dispositivo}
 
@@ -172,8 +172,8 @@ billing_open_invoice: {en: Open invoice, sk: Otvoriť faktúru, cs: Otevřít fa
 billing_pending_title: {en: Unpaid invoices, sk: Nezaplatené faktúry, cs: Nezaplacené faktury, es: Facturas pendientes}
 billing_payment_hint:
   en: Lievik opens the invoice in your browser. Come back here once it is paid.
-  sk: Lievik otvorí faktúru v prehliadači. Po zaplatení sa sem vráťte.
-  cs: Lievik otevře fakturu v prohlížeči. Po zaplacení se sem vraťte.
+  sk: Lievik otvorí faktúru v prehliadači. Po zaplatení sa sem vráť.
+  cs: Lievik otevře fakturu v prohlížeči. Po zaplacení se sem vrať.
   es: Lievik abre la factura en tu navegador. Vuelve aquí cuando esté pagada.
 billing_not_settled:
   en: The payment hasn't arrived yet.

@@ -5,10 +5,10 @@
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
       </svg>
     <% end %>
-    <h1 class="text-2xl font-bold text-gray-900 dark:text-white"><%= t(".title") %></h1>
+    <h1 class="text-3xl font-semibold text-gray-900 dark:text-white"><%= t(".title") %></h1>
   </div>
 
-  <div class="bg-white dark:bg-gray-800 shadow rounded-lg">
+  <div class="bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700/70">
     <div class="px-4 py-5 sm:p-6">
       <h2 class="text-lg font-medium text-gray-900 dark:text-white mb-1"><%= @channel.name %></h2>
       <p class="text-sm text-gray-500 dark:text-gray-400 mb-6"><%= @channel.description %></p>
@@ -66,7 +66,7 @@
 
           <div class="space-y-2">
             <div class="flex items-start p-3 border border-gray-300 dark:border-gray-600 rounded-lg">
-              <span class="mt-0.5 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200">
+              <span class="mt-0.5 inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200">
                 <%= t(".current") %>
               </span>
               <div class="ml-3">
@@ -80,7 +80,7 @@
             </div>
 
             <div class="flex items-start p-3 border border-dashed border-gray-300 dark:border-gray-600 rounded-lg opacity-60">
-              <span class="mt-0.5 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300">
+              <span class="mt-0.5 inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300">
                 <%= t(".soon") %>
               </span>
               <div class="ml-3">
@@ -184,7 +184,7 @@
 
         <!-- Actions -->
         <div class="flex items-center justify-between pt-6 border-t border-gray-200 dark:border-gray-700">
-          <%= link_to t("common.cancel"), @channel, class: "text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white" %>
+          <%= link_to t("common.cancel"), @channel, class: "inline-flex justify-center rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 py-2 px-4 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50" %>
           <%= form.submit t(".save"), class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500" %>
         </div>
       <% end %>
@@ -192,7 +192,7 @@
   </div>
 
   <!-- Danger Zone -->
-  <div class="bg-red-50 dark:bg-red-900/20 shadow rounded-lg">
+  <div class="bg-red-50 dark:bg-red-900/20 rounded-md border border-gray-200 dark:border-gray-700/70">
     <div class="px-4 py-5 sm:p-6">
       <h3 class="text-lg font-medium text-red-900 dark:text-red-200 mb-2"><%= t(".danger_zone") %></h3>
       <p class="text-sm text-red-700 dark:text-red-300 mb-4">
@@ -214,27 +214,27 @@
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: #9333ea;
+    background: var(--color-blue-600);
     cursor: pointer;
     border: 2px solid white;
-    box-shadow: 0 0 2px rgba(0,0,0,0.3);
+    box-shadow: 0 0 0 1px rgb(45 47 51 / 0.25);
   }
 
   input[type="range"].slider::-moz-range-thumb {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: #9333ea;
+    background: var(--color-blue-600);
     cursor: pointer;
     border: 2px solid white;
-    box-shadow: 0 0 2px rgba(0,0,0,0.3);
+    box-shadow: 0 0 0 1px rgb(45 47 51 / 0.25);
   }
 
   input[type="range"].slider::-webkit-slider-thumb:hover {
-    background: #7e22ce;
+    background: var(--color-blue-700);
   }
 
   input[type="range"].slider::-moz-range-thumb:hover {
-    background: #7e22ce;
+    background: var(--color-blue-700);
   }
 </style>
