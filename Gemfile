@@ -110,4 +110,4 @@ group :development do
 end
 
 # Rails' own strings (validation messages, dates, number formats) in sk/cs/es
-gem "rails-i18n", "~> 8.0"
+gem "rails-i18n", "~> 8.1"
