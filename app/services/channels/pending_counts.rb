@@ -9,6 +9,8 @@ module Channels
   # settings column, so instead of a (DB-specific) json_extract comparison we
   # fold the already-loaded thresholds into a single OR'd predicate — still one
   # query, no N+1, and identical on SQLite and MariaDB.
+  #
+  # A cluster counts once (`visible`), as it is listed once.
   module PendingCounts
     def self.for(channels)
       thresholds = channels.map { |c| [ c.id, c.relevance_threshold ] }
@@ -20,7 +22,7 @@ module Channels
         )
       end.join(" OR ")
 
-      ChannelEvent.unused.where(predicate).group(:channel_id).count
+      ChannelEvent.unused.visible.where(predicate).group(:channel_id).count
     end
   end
 end

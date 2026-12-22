@@ -24,6 +24,9 @@ RSpec.describe "App API cross-user isolation", type: :request do
   let!(:foreign_content) { foreign_channel.channel_contents.create!(user: stranger, title: "Theirs", content: "SECRET-STRANGER-DRAFT") }
   let!(:foreign_log) { ActivityLog.create!(user: stranger, activity_type: "rating", status: :running, metadata: { "channel_id" => foreign_channel.id }) }
   let!(:foreign_token) { ApiToken.generate(stranger, name: "theirs") }
+  let!(:foreign_second_event) { foreign_source.events.create!(external_id: "s2", content: "SECRET-STRANGER-CONTENT again", published_at: 1.day.ago) }
+  let!(:foreign_cluster) { Clustering::Actions.new(stranger).merge([ foreign_event.id, foreign_second_event.id ]).cluster }
+  let!(:foreign_similarity) { EventSimilarity.record!(user: stranger, a_id: foreign_event.id, b_id: foreign_second_event.id, level: 2, subject: "SECRET-STRANGER-SUBJECT") }
 
   before do
     clear_enqueued_jobs
@@ -63,6 +66,9 @@ RSpec.describe "App API cross-user isolation", type: :request do
       [ :post, "/api/v1/channels/#{owner_channel.id}/contents/#{foreign_content.id}/revert" ],
       [ :get, "/api/v1/events/#{foreign_event.id}" ],
       [ :post, "/api/v1/events/#{foreign_event.id}/mark_used", { channel_event_ids: [ foreign_channel_event.id ] } ],
+      [ :post, "/api/v1/events/#{foreign_event.id}/cluster/detach" ],
+      [ :post, "/api/v1/events/#{foreign_event.id}/cluster/primary" ],
+      [ :post, "/api/v1/event_similarities/#{foreign_similarity.id}/dismiss" ],
       [ :get, "/api/v1/activity_logs/#{foreign_log.id}/dev_logs" ],
       [ :post, "/api/v1/activity_logs/#{foreign_log.id}/cancel" ],
       [ :post, "/api/v1/activity_logs/#{foreign_log.id}/retry" ],
@@ -83,6 +89,25 @@ RSpec.describe "App API cross-user isolation", type: :request do
     expect(ChannelContent.where(channel: foreign_channel).count).to eq(1)
     expect(RateEventsJob).not_to have_been_enqueued
     expect(SourceIngestionJob).not_to have_been_enqueued
+    expect(foreign_cluster.reload).to have_attributes(events_count: 2, primary_locked: false)
+    expect(foreign_similarity.reload.dismissed_at).to be_nil
+  end
+
+  it "never pulls another user's events into the caller's cluster" do
+    second = owner_source.events.create!(external_id: "o2", content: "Owner note two", published_at: 1.day.ago)
+
+    api_post "/api/v1/event_clusters/merge", token, params: { event_ids: [ owner_event.id, foreign_event.id ] }
+    expect(response).to have_http_status(:unprocessable_content)
+    expect(json["code"]).to eq("too_few")
+
+    api_post "/api/v1/event_clusters/merge", token, params: { event_ids: [ owner_event.id, second.id, foreign_event.id, foreign_second_event.id ] }
+    expect(response).to have_http_status(:ok)
+    expect(json.dig("cluster", "event_ids")).to eq([ owner_event.id, second.id ].sort)
+    expect(foreign_event.reload.event_cluster_id).to eq(foreign_cluster.id)
+
+    api_get "/api/v1/events/#{owner_event.id}", token
+    expect(response.body).not_to include("SECRET-STRANGER")
+    expect(json["cluster_events"].map { |e| e["id"] }).to eq([ second.id ])
   end
 
   it "ignores another user's event ids inside the caller's own channel" do

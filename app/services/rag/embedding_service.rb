@@ -3,6 +3,10 @@
 module Rag
   class EmbeddingService
     class EmbeddingError < StandardError; end
+    class ContextLengthExceeded < EmbeddingError; end
+
+    SHORTEN_FACTOR = 0.7
+    MIN_CHARS = 200
 
     # Explicit timeouts: without them a stalled Ollama pins a queue thread forever.
     CONNECT_TIMEOUT = 5
@@ -21,28 +25,21 @@ module Rag
 
       # Truncate to stay within model's context limit (configurable in lievik.yml)
       # Use omission: '' to avoid adding "..." which could push over the limit
-      truncated_text = text.to_s.strip.truncate(@max_chars, omission: "")
+      input = text.to_s.strip.truncate(@max_chars, omission: "")
 
-      response = http_client.post(@ollama_url, json: {
-        model: @model,
-        prompt: truncated_text
-      })
+      # max_chars is a guess: the model's limit is in tokens, and Slovak or
+      # Czech text runs to roughly twice as many tokens per character as
+      # English. A text that still does not fit is shortened and tried again,
+      # because an event without a vector is invisible to Ask Content and to
+      # clustering for good.
+      loop do
+        return request_embedding(input)
+      rescue ContextLengthExceeded
+        shorter = input.truncate((input.length * SHORTEN_FACTOR).floor, omission: "")
+        raise if shorter.length < MIN_CHARS || shorter.length >= input.length
 
-      if response.is_a?(HTTPX::ErrorResponse)
-        raise EmbeddingError, "Failed to connect to Ollama: #{response.error&.message}"
+        input = shorter
       end
-
-      unless response.status == 200
-        raise EmbeddingError, "Ollama embedding failed: #{response.status} - #{response.body.to_s.truncate(500)}"
-      end
-
-      begin
-        result = JSON.parse(response.body.to_s)
-      rescue JSON::ParserError => e
-        raise EmbeddingError, "Malformed Ollama response: #{e.message}"
-      end
-
-      validate_embedding!(result.is_a?(Hash) ? result["embedding"] : nil)
     rescue HTTPX::Error, IOError, SystemCallError => e
       raise EmbeddingError, "Failed to connect to Ollama: #{e.class} - #{e.message}"
     end
@@ -62,6 +59,29 @@ module Rag
     end
 
     private
+
+    def request_embedding(input)
+      response = http_client.post(@ollama_url, json: { model: @model, prompt: input })
+
+      if response.is_a?(HTTPX::ErrorResponse)
+        raise EmbeddingError, "Failed to connect to Ollama: #{response.error&.message}"
+      end
+
+      unless response.status == 200
+        body = response.body.to_s
+        raise ContextLengthExceeded, "Ollama: #{body.truncate(200)}" if body.match?(/context length|too long|exceeds/i)
+
+        raise EmbeddingError, "Ollama embedding failed: #{response.status} - #{body.truncate(500)}"
+      end
+
+      begin
+        result = JSON.parse(response.body.to_s)
+      rescue JSON::ParserError => e
+        raise EmbeddingError, "Malformed Ollama response: #{e.message}"
+      end
+
+      validate_embedding!(result.is_a?(Hash) ? result["embedding"] : nil)
+    end
 
     def http_client
       @http_client ||= HTTPX.with(

@@ -11,9 +11,14 @@ module Api
         listing = ChannelEvents::Listing.new(@channel, show_used: truthy_param?(:show_used), search: params[:search], sort: params[:sort])
         page = paginate(listing.scope.includes(event: { channel_events: :channel }))
         events = EventSerializer.many(page.map(&:event), serialization_context)
+        members = listing.cluster_members(page.to_a)
+        member_json = EventSerializer.many(members.values.flatten, serialization_context).index_by { |event| event[:id] }
 
         render json: {
-          items: page.each_with_index.map { |ce, i| { channel_event: Serializers.channel_event(ce), event: events[i] } },
+          items: page.each_with_index.map do |ce, i|
+            others = members[ce.event.event_cluster_id] || []
+            { channel_event: Serializers.channel_event(ce), event: events[i], cluster_events: others.map { |other| member_json[other.id] } }
+          end,
           meta: pagination_meta(page),
           used_count: listing.counts[:used],
           unused_count: listing.counts[:unused],

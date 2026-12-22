@@ -65,6 +65,17 @@ interface LievikDao {
 
     @Upsert suspend fun upsertEvents(rows: List<EventEntity>)
 
+    /** Every cached member of these clusters, richest-looking (longest) first. */
+    @Query("SELECT * FROM events WHERE clusterId IN (:clusterIds) ORDER BY LENGTH(content) DESC, id ASC")
+    fun clusterEvents(clusterIds: List<Long>): Flow<List<EventEntity>>
+
+    /** The other events of the clusters these events are in (a cluster is used as one item). */
+    @Query(
+        "SELECT id FROM events WHERE id NOT IN (:eventIds) AND clusterId IN " +
+            "(SELECT clusterId FROM events WHERE id IN (:eventIds) AND clusterId IS NOT NULL)",
+    )
+    suspend fun clusterSiblingIds(eventIds: List<Long>): List<Long>
+
     @Query("DELETE FROM events WHERE sourceId IN (:sourceIds)")
     suspend fun deleteEventsOfSources(sourceIds: List<Long>)
 
@@ -86,7 +97,7 @@ interface LievikDao {
 
     @Query(
         "SELECT SUM(CASE WHEN ce_used = 0 THEN 1 ELSE 0 END) AS unused, SUM(CASE WHEN ce_used = 1 THEN 1 ELSE 0 END) AS used " +
-            "FROM channel_events WHERE ce_channel_id = :channelId AND ce_score >= :threshold",
+            "FROM channel_events WHERE ce_channel_id = :channelId AND ce_score >= :threshold AND ce_collapsed = 0",
     )
     fun usageCounts(channelId: Long, threshold: Int): Flow<UsageCounts>
 

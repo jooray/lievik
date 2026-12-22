@@ -86,7 +86,7 @@ data class ChannelEntity(
  */
 @Entity(
     tableName = "events",
-    indices = [Index("sourceId"), Index("publishedAtMillis")],
+    indices = [Index("sourceId"), Index("publishedAtMillis"), Index("clusterId")],
 )
 data class EventEntity(
     @PrimaryKey val id: Long,
@@ -106,6 +106,8 @@ data class EventEntity(
     val authorNpub: String?,
     val sourceUrl: String?,
     val nostrUri: String? = null,
+    val language: String? = null,
+    val clusterId: Long? = null,
     val imagesJson: String,
     val referencesJson: String,
     val topChannelsJson: String,
@@ -120,6 +122,8 @@ data class EventEntity(
         images = decode(imagesJson, ListSerializer(kotlinx.serialization.serializer<String>())),
         references = decode(referencesJson, ListSerializer(Reference.serializer())),
         topChannels = decode(topChannelsJson, ListSerializer(TopChannel.serializer())),
+        language = language,
+        clusterId = clusterId,
     )
 
     companion object {
@@ -133,6 +137,8 @@ data class EventEntity(
             authorName = e.author?.name, authorPicture = e.author?.pictureUrl, authorNpub = e.author?.npub,
             sourceUrl = e.sourceUrl,
             nostrUri = e.nostrUri,
+            language = e.language,
+            clusterId = e.clusterId,
             imagesJson = ApiJson.encodeToString(ListSerializer(kotlinx.serialization.serializer<String>()), e.images),
             referencesJson = ApiJson.encodeToString(ListSerializer(Reference.serializer()), e.references),
             topChannelsJson = ApiJson.encodeToString(ListSerializer(TopChannel.serializer()), e.topChannels),
@@ -158,12 +164,14 @@ data class ChannelEventEntity(
     @ColumnInfo(name = "ce_used_at") val usedAt: String?,
     @ColumnInfo(name = "ce_updated_at") val updatedAt: String?,
     @ColumnInfo(name = "ce_engine") val engine: String?,
+    /** A cluster member hidden under the row the channel shows (the server decides which). */
+    @ColumnInfo(name = "ce_collapsed", defaultValue = "0") val collapsed: Boolean = false,
 ) {
-    fun toModel() = ChannelEvent(id, channelId, eventId, relevanceScore, relevanceReason, used, usedAt, updatedAt, engine)
+    fun toModel() = ChannelEvent(id, channelId, eventId, relevanceScore, relevanceReason, used, usedAt, updatedAt, engine, collapsed = collapsed)
 
     companion object {
         fun from(c: ChannelEvent) = ChannelEventEntity(
-            c.id, c.channelId, c.eventId, c.relevanceScore, c.relevanceReason, c.used, c.usedAt, c.updatedAt, c.engine,
+            c.id, c.channelId, c.eventId, c.relevanceScore, c.relevanceReason, c.used, c.usedAt, c.updatedAt, c.engine, c.collapsed,
         )
     }
 }

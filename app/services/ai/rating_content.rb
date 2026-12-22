@@ -24,7 +24,28 @@ module Ai
       linked_context = prepare_linked_content(event)
       parts << linked_context if linked_context.present?
 
+      cluster_context = prepare_cluster(event)
+      parts << cluster_context if cluster_context.present?
+
       parts.join("\n\n")
+    end
+
+    # A clustered event is rated as the whole item (RateEventsJob), so the
+    # judge also sees what the other members add: the note that says why the
+    # episode matters, the chat message with the practical detail. Short
+    # excerpts, because the rated member already carries the bulk.
+    CLUSTER_MEMBERS = 4
+    CLUSTER_MEMBER_CHARS = 500
+
+    def prepare_cluster(event)
+      siblings = event.cluster_siblings.first(CLUSTER_MEMBERS)
+      return nil if siblings.empty?
+
+      lines = siblings.map do |sibling|
+        "- [#{sibling.source.source_type}, #{sibling.published_at.to_date.iso8601}] #{sibling.content.to_s.squish.truncate(CLUSTER_MEMBER_CHARS)}"
+      end
+
+      "The same item was also posted elsewhere (same subject, judge them together as one item):\n#{lines.join("\n")}"
     end
 
     def prepare_linked_content(event)

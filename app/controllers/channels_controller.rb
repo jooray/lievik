@@ -44,6 +44,8 @@ class ChannelsController < ApplicationController
         @channel_events_with_selected = [ @selected_channel_event ] + other_events
       end
     end
+
+    @cluster_members = listing.cluster_members(@channel_events_with_selected || @channel_events.to_a)
   end
 
   def new

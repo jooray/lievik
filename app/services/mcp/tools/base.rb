@@ -103,6 +103,8 @@ module Mcp
           content: event.content,
           content_resolved: event.content_for_embedding,
           linked_urls: include_links ? event.linked_contents.pluck(:url) : nil,
+          # Other events of the same cluster: the same item posted elsewhere.
+          same_item_event_ids: event.event_cluster_id ? event.cluster_siblings.map(&:id).presence : nil,
           channel_ratings: channel_ratings
         }.compact
       end

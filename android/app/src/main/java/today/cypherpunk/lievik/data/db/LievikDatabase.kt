@@ -9,7 +9,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [SourceEntity::class, ChannelEntity::class, EventEntity::class, ChannelEventEntity::class, ContentEntity::class],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 abstract class LievikDatabase : RoomDatabase() {
@@ -24,7 +24,7 @@ abstract class LievikDatabase : RoomDatabase() {
          */
         fun create(context: Context): LievikDatabase =
             Room.databaseBuilder(context, LievikDatabase::class.java, "lievik.db")
-                .addMigrations(MIGRATION_1_2)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                 .fallbackToDestructiveMigration(dropAllTables = true)
                 .build()
     }
@@ -34,5 +34,19 @@ abstract class LievikDatabase : RoomDatabase() {
 private val MIGRATION_1_2 = object : Migration(1, 2) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL("ALTER TABLE events ADD COLUMN nostrUri TEXT")
+    }
+}
+
+/**
+ * Event clusters: events of one item share `clusterId`, and a channel lists
+ * only the rating that is not `ce_collapsed`. Existing rows get their values
+ * through the normal sync, because the server touches every row it clusters.
+ */
+private val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE events ADD COLUMN language TEXT")
+        db.execSQL("ALTER TABLE events ADD COLUMN clusterId INTEGER")
+        db.execSQL("CREATE INDEX IF NOT EXISTS index_events_clusterId ON events(clusterId)")
+        db.execSQL("ALTER TABLE channel_events ADD COLUMN ce_collapsed INTEGER NOT NULL DEFAULT 0")
     }
 }

@@ -14,6 +14,12 @@ development:
     class: RefreshAllSourcesJob
     schedule: every hour
 
+  # Embeds and clusters whatever ProcessNewEventsJob missed (a `class:` entry,
+  # so it runs on the default queue).
+  cluster_pending_events:
+    class: ClusterPendingEventsJob
+    schedule: every 30 minutes
+
   cleanup_stale_activity_logs:
     command: "ActivityLog.mark_stale_as_failed!"
     schedule: every 5 minutes
@@ -37,6 +43,12 @@ development:
 production:
   refresh_all_sources:
     class: RefreshAllSourcesJob
+    schedule: every 30 minutes
+
+  # Embeds and clusters whatever ProcessNewEventsJob missed (a `class:` entry,
+  # so it runs on the default queue).
+  cluster_pending_events:
+    class: ClusterPendingEventsJob
     schedule: every 30 minutes
 
   cleanup_stale_activity_logs:

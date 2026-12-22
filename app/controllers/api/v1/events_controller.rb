@@ -21,6 +21,11 @@ module Api
         render json: {
           event: EventSerializer.one(event, serialization_context),
           channel_events: channel_events.map { |ce| Serializers.channel_event(ce, channel_name: true) },
+          cluster: Serializers.event_cluster(event.event_cluster),
+          cluster_events: EventSerializer.many(event.cluster_siblings, serialization_context),
+          cluster_suggestions: Clustering::Actions.new(current_user).suggestions_for(event).map do |similarity, other|
+            { id: similarity.id, subject: similarity.subject, reason: similarity.reason, event: EventSerializer.one(other, serialization_context) }
+          end,
           linked_contents: event.linked_contents.map do |lc|
             { url: lc.url, title: lc.title, summary: lc.metadata.is_a?(Hash) ? lc.metadata["summary"] : nil, fetched_at: Context.iso(lc.fetched_at) }
           end

@@ -240,6 +240,10 @@ data class Event(
     val images: List<String> = emptyList(),
     val references: List<Reference> = emptyList(),
     val topChannels: List<TopChannel> = emptyList(),
+    /** ISO 639-1, null until the server's clustering has looked at the event. */
+    val language: String? = null,
+    /** Events about the same item share one (docs/API_V1.md "Event clusters"). */
+    val clusterId: Long? = null,
 )
 
 @Serializable
@@ -254,7 +258,24 @@ data class ChannelEvent(
     val updatedAt: String? = null,
     val engine: String? = null,
     val channelName: String? = null,
+    /** A cluster member the channel does not list on its own. */
+    val collapsed: Boolean = false,
 )
+
+@Serializable
+data class EventCluster(
+    val id: Long,
+    val primaryEventId: Long? = null,
+    val primaryLocked: Boolean = false,
+    val eventIds: List<Long> = emptyList(),
+)
+
+/** A "same project, different news" pair the server kept apart. */
+@Serializable
+data class ClusterSuggestion(val id: Long, val subject: String? = null, val reason: String? = null, val event: Event)
+
+@Serializable
+data class ClusterActionResponse(val notice: String? = null, val cluster: EventCluster? = null)
 
 @Serializable
 data class ActivityLog(
@@ -417,7 +438,7 @@ data class ChannelForm(
 )
 
 @Serializable
-data class CurationItem(val channelEvent: ChannelEvent, val event: Event)
+data class CurationItem(val channelEvent: ChannelEvent, val event: Event, val clusterEvents: List<Event> = emptyList())
 
 @Serializable
 data class ChannelEventsResponse(
@@ -465,6 +486,9 @@ data class EventDetailResponse(
     val event: Event,
     val channelEvents: List<ChannelEvent> = emptyList(),
     val linkedContents: List<LinkedContent> = emptyList(),
+    val cluster: EventCluster? = null,
+    val clusterEvents: List<Event> = emptyList(),
+    val clusterSuggestions: List<ClusterSuggestion> = emptyList(),
 )
 
 @Serializable

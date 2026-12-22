@@ -17,6 +17,9 @@ enum class CurationSort(val wire: String) {
  * - only ratings at or above the channel's threshold (unrated rows never match);
  * - unused only, unless [showUsed] — then used ones are pinned to the bottom
  *   whatever the sort;
+ * - a cluster (the same item from several sources) shows as one row, the
+ *   one the server did not mark collapsed — except in a search, which looks
+ *   inside every member;
  * - [search] is a plain substring of the content (LIKE with escaped
  *   metacharacters, so a "%" does not match everything);
  * - relevance = score desc; newest/oldest = published_at with id as tie-break.
@@ -34,6 +37,8 @@ data class CurationQuery(
         append("JOIN events ON events.id = channel_events.ce_event_id ")
         append("WHERE channel_events.ce_channel_id = ? AND channel_events.ce_score >= ?")
         if (!showUsed) append(" AND channel_events.ce_used = 0")
+        // A cluster is listed once; a search looks inside every member.
+        if (search.isBlank()) append(" AND channel_events.ce_collapsed = 0")
         if (search.isNotBlank()) append(" AND events.content LIKE ? ESCAPE '!'")
         append(" ORDER BY channel_events.ce_used ASC, ")
         append(

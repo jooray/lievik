@@ -32,6 +32,8 @@ module Api
           nostr_uri: nostr_uri(event),
           images: images(event, context),
           references: references(event.content, context),
+          language: event.language,
+          cluster_id: event.event_cluster_id,
           top_channels: event.top_channel_events.map do |ce|
             { channel_id: ce.channel_id, channel_name: ce.channel&.name, relevance_score: ce.relevance_score, used: ce.used }
           end

@@ -1,0 +1,35 @@
+en:
+  event_clusters:
+    not_found: "That post is not part of a group"
+    merge:
+      button: "Same item"
+      hint: "Group the selected posts as one item"
+      too_few: "Select at least two posts to group"
+      notice:
+        one: "%{count} post grouped as one item"
+        other: "%{count} posts grouped as one item"
+    detach:
+      notice: "Post removed from the group"
+    set_primary:
+      notice: "Main post changed"
+    dismiss_suggestion:
+      notice: "Suggestion dismissed"
+    members:
+      more:
+        one: "+%{count} about the same item"
+        other: "+%{count} about the same item"
+      view: "View"
+      make_primary: "Make main"
+      make_primary_hint: "Show this post for the whole group, in every channel"
+      detach: "Remove"
+      detach_hint: "This is a different item: take it out of the group for good"
+    panel:
+      title: "About the same item"
+      primary: "Main post"
+      detach_this: "Remove this post"
+      hint: "These posts are rated and used as one item. Marking one as used marks them all."
+    suggestions:
+      title: "Same project, different news"
+      hint: "Related posts that were kept apart. Group them if you would cover them as one item."
+      merge: "Group"
+      dismiss: "Keep apart"

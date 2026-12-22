@@ -31,7 +31,10 @@ module Mcp
         limit = fetch_int(:limit, default: DEFAULT_LIMIT, min: 1, max: MAX_LIMIT)
         offset = fetch_int(:offset, default: 0, min: 0, max: 1_000_000)
 
+        # A cluster (the same item from several sources) is listed once, as
+        # the member this channel shows; `same_item_event_ids` names the rest.
         scope = channel.channel_events
+          .visible
           .includes(event: :source, channel: nil)
           .above_threshold(min_score)
           .by_relevance

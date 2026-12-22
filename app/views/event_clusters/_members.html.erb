@@ -1,0 +1,38 @@
+<%# The other members of a cluster, under the card of the one that is shown.
+    locals: members (Events, richest first), open (bool, optional).
+    A <details>, so it needs no JavaScript and no inline handler (CSP). The
+    buttons are real forms; keep this partial OUTSIDE any <label>, or a click
+    would also toggle the card's checkbox. %>
+<% open = local_assigns.fetch(:open, false) %>
+<details class="mt-3 rounded-md border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/40" <%= "open" if open %>>
+  <summary class="flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-3 sm:py-2 text-xs text-gray-600 dark:text-gray-300 cursor-pointer select-none">
+    <svg class="h-3.5 w-3.5 shrink-0 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h10a2 2 0 012 2v10a2 2 0 01-2 2H8a2 2 0 01-2-2V9a2 2 0 012-2zM4 17V5a2 2 0 012-2h10"/>
+    </svg>
+    <span class="font-medium"><%= t("event_clusters.members.more", count: members.size) %></span>
+    <% members.map { |member| source_label(member.source) }.uniq.first(4).each do |label| %>
+      <span class="px-1.5 py-0.5 rounded bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-200"><%= label %></span>
+    <% end %>
+  </summary>
+  <ul class="divide-y divide-gray-200 dark:divide-gray-700 border-t border-gray-200 dark:border-gray-700">
+    <% members.each do |member| %>
+      <li class="px-3 py-3">
+        <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-1">
+          <span class="text-xs text-gray-500 dark:text-gray-400">
+            <%= t("events.from_source", source: source_label(member.source)) %> · <%= time_ago(member.published_at) %>
+          </span>
+          <span class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <%= link_to t("event_clusters.members.view"), event_path(member), class: "py-2 sm:py-0 text-xs text-purple-600 dark:text-purple-400 hover:underline" %>
+            <%= button_to t("event_clusters.members.make_primary"), primary_event_cluster_path(member), method: :post,
+                  form: { class: "inline" }, title: t("event_clusters.members.make_primary_hint"),
+                  class: "py-2 sm:py-0 text-xs text-gray-600 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 underline cursor-pointer" %>
+            <%= button_to t("event_clusters.members.detach"), detach_event_cluster_path(member), method: :post,
+                  form: { class: "inline" }, title: t("event_clusters.members.detach_hint"),
+                  class: "py-2 sm:py-0 text-xs text-gray-600 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 underline cursor-pointer" %>
+          </span>
+        </div>
+        <p class="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-wrap"><%= nostr_content_preview(member, length: 300) %></p>
+      </li>
+    <% end %>
+  </ul>
+</details>

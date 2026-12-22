@@ -39,6 +39,10 @@ default: &default
       link_summarization: deepseek-v4-1-flash-1214
       rag_chat: claude-sonnet-5-5
       query_rewriting: deepseek-v4-1-flash-1214
+      # "Are these two posts the same item?" (Clustering::Verifier). Needs a
+      # chat model: the decision model cannot tell the same item from more
+      # news about the same project.
+      clustering: deepseek-v4-1-flash-1214
       channel_proposal: claude-sonnet-5-5
       content_generation: claude-sonnet-5-5
       content_refinement: claude-sonnet-5-5

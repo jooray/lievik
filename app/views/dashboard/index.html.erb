@@ -97,6 +97,7 @@
                 <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
                   <span><%= t("events.from_source", source: source_label(event.source)) %></span>
                   <span><%= time_ago(event.published_at) %></span>
+                  <%= cluster_chip(event) %>
                   <span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200">
                     <%= event_type_label(event.event_type) %>
                   </span>

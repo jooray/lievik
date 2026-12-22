@@ -10,6 +10,10 @@ class User < ApplicationRecord
   has_many :activity_logs, dependent: :destroy
   has_many :channel_contents, dependent: :destroy
   has_many :api_tokens, dependent: :destroy
+  # After :sources — destroying the events first lets each one tidy up its
+  # cluster, and what is left here is only empty shells and verdict rows.
+  has_many :event_similarities, dependent: :delete_all
+  has_many :event_clusters, dependent: :destroy
 
   validates :npub, presence: true, uniqueness: true
   validates :pubkey_hex, presence: true, uniqueness: true

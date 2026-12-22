@@ -1,0 +1,35 @@
+es:
+  event_clusters:
+    not_found: "Esa publicación no forma parte de ningún grupo"
+    merge:
+      button: "Lo mismo"
+      hint: "Agrupar las publicaciones seleccionadas como un solo elemento"
+      too_few: "Selecciona al menos dos publicaciones"
+      notice:
+        one: "%{count} publicación agrupada como un solo elemento"
+        other: "%{count} publicaciones agrupadas como un solo elemento"
+    detach:
+      notice: "Publicación quitada del grupo"
+    set_primary:
+      notice: "Publicación principal cambiada"
+    dismiss_suggestion:
+      notice: "Sugerencia descartada"
+    members:
+      more:
+        one: "+%{count} sobre lo mismo"
+        other: "+%{count} sobre lo mismo"
+      view: "Ver"
+      make_primary: "Hacer principal"
+      make_primary_hint: "Mostrar esta publicación por todo el grupo, en todos los canales"
+      detach: "Quitar"
+      detach_hint: "Es otra cosa: sácala del grupo definitivamente"
+    panel:
+      title: "Sobre lo mismo"
+      primary: "Publicación principal"
+      detach_this: "Quitar esta publicación"
+      hint: "Estas publicaciones se valoran y se usan como un solo elemento. Si marcas una como usada, se marcan todas."
+    suggestions:
+      title: "Mismo proyecto, otra novedad"
+      hint: "Publicaciones relacionadas que quedaron separadas. Agrúpalas si las tratarías como un solo tema."
+      merge: "Agrupar"
+      dismiss: "Mantener separadas"

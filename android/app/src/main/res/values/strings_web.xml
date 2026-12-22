@@ -411,6 +411,22 @@
     <string name="event_not_rated">This event hasn\'t been rated for any channels yet.</string>
     <string name="event_rate_all_channels">Rate for all channels</string>
     <string name="event_no_channels_selected">No channels selected</string>
+    <string name="cluster_same_item">Same item</string>
+    <string name="cluster_merge_too_few">Select at least two posts to group</string>
+    <plurals name="cluster_more">
+        <item quantity="one">+%1$d about the same item</item>
+        <item quantity="other">+%1$d about the same item</item>
+    </plurals>
+    <string name="cluster_make_primary">Make main</string>
+    <string name="cluster_detach">Remove</string>
+    <string name="cluster_title">About the same item</string>
+    <string name="cluster_primary">Main post</string>
+    <string name="cluster_detach_this">Remove this post</string>
+    <string name="cluster_hint">These posts are rated and used as one item. Marking one as used marks them all.</string>
+    <string name="cluster_suggestions_title">Same project, different news</string>
+    <string name="cluster_suggestions_hint">Related posts that were kept apart. Group them if you would cover them as one item.</string>
+    <string name="cluster_suggestion_merge">Group</string>
+    <string name="cluster_suggestion_dismiss">Keep apart</string>
     <string name="manual_title">Add Manual Event</string>
     <string name="manual_subtitle">Manually enter content to be curated for your channels</string>
     <string name="manual_content">Content</string>

@@ -426,6 +426,23 @@
     <string name="event_not_rated">Esta publicación aún no se ha valorado en ningún canal.</string>
     <string name="event_rate_all_channels">Valorar en todos los canales</string>
     <string name="event_no_channels_selected">No has seleccionado ningún canal</string>
+    <string name="cluster_same_item">Lo mismo</string>
+    <string name="cluster_merge_too_few">Selecciona al menos dos publicaciones</string>
+    <plurals name="cluster_more">
+        <item quantity="one">+%1$d sobre lo mismo</item>
+        <item quantity="many">+%1$d sobre lo mismo</item>
+        <item quantity="other">+%1$d sobre lo mismo</item>
+    </plurals>
+    <string name="cluster_make_primary">Hacer principal</string>
+    <string name="cluster_detach">Quitar</string>
+    <string name="cluster_title">Sobre lo mismo</string>
+    <string name="cluster_primary">Publicación principal</string>
+    <string name="cluster_detach_this">Quitar esta publicación</string>
+    <string name="cluster_hint">Estas publicaciones se valoran y se usan como un solo elemento. Si marcas una como usada, se marcan todas.</string>
+    <string name="cluster_suggestions_title">Mismo proyecto, otra novedad</string>
+    <string name="cluster_suggestions_hint">Publicaciones relacionadas que quedaron separadas. Agrúpalas si las tratarías como un solo tema.</string>
+    <string name="cluster_suggestion_merge">Agrupar</string>
+    <string name="cluster_suggestion_dismiss">Mantener separadas</string>
     <string name="manual_title">Añadir publicación manual</string>
     <string name="manual_subtitle">Introduce contenido a mano para seleccionarlo en tus canales.</string>
     <string name="manual_content">Contenido</string>

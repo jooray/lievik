@@ -194,6 +194,12 @@ Events rated for a specific channel, sorted by relevance score descending.
 
 **Returns:** `{ channel, events: [...], total_returned, offset, limit }`.
 
+Events about the same item (a feed episode, the note about it, a chat message
+announcing it) are clustered and listed **once**, as the member the channel shows.
+An event of a cluster carries `same_item_event_ids` (in every tool that returns
+events); `get_event` on those ids gives the other versions. Marking one member
+used marks the whole cluster in that channel.
+
 ---
 
 ### `get_event`

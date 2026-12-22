@@ -135,9 +135,9 @@ class RateEventsJob < ApplicationJob
 
     begin
       rated_count, cancelled = if channel.user.decision_rating?
-        rate_with_decision_engine(channel, events, total_events, activity_log)
+        rate_with_decision_engine(channel, events, total_events, activity_log, explicit: ids.present?)
       else
-        rate_with_chat_engine(channel, events, total_events, activity_log)
+        rate_with_chat_engine(channel, events, total_events, activity_log, explicit: ids.present?)
       end
 
       # A cancelled log is already in its final state — don't overwrite the
@@ -187,26 +187,34 @@ class RateEventsJob < ApplicationJob
   end
 
   # One chat completion per channel/event pair (Ai::RatingService).
-  def rate_with_chat_engine(channel, events, total_events, activity_log)
+  def rate_with_chat_engine(channel, events, total_events, activity_log, explicit:)
     rating_service = Ai::RatingService.new(channel, activity_log_id: activity_log.id)
     rated_count = 0
+
+    clusters = ClusterRatings.new(explicit: explicit)
 
     events.find_each.with_index do |event, index|
       return [ rated_count, true ] if cancelled?(activity_log, channel, rated_count)
 
-      result = rating_service.rate_event(event)
-
-      unless result[:error]
-        channel_event = find_or_create_channel_event(channel, event)
-
-        channel_event.update!(
-          relevance_score: result[:score],
-          relevance_reason: result[:reason],
-          rating_details: result[:details]
-        )
-
+      plan = clusters.plan(channel, event)
+      if plan.done?
         rated_count += 1
-        Rails.logger.info("Rated event #{event.id} for channel '#{channel.name}': score=#{result[:score]}, reason='#{result[:reason].truncate(200)}'")
+      else
+        result = rating_service.rate_event(plan.event)
+
+        unless result[:error]
+          plan.rows(channel) { |member| find_or_create_channel_event(channel, member) }.each do |channel_event|
+            channel_event.update!(
+              relevance_score: result[:score],
+              relevance_reason: result[:reason],
+              rating_details: plan.details(result[:details])
+            )
+          end
+          plan.finish(channel)
+
+          rated_count += 1
+          Rails.logger.info("Rated event #{plan.event.id} for channel '#{channel.name}': score=#{result[:score]}, reason='#{result[:reason].truncate(200)}'")
+        end
       end
 
       report_progress(activity_log, index, total_events)
@@ -222,32 +230,45 @@ class RateEventsJob < ApplicationJob
   # one, and the per-key request limit is spent per event rather than per
   # pair. Sibling ratings are only ever *added*, never overwritten, so an
   # explicit re-rate of this channel leaves the others alone.
-  def rate_with_decision_engine(channel, events, total_events, activity_log)
+  def rate_with_decision_engine(channel, events, total_events, activity_log, explicit:)
     rating_service = Ai::DecisionRatingService.new(channel.user, activity_log_id: activity_log.id)
     rated_count = 0
+
+    clusters = ClusterRatings.new(explicit: explicit)
 
     events.find_each.with_index do |event, index|
       return [ rated_count, true ] if cancelled?(activity_log, channel, rated_count)
 
-      channels = [ channel ] + sibling_channels_missing_rating(channel, event)
-      results = rating_service.rate_event(event, channels)
+      plan = clusters.plan(channel, event)
+      if plan.done?
+        rated_count += 1
+        report_progress(activity_log, index, total_events)
+        next
+      end
+
+      target_event = plan.event
+      channels = [ channel ] + sibling_channels_missing_rating(channel, target_event)
+      results = rating_service.rate_event(target_event, channels)
 
       channels.each do |target|
         result = results[target.id]
         next if result.nil? || result[:error]
 
-        channel_event = find_or_create_channel_event(target, event)
-        next if target.id != channel.id && channel_event.relevance_score.present?
+        plan.rows(target) { |member| find_or_create_channel_event(target, member) }.each do |channel_event|
+          # Sibling channels are only ever filled in, never overwritten.
+          next if target.id != channel.id && channel_event.relevance_score.present?
 
-        channel_event.update!(
-          relevance_score: result[:score],
-          relevance_reason: result[:reason],
-          rating_details: result[:details]
-        )
+          channel_event.update!(
+            relevance_score: result[:score],
+            relevance_reason: result[:reason],
+            rating_details: plan.details(result[:details])
+          )
+        end
+        plan.finish(target)
 
         if target.id == channel.id
           rated_count += 1
-          Rails.logger.info("Rated event #{event.id} for channel '#{channel.name}' (+#{channels.size - 1} sibling channel(s)): score=#{result[:score]}")
+          Rails.logger.info("Rated event #{target_event.id} for channel '#{channel.name}' (+#{channels.size - 1} sibling channel(s)): score=#{result[:score]}")
         end
       end
 
@@ -255,6 +276,69 @@ class RateEventsJob < ApplicationJob
     end
 
     [ rated_count, false ]
+  end
+
+  # A cluster (EventCluster) is one item and gets one rating per channel, asked
+  # about the member that channel shows, with the other members' text added
+  # (Ai::RatingContent). The score is written to every member's row, so the
+  # threshold, the app's sync and MCP keep working per event.
+  #
+  # `plan` answers, for one event of the batch, what to do:
+  # * not clustered — rate the event itself;
+  # * clustered, and this run already rated its cluster — nothing (done);
+  # * clustered, the shown member already has a score and this is a sweep —
+  #   copy that score to the members missing one, no AI call (done). This is
+  #   the late duplicate: the chat message about an episode rated yesterday;
+  # * otherwise — rate the shown member and write to all of them. An explicit
+  #   re-rate always lands here, so "rate again" re-rates the whole item.
+  class ClusterRatings
+    Plan = Struct.new(:event, :cluster, :done, keyword_init: true) do
+      def done? = done
+
+      # The channel_events rows the result goes to, built by the caller's block.
+      def rows(_channel)
+        members = cluster ? cluster.members : [ event ]
+        members.map { |member| yield member }
+      end
+
+      def details(details)
+        return details unless cluster
+
+        (details || {}).merge("cluster_id" => cluster.id, "rated_event_id" => event.id)
+      end
+
+      def finish(channel)
+        cluster&.sync_channel_events!(only_channel: channel)
+      end
+    end
+
+    def initialize(explicit:)
+      @explicit = explicit
+      @rated = Set.new
+    end
+
+    def plan(channel, event)
+      cluster = event.event_cluster
+      return Plan.new(event: event, cluster: nil, done: false) unless cluster
+
+      key = [ channel.id, cluster.id ]
+      return Plan.new(event: event, cluster: cluster, done: true) if @rated.include?(key)
+
+      @rated << key
+      shown = cluster.representative_for(channel) || event
+
+      if !@explicit && ChannelEvent.where(channel: channel, event: shown).where.not(relevance_score: nil).exists?
+        cluster.members.each do |member|
+          ChannelEvent.find_or_create_by!(channel: channel, event: member)
+        rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid
+          nil
+        end
+        cluster.sync_channel_events!(only_channel: channel)
+        return Plan.new(event: shown, cluster: cluster, done: true)
+      end
+
+      Plan.new(event: shown, cluster: cluster, done: false)
+    end
   end
 
   # Re-rating an existing pair must update it, and a concurrent run may insert

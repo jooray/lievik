@@ -65,6 +65,7 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -78,6 +79,7 @@ import today.cypherpunk.lievik.data.db.CurationRow
 import today.cypherpunk.lievik.data.db.CurationSort
 import today.cypherpunk.lievik.data.db.EventEntity
 import today.cypherpunk.lievik.data.db.UsageCounts
+import today.cypherpunk.lievik.ui.components.ClusterMembersFold
 import today.cypherpunk.lievik.ui.components.EmptyState
 import today.cypherpunk.lievik.ui.components.EventCard
 import today.cypherpunk.lievik.ui.components.ScreenScaffold
@@ -117,6 +119,17 @@ class ChannelViewModel(private val container: AppContainer, val channelId: Long,
         if (pinned == null) list else listOf(pinned) + list.filterNot { it.event.id == selectedEventId }
     }).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
+    /**
+     * The other events of every cluster in the queue, by cluster id: a row
+     * stands for the whole item, the rest fold out under it.
+     */
+    val clusterMembers = rows.map { list -> list.orEmpty().mapNotNull { it.event.clusterId }.distinct().sorted() }
+        .distinctUntilChanged()
+        .flatMapLatest { ids ->
+            if (ids.isEmpty()) flowOf(emptyMap()) else dao.clusterEvents(ids.take(MAX_CLUSTERS)).map { events -> events.groupBy { it.clusterId ?: 0L } }
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
+
     val counts = channel.filterNotNull().map { it.settings.relevanceThreshold }.distinctUntilChanged()
         .flatMapLatest { dao.usageCounts(channelId, it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), UsageCounts(0, 0))
@@ -132,7 +145,7 @@ class ChannelViewModel(private val container: AppContainer, val channelId: Long,
         apiCall {
             container.api.channelEvents(channelId, f.showUsed.takeIf { it }, f.search.ifBlank { null }, f.sort.wire, 1, 100)
         }.onSuccess { r ->
-            dao.upsertEvents(r.items.map { EventEntity.from(it.event) })
+            dao.upsertEvents(r.items.flatMap { listOf(it.event) + it.clusterEvents }.map(EventEntity::from))
             dao.upsertChannelEvents(r.items.map { ChannelEventEntity.from(it.channelEvent) })
         }
         loadingRemote.value = false
@@ -166,8 +179,10 @@ class ChannelViewModel(private val container: AppContainer, val channelId: Long,
             return
         }
         viewModelScope.launch {
-            val before = dao.channelEventsFor(channelId, ids)
-            dao.setUsed(channelId, ids, used, if (used) Times.nowIso() else null)
+            // A cluster is used as one item: the server marks every member, so do the same here.
+            val local = ids + dao.clusterSiblingIds(ids)
+            val before = dao.channelEventsFor(channelId, local)
+            dao.setUsed(channelId, local, used, if (used) Times.nowIso() else null)
             clearSelection()
             apiCall {
                 if (used) container.api.markUsed(channelId, EventIdsBody(ids)) else container.api.markUnused(channelId, EventIdsBody(ids))
@@ -191,12 +206,34 @@ class ChannelViewModel(private val container: AppContainer, val channelId: Long,
         }
     }
 
+    /** "Same item": group the selected events (and the clusters they are in) as one. */
+    fun mergeSelected() {
+        val ids = selection.value.toList()
+        if (ids.size < 2) {
+            container.messages.res(R.string.cluster_merge_too_few)
+            return
+        }
+        viewModelScope.launch {
+            apiCall { container.api.mergeClusters(EventIdsBody(ids)) }
+                .onSuccess {
+                    container.messages.text(it.notice)
+                    clearSelection()
+                    container.sync.sync()
+                    fetchRemote(filters.value)
+                }
+                .onFailure { container.messages.error(it) }
+        }
+    }
+
     fun rateNew() = viewModelScope.launch {
         apiCall { container.api.rateChannel(channelId) }
             .onSuccess { container.messages.text(it.notice) }
             .onFailure { container.messages.error(it) }
     }
 }
+
+/** Stays under SQLite's bound-variable limit on every supported Android. */
+private const val MAX_CLUSTERS = 900
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -206,6 +243,7 @@ fun ChannelScreen(id: Long, nav: NavController, selectedEventId: Long? = null) {
     val filters by vm.filters.collectAsState()
     val rows by vm.rows.collectAsState()
     val counts by vm.counts.collectAsState()
+    val clusterMembers by vm.clusterMembers.collectAsState()
     val selection by vm.selection.collectAsState()
     val loadingRemote by vm.loadingRemote.collectAsState()
     var menu by remember { mutableStateOf(false) }
@@ -317,6 +355,7 @@ fun ChannelScreen(id: Long, nav: NavController, selectedEventId: Long? = null) {
                                 TextButton(onClick = { vm.setUsed(true) }) { Text(stringResource(R.string.channel_mark_used)) }
                                 TextButton(onClick = { vm.setUsed(false) }) { Text(stringResource(R.string.mark_unused)) }
                                 TextButton(onClick = { vm.rateSelected() }) { Text(pluralStringResource(R.plurals.bulk_rerate_n, selection.size, selection.size)) }
+                                if (selection.size >= 2) TextButton(onClick = { vm.mergeSelected() }) { Text(stringResource(R.string.cluster_same_item)) }
                             }
                         }
                         if (loadingRemote) LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -326,6 +365,9 @@ fun ChannelScreen(id: Long, nav: NavController, selectedEventId: Long? = null) {
                 if (rows != null && list.isEmpty()) item { EmptyState(stringResource(R.string.channel_empty)) }
                 items(list, key = { it.channelEvent.id }) { row ->
                     val event = remember(row.event) { row.event.toModel() }
+                    val members = remember(clusterMembers, row.event.clusterId, row.event.id) {
+                        clusterMembers[row.event.clusterId].orEmpty().filterNot { it.id == row.event.id }.map { it.toModel() }
+                    }
                     EventCard(
                         event,
                         score = row.channelEvent.relevanceScore,
@@ -334,6 +376,9 @@ fun ChannelScreen(id: Long, nav: NavController, selectedEventId: Long? = null) {
                         selecting = selecting,
                         selected = event.id in selection,
                         onToggle = { vm.toggle(event.id) },
+                        footer = if (members.isEmpty()) null else {
+                            { ClusterMembersFold(row.channelEvent.id, members, onOpen = { nav.navigate(Routes.event(it.id)) }) }
+                        },
                         onOpen = { nav.navigate(Routes.event(event.id)) },
                     )
                 }

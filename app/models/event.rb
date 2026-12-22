@@ -5,6 +5,7 @@ class Event < ApplicationRecord
   attribute :raw_data, :json, default: -> { {} }
 
   belongs_to :source
+  belongs_to :event_cluster, optional: true
   has_many :channel_events, dependent: :destroy
   has_many :channels, through: :channel_events
   has_many :event_links, dependent: :destroy
@@ -21,6 +22,30 @@ class Event < ApplicationRecord
   validates :content, presence: true
 
   scope :recent, -> { order(published_at: :desc) }
+  # One row per item: unclustered events plus each cluster's primary. For lists
+  # that are not about one channel (a channel picks its own representative, see
+  # EventCluster#representative_for and channel_events.collapsed).
+  scope :cluster_representatives, -> {
+    left_joins(:event_cluster)
+      .where("events.event_cluster_id IS NULL OR event_clusters.primary_event_id = events.id")
+  }
+
+  # Verdict rows and the cluster must not outlive the event. `before_destroy`
+  # remembers the cluster because the association is gone afterwards.
+  # Read from the database: clusters are edited with update_all, so the
+  # loaded object may not know it has been clustered.
+  before_destroy { @cluster_before_destroy = EventCluster.find_by(id: self.class.where(id: id).pick(:event_cluster_id)) }
+  after_destroy :cleanup_clustering
+
+  def user = source.user
+
+  # The other members of this event's cluster, richest first.
+  def cluster_siblings
+    return [] unless event_cluster_id
+
+    Event.where(event_cluster_id: event_cluster_id).where.not(id: id).includes(:source)
+         .sort_by { |event| EventCluster.richness_key(event) }
+  end
   scope :originals_only, -> { where(event_type: :original) }
 
   # Get the source identifier for this event
@@ -178,5 +203,10 @@ class Event < ApplicationRecord
     else
       "nostr:#{identifier}"
     end
+  end
+
+  def cleanup_clustering
+    EventSimilarity.involving([ id ]).delete_all
+    @cluster_before_destroy&.refresh!
   end
 end

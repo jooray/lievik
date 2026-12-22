@@ -255,6 +255,15 @@ WEB = {
   "event_rate_all_channels" => "events.show.rate_all_channels",
   "event_no_channels_selected" => "events.bulk_mark_used.no_channels_selected",
 
+  # event clusters (the same item from several sources)
+  "cluster_same_item" => "event_clusters.merge.button", "cluster_merge_too_few" => "event_clusters.merge.too_few",
+  "cluster_more" => "event_clusters.members.more", "cluster_make_primary" => "event_clusters.members.make_primary",
+  "cluster_detach" => "event_clusters.members.detach", "cluster_title" => "event_clusters.panel.title",
+  "cluster_primary" => "event_clusters.panel.primary", "cluster_detach_this" => "event_clusters.panel.detach_this",
+  "cluster_hint" => "event_clusters.panel.hint", "cluster_suggestions_title" => "event_clusters.suggestions.title",
+  "cluster_suggestions_hint" => "event_clusters.suggestions.hint", "cluster_suggestion_merge" => "event_clusters.suggestions.merge",
+  "cluster_suggestion_dismiss" => "event_clusters.suggestions.dismiss",
+
   # manual events
   "manual_title" => "manual_events.new.title", "manual_subtitle" => "manual_events.new.subtitle",
   "manual_content" => "manual_events.new.content", "manual_placeholder" => "manual_events.new.placeholder",

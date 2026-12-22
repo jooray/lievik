@@ -136,6 +136,11 @@
             <input type="hidden" name="event_ids" value="" data-bulk-select-target="checkboxes">
             <input type="submit" value="<%= t(".mark_used") %>" data-bulk-select-target="submitText" data-bulk-select-kind="mark-used" class="px-4 py-2 bg-gray-600 text-white text-sm rounded-md hover:bg-gray-700 whitespace-nowrap cursor-pointer">
           <% end %>
+          <!-- Same item: merge the selected events into one cluster -->
+          <%= form_with url: merge_event_clusters_path, method: :post, data: { turbo: false }, class: "inline" do %>
+            <input type="hidden" name="event_ids" value="" data-bulk-select-target="checkboxes">
+            <input type="submit" value="<%= t("event_clusters.merge.button") %>" title="<%= t("event_clusters.merge.hint") %>" class="px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 text-sm rounded-md hover:bg-gray-50 dark:hover:bg-gray-700/50 whitespace-nowrap cursor-pointer">
+          <% end %>
           <!-- Rate Events button -->
           <%= form_with url: bulk_rate_channel_path(@channel, show_used: @show_used, sort: sort_param), method: :post, data: { turbo: false }, class: "inline" do %>
             <input type="hidden" name="event_ids" value="" data-bulk-select-target="checkboxes">
@@ -208,6 +213,13 @@
                   </div>
                 </div>
               </label>
+              <%# Outside the <label>: these are buttons, not part of the checkbox. %>
+              <% members = channel_event.event.event_cluster_id && @cluster_members[channel_event.event.event_cluster_id] %>
+              <% if members.present? %>
+                <div class="pl-7">
+                  <%= render "event_clusters/members", members: members %>
+                </div>
+              <% end %>
             </li>
           <% end %>
         </ul>

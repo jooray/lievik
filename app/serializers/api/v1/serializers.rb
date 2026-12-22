@@ -78,11 +78,24 @@ module Api
           relevance_reason: ce.relevance_reason,
           used: ce.used,
           used_at: iso(ce.used_at),
+          collapsed: ce.collapsed,
           updated_at: iso(ce.updated_at),
           engine: ce.rating_details.is_a?(Hash) ? ce.rating_details["engine"] : nil
         }
         json[:channel_name] = ce.channel&.name if channel_name
         json
+      end
+
+      # nil when the action dissolved the cluster (one event left).
+      def event_cluster(cluster)
+        return nil unless cluster
+
+        {
+          id: cluster.id,
+          primary_event_id: cluster.primary_event_id,
+          primary_locked: cluster.primary_locked,
+          event_ids: cluster.members.map(&:id).sort
+        }
       end
 
       def activity_log(log, dev_log_count: nil)

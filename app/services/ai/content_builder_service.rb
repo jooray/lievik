@@ -358,12 +358,36 @@ module Ai
             parts << ""
           end
         end
+
+        append_cluster_siblings(parts, event)
       end
 
       parts << "---"
       parts << "Now create the formatted content following the instructions above."
 
       parts.join("\n")
+    end
+
+    # A selected event that is part of a cluster brings the rest of the item
+    # with it: the list shows one member, but the episode's audio link lives
+    # in the feed item and the reason to care lives in the note. Members the
+    # user selected themselves already have a section of their own.
+    CLUSTER_SIBLING_CHARS = 1500
+
+    def append_cluster_siblings(parts, event)
+      selected_ids = @events.map(&:id)
+      siblings = event.cluster_siblings.reject { |sibling| selected_ids.include?(sibling.id) }
+      return if siblings.empty?
+
+      parts << "**The same item was also posted elsewhere.** This is one item, not several: use these for extra details and links, never as separate entries."
+      siblings.each do |sibling|
+        link = sibling.source_link(@channel.user)
+        heading = "- #{sibling.source.name} (#{sibling.published_at.strftime('%Y-%m-%d')})"
+        heading += ", link: #{link}" if link.present?
+        parts << heading
+        parts << "  #{sibling.content.to_s.squish.truncate(CLUSTER_SIBLING_CHARS)}"
+      end
+      parts << ""
     end
 
     def build_refine_prompt(existing_content, user_prompt)

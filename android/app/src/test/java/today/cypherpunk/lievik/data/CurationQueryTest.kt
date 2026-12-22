@@ -121,4 +121,28 @@ class CurationQueryTest {
         assertEquals("%a!_b!!%", q.args()[2])
         assertTrue(!CurationQuery(10, 50, showUsed = true).sql().contains("ce_used = 0"))
     }
+
+    @Test
+    fun `a cluster is listed once, counted once and used as one item`() = runBlocking {
+        // 7 and 8 are the same item as 1; the server shows 1 in channel 10.
+        dao.upsertEvents(
+            listOf(
+                event(1, 1, "about bitcoin", publishedAt = 1000).copy(clusterId = 77),
+                event(7, 1, "bitcoin, the note", publishedAt = 1100).copy(clusterId = 77),
+                event(8, 1, "bitcoin, the chat message", publishedAt = 1200).copy(clusterId = 77),
+            ),
+        )
+        dao.upsertChannelEvents(listOf(rating(107, 10, 7, 90).copy(collapsed = true), rating(108, 10, 8, 90).copy(collapsed = true)))
+
+        val listed = dao.curation(CurationQuery(10, 50).toSqlite()).first().map { it.event.id }
+        assertEquals(listOf(1L, 2L), listed)
+        assertEquals(2, dao.usageCounts(10, 50).first().unused)
+
+        // A search looks inside every member.
+        val found = dao.curation(CurationQuery(10, 50, search = "chat message").toSqlite()).first().map { it.event.id }
+        assertEquals(listOf(8L), found)
+
+        assertEquals(listOf(7L, 8L), dao.clusterSiblingIds(listOf(1, 2)).sorted())
+        assertEquals(listOf(1L, 7L, 8L), dao.clusterEvents(listOf(77)).first().map { it.id }.sorted())
+    }
 }

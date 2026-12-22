@@ -1,0 +1,37 @@
+cs:
+  event_clusters:
+    not_found: "Tento příspěvek není v žádné skupině"
+    merge:
+      button: "Totéž"
+      hint: "Spojit vybrané příspěvky do jedné položky"
+      too_few: "Vyber aspoň dva příspěvky"
+      notice:
+        one: "%{count} příspěvek spojen do jedné položky"
+        few: "%{count} příspěvky spojeny do jedné položky"
+        other: "%{count} příspěvků spojeno do jedné položky"
+    detach:
+      notice: "Příspěvek je vyjmut ze skupiny"
+    set_primary:
+      notice: "Hlavní příspěvek je změněn"
+    dismiss_suggestion:
+      notice: "Návrh je zamítnut"
+    members:
+      more:
+        one: "+%{count} o tomtéž"
+        few: "+%{count} o tomtéž"
+        other: "+%{count} o tomtéž"
+      view: "Zobrazit"
+      make_primary: "Nastavit jako hlavní"
+      make_primary_hint: "Za celou skupinu se bude ve všech kanálech zobrazovat tento příspěvek"
+      detach: "Vyjmout"
+      detach_hint: "Je to něco jiného: natrvalo vyjmout ze skupiny"
+    panel:
+      title: "O tomtéž"
+      primary: "Hlavní příspěvek"
+      detach_this: "Vyjmout tento příspěvek"
+      hint: "Tyto příspěvky se hodnotí a používají jako jedna položka. Když jeden označíš jako použitý, označí se všechny."
+    suggestions:
+      title: "Stejný projekt, jiná novinka"
+      hint: "Související příspěvky, které zůstaly odděleně. Spoj je, pokud bys o nich psal jako o jedné věci."
+      merge: "Spojit"
+      dismiss: "Nechat odděleně"

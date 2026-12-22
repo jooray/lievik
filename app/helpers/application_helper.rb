@@ -98,6 +98,16 @@ module ApplicationHelper
     source.nil? ? t("app.source_label.unknown") : source.display_label
   end
 
+  # "+2 about the same item" on an event row outside a channel: links to the
+  # cluster panel on the event's page. Callers preload :event_cluster.
+  def cluster_chip(event)
+    cluster = event.event_cluster
+    return unless cluster && cluster.events_count > 1
+
+    link_to t("event_clusters.members.more", count: cluster.events_count - 1), event_path(event, anchor: "cluster"),
+            class: "inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-purple-100 text-purple-900 dark:bg-purple-900/70 dark:text-purple-100 hover:underline"
+  end
+
   def relevance_score_class(score)
     case score
     # Fit, not alarm: strong fits take the route blue, the middle stays warm

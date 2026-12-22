@@ -10,7 +10,7 @@ class EventsController < ApplicationController
 
   def index
     @events = Events::Filter.call(current_user, filter_params)
-      .includes(:source, channel_events: :channel)
+      .includes(:source, :event_cluster, channel_events: :channel)
       .page(params[:page])
     # Source list for the filter dropdown. Sorted so the named sources come
     # first; the unnamed auto-created "manual" source is labelled in the view.
@@ -22,6 +22,8 @@ class EventsController < ApplicationController
     @channel_events = @event.channel_events
       .includes(:channel)
       .order(relevance_score: :desc)
+    @cluster_siblings = @event.cluster_siblings
+    @cluster_suggestions = Clustering::Actions.new(current_user).suggestions_for(@event)
   end
 
   # Same selection, cap and notice as the app API (Events::BulkRate).

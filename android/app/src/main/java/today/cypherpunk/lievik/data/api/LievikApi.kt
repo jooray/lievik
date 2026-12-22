@@ -94,6 +94,12 @@ interface LievikApi {
     @POST("events/{id}/mark_used") suspend fun markEventUsed(@Path("id") id: Long, @Body body: ChannelEventIdsBody): Notice
     @POST("manual_events") suspend fun createManualEvent(@Body body: ManualEventBody): EventResponse
 
+    // event clusters
+    @POST("event_clusters/merge") suspend fun mergeClusters(@Body body: EventIdsBody): ClusterActionResponse
+    @POST("events/{id}/cluster/detach") suspend fun detachFromCluster(@Path("id") id: Long): ClusterActionResponse
+    @POST("events/{id}/cluster/primary") suspend fun makeClusterPrimary(@Path("id") id: Long): ClusterActionResponse
+    @POST("event_similarities/{id}/dismiss") suspend fun dismissClusterSuggestion(@Path("id") id: Long): ClusterActionResponse
+
     // ask
     @GET("chat") suspend fun chatInfo(): ChatInfo
 

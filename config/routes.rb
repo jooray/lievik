@@ -78,6 +78,12 @@ Rails.application.routes.draw do
     end
   end
 
+  # Event clusters: the same item from several sources (Clustering::Actions)
+  post "event_clusters/merge", to: "event_clusters#merge", as: :merge_event_clusters
+  post "events/:id/cluster/detach", to: "event_clusters#detach", as: :detach_event_cluster
+  post "events/:id/cluster/primary", to: "event_clusters#set_primary", as: :primary_event_cluster
+  post "event_similarities/:id/dismiss", to: "event_clusters#dismiss_suggestion", as: :dismiss_event_similarity
+
   # Activity logs
   resources :activity_logs do
     member do
@@ -188,6 +194,11 @@ Rails.application.routes.draw do
         end
       end
       resources :manual_events, only: [ :create ]
+
+      post "event_clusters/merge", to: "event_clusters#merge"
+      post "events/:id/cluster/detach", to: "event_clusters#detach"
+      post "events/:id/cluster/primary", to: "event_clusters#set_primary"
+      post "event_similarities/:id/dismiss", to: "event_clusters#dismiss_suggestion"
 
       get "chat", to: "chat#show"
       post "chat/stream", to: "chat#stream"

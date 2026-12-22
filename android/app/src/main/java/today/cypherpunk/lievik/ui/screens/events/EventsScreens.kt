@@ -76,6 +76,8 @@ import today.cypherpunk.lievik.R
 import today.cypherpunk.lievik.data.api.ApiError
 import today.cypherpunk.lievik.data.api.ChannelEvent
 import today.cypherpunk.lievik.data.api.ChannelEventIdsBody
+import today.cypherpunk.lievik.data.api.ClusterActionResponse
+import today.cypherpunk.lievik.data.api.EventIdsBody
 import today.cypherpunk.lievik.data.api.Event
 import today.cypherpunk.lievik.data.api.EventDetailResponse
 import today.cypherpunk.lievik.data.api.ManualEventBody
@@ -86,6 +88,7 @@ import today.cypherpunk.lievik.data.db.EventEntity
 import today.cypherpunk.lievik.data.db.EventsQuery
 import today.cypherpunk.lievik.ui.components.Avatar
 import today.cypherpunk.lievik.ui.components.BusyButton
+import today.cypherpunk.lievik.ui.components.ClusterMemberRow
 import today.cypherpunk.lievik.ui.components.ConfirmDialog
 import today.cypherpunk.lievik.ui.components.EmptyState
 import today.cypherpunk.lievik.ui.components.ErrorState
@@ -321,7 +324,10 @@ class EventDetailViewModel(private val container: AppContainer, private val id: 
                 if (cached != null) {
                     val channels = container.dao.channels().first().associateBy { it.id }
                     val ratings = container.dao.channelEventsForEvent(id).first().map { it.toModel().copy(channelName = channels[it.channelId]?.name) }
-                    detail.value = EventDetailResponse(cached.toModel(), ratings)
+                    // Offline the cluster shows from the cache; the suggestions need the server.
+                    val siblings = cached.clusterId?.let { container.dao.clusterEvents(listOf(it)).first() }.orEmpty()
+                        .filterNot { it.id == id }.map { it.toModel() }
+                    detail.value = EventDetailResponse(cached.toModel(), ratings, clusterEvents = siblings)
                 }
                 error.value = e as ApiError
             }
@@ -347,6 +353,18 @@ class EventDetailViewModel(private val container: AppContainer, private val id: 
                 .onFailure { container.messages.error(it) }
         }
     }
+
+    // ---- cluster, by hand (docs/API_V1.md "Event clusters")
+    private fun clusterAction(call: suspend () -> ClusterActionResponse) = viewModelScope.launch {
+        apiCall { call() }
+            .onSuccess { container.messages.text(it.notice); load(); container.sync.sync() }
+            .onFailure { container.messages.error(it) }
+    }
+
+    fun detach(eventId: Long) = clusterAction { container.api.detachFromCluster(eventId) }
+    fun makePrimary(eventId: Long) = clusterAction { container.api.makeClusterPrimary(eventId) }
+    fun mergeWith(otherEventId: Long) = clusterAction { container.api.mergeClusters(EventIdsBody(listOf(id, otherEventId))) }
+    fun dismissSuggestion(similarityId: Long) = clusterAction { container.api.dismissClusterSuggestion(similarityId) }
 
     fun rerate() = viewModelScope.launch {
         apiCall { container.api.rateEvents(RateEventsBody(eventIds = listOf(id))) }
@@ -397,6 +415,7 @@ fun EventDetailScreen(id: Long, nav: NavController) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Tag(stringResource(R.string.events_from_source, sourceLabel(e.sourceName, e.sourceType)))
                     eventTypeLabel(e.eventType)?.let { Tag(it) }
+                    if (d.cluster?.primaryEventId == e.id) Tag(stringResource(R.string.cluster_primary))
                 }
                 NostrContentView(e, collapsible = false)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -405,6 +424,43 @@ fun EventDetailScreen(id: Long, nav: NavController) {
                         TextButton(onClick = { Links.copy(context, "id", ext) }) {
                             Icon(Icons.Filled.ContentCopy, contentDescription = null)
                             Text(stringResource(R.string.common_copy), modifier = Modifier.padding(start = 6.dp))
+                        }
+                    }
+                }
+            }
+
+            if (d.clusterEvents.isNotEmpty()) {
+                SectionCard(stringResource(R.string.cluster_title), subtitle = stringResource(R.string.cluster_hint)) {
+                    d.clusterEvents.forEach { other ->
+                        val isPrimary = d.cluster?.primaryEventId == other.id
+                        ClusterMemberRow(other, onOpen = { nav.navigate(Routes.event(other.id)) }, primary = isPrimary) {
+                            // Changing the group needs the server; offline there is no cluster to act on.
+                            if (d.cluster != null) {
+                                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    if (!isPrimary) TextButton(onClick = { vm.makePrimary(other.id) }) { Text(stringResource(R.string.cluster_make_primary)) }
+                                    TextButton(onClick = { vm.detach(other.id) }) { Text(stringResource(R.string.cluster_detach)) }
+                                }
+                            }
+                        }
+                    }
+                    if (d.cluster != null) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            if (d.cluster.primaryEventId != e.id) TextButton(onClick = { vm.makePrimary(e.id) }) { Text(stringResource(R.string.cluster_make_primary)) }
+                            TextButton(onClick = { vm.detach(e.id) }) { Text(stringResource(R.string.cluster_detach_this)) }
+                        }
+                    }
+                }
+            }
+
+            if (d.clusterSuggestions.isNotEmpty()) {
+                SectionCard(stringResource(R.string.cluster_suggestions_title), subtitle = stringResource(R.string.cluster_suggestions_hint)) {
+                    d.clusterSuggestions.forEach { suggestion ->
+                        ClusterMemberRow(suggestion.event, onOpen = { nav.navigate(Routes.event(suggestion.event.id)) }) {
+                            suggestion.reason?.takeIf { it.isNotBlank() }?.let { Hint(it) }
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                TextButton(onClick = { vm.mergeWith(suggestion.event.id) }) { Text(stringResource(R.string.cluster_suggestion_merge)) }
+                                TextButton(onClick = { vm.dismissSuggestion(suggestion.id) }) { Text(stringResource(R.string.cluster_suggestion_dismiss)) }
+                            }
                         }
                     }
                 }

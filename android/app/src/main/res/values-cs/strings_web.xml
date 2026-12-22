@@ -441,6 +441,24 @@
     <string name="event_not_rated">Tento příspěvek zatím nebyl ohodnocen pro žádný kanál.</string>
     <string name="event_rate_all_channels">Ohodnotit pro všechny kanály</string>
     <string name="event_no_channels_selected">Není vybraný žádný kanál</string>
+    <string name="cluster_same_item">Totéž</string>
+    <string name="cluster_merge_too_few">Vyber aspoň dva příspěvky</string>
+    <plurals name="cluster_more">
+        <item quantity="one">+%1$d o tomtéž</item>
+        <item quantity="few">+%1$d o tomtéž</item>
+        <item quantity="many">+%1$d o tomtéž</item>
+        <item quantity="other">+%1$d o tomtéž</item>
+    </plurals>
+    <string name="cluster_make_primary">Nastavit jako hlavní</string>
+    <string name="cluster_detach">Vyjmout</string>
+    <string name="cluster_title">O tomtéž</string>
+    <string name="cluster_primary">Hlavní příspěvek</string>
+    <string name="cluster_detach_this">Vyjmout tento příspěvek</string>
+    <string name="cluster_hint">Tyto příspěvky se hodnotí a používají jako jedna položka. Když jeden označíš jako použitý, označí se všechny.</string>
+    <string name="cluster_suggestions_title">Stejný projekt, jiná novinka</string>
+    <string name="cluster_suggestions_hint">Související příspěvky, které zůstaly odděleně. Spoj je, pokud bys o nich psal jako o jedné věci.</string>
+    <string name="cluster_suggestion_merge">Spojit</string>
+    <string name="cluster_suggestion_dismiss">Nechat odděleně</string>
     <string name="manual_title">Přidat příspěvek ručně</string>
     <string name="manual_subtitle">Zadej obsah, který chceš nabídnout svým kanálům.</string>
     <string name="manual_content">Obsah</string>

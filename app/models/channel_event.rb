@@ -15,6 +15,8 @@ class ChannelEvent < ApplicationRecord
 
   validates :event_id, uniqueness: { scope: :channel_id }
 
+  # Cluster members hidden under the row shown for the channel.
+  scope :visible, -> { where(collapsed: false) }
   scope :unused, -> { where(used: false) }
   scope :used, -> { where(used: true) }
   scope :above_threshold, ->(threshold) { where("relevance_score >= ?", threshold) }
@@ -31,18 +33,44 @@ class ChannelEvent < ApplicationRecord
   # flag that changed without it would never reach the phone. Every bulk
   # used/unused change must go through these two.
   def self.mark_all_used!(at: Time.current)
-    update_all(used: true, used_at: at, updated_at: at)
+    siblings = cluster_sibling_rows
+    count = update_all(used: true, used_at: at, updated_at: at)
+    siblings.where(used: false).update_all(used: true, used_at: at, updated_at: at)
+    count
   end
 
   def self.mark_all_unused!(at: Time.current)
-    update_all(used: false, used_at: nil, updated_at: at)
+    siblings = cluster_sibling_rows
+    count = update_all(used: false, used_at: nil, updated_at: at)
+    siblings.where(used: true).update_all(used: false, used_at: nil, updated_at: at)
+    count
+  end
+
+  # A cluster is one item, so using (or un-using) any member in a channel does
+  # the same to the other members' rows in that channel — otherwise the item
+  # comes back under a different member. Resolved to ids *before* the caller's
+  # update runs, because the relation may filter on `used` itself. The returned
+  # count stays the number of rows the caller asked for.
+  #
+  # `unscoped`: a class method called on a relation runs inside that relation's
+  # scope, so a plain `where` here would be limited to the caller's rows.
+  def self.cluster_sibling_rows
+    pairs = joins(:event).where.not(events: { event_cluster_id: nil }).distinct.pluck(:channel_id, "events.event_cluster_id")
+    return unscoped.none if pairs.empty?
+
+    ids = pairs.group_by(&:first).flat_map do |channel_id, rows|
+      unscoped.where(channel_id: channel_id, event_id: Event.where(event_cluster_id: rows.map(&:last)).select(:id)).pluck(:id)
+    end
+    unscoped.where(id: ids)
   end
 
   def mark_used!
-    update!(used: true, used_at: Time.current)
+    self.class.where(id: id).mark_all_used!
+    reload
   end
 
   def mark_unused!
-    update!(used: false, used_at: nil)
+    self.class.where(id: id).mark_all_unused!
+    reload
   end
 end

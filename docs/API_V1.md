@@ -251,9 +251,13 @@ longer exists, upserts the rest, and stores `server_time` as the next `since` on
     {"uri":"nostr:nevent1…","type":"event","label":"Author","preview":"…300 chars","url":"…"},
     {"uri":"nostr:naddr1…","type":"article","label":"slug or title","url":"…"}
   ],
+  "language": "sk (ISO 639-1, null until clustering has looked at the event)",
+  "cluster_id": 12,
   "top_channels": [{"channel_id":3,"channel_name":"…","relevance_score":87,"used":false}]
 }
 ```
+`cluster_id`: events that are the same item (the feed episode, the note about it, the chat
+message announcing it) share one; null for an event on its own. See "Event clusters".
 `references` is resolved with the same local-first logic as the web view
 (`Nostr::ReferenceResolver`, which also renders the web's HTML); an unresolved profile
 falls back to a truncated npub, an unresolved note has `label` "Referenced note" (translated)
@@ -269,7 +273,13 @@ NIP-92 `imeta` URLs and a long-form `image` tag. `top_channels`: up to 3 unused 
 ratings, best first (like the web cards), so `used` is always false there.
 
 **ChannelEvent**
-`{"id","channel_id","event_id","relevance_score","relevance_reason","used","used_at","updated_at","engine":"chat|decision|null"}`
+`{"id","channel_id","event_id","relevance_score","relevance_reason","used","used_at","collapsed","updated_at","engine":"chat|decision|null"}`
+(`collapsed`: this row belongs to a cluster member that the channel does not list on its
+own; a client rendering from the sync cache hides it under the row of the same
+`cluster_id` with `collapsed:false`)
+
+**EventCluster**
+`{"id","primary_event_id","primary_locked","event_ids":[…]}`
 
 **ActivityLog**
 `{"id","activity_type","status","message","progress","metadata":{…},"created_at","updated_at","completed_at","dev_log_count","stale":false}`
@@ -314,8 +324,12 @@ ratings, best first (like the web cards), so `used` is always false there.
 ### Channel events (the curation queue)
 
 - `GET /api/v1/channels/:id/events?show_used=true&search=&sort=relevance|newest|oldest&page=`
-  → `{"items":[{"channel_event":ChannelEvent,"event":Event}],"meta","used_count","unused_count","threshold"}`
+  → `{"items":[{"channel_event":ChannelEvent,"event":Event,"cluster_events":[Event…]}],"meta","used_count","unused_count","threshold"}`
   Same filtering as the web channel page: above threshold, unused only unless `show_used`.
+  A cluster is one item: the member this channel shows, with the other members in
+  `cluster_events` (richest first, empty for an event on its own). The counts count a
+  cluster once. With `search`, collapsed members are listed too (the words may only be in one).
+  Marking any member used or unused does the same to the whole cluster in that channel.
 - `POST /api/v1/channels/:id/events/mark_used` `{"event_ids":[…]}` → `{"notice","count"}`
 - `POST /api/v1/channels/:id/events/mark_unused` `{"event_ids":[…]}` → `{"notice","count"}`
 - `POST /api/v1/channels/:id/events/rate` `{"event_ids":[…]}` (paid access) → `{"notice","count"}`
@@ -341,12 +355,30 @@ fences stripped, nostr URIs replaced with the user's link templates).
 ## Events
 
 - `GET /api/v1/events?source_id=&event_type=&search=&page=` → `{"events":[Event…],"meta","filter_sources":[{"id","name","source_type"}]}`
-- `GET /api/v1/events/:id` → `{"event":Event,"channel_events":[ChannelEvent + "channel_name"],"linked_contents":[{"url","title","summary","fetched_at"}]}`
+- `GET /api/v1/events/:id` → `{"event":Event,"channel_events":[ChannelEvent + "channel_name"],"cluster":EventCluster|null,"cluster_events":[Event…],"cluster_suggestions":[{"id","subject","reason","event":Event}],"linked_contents":[{"url","title","summary","fetched_at"}]}`
 - `POST /api/v1/events/rate` `{"event_ids":[…]}` or the filter params (rates the filtered set, capped) — paid access
   → `{"notice","count"}` (the web's notice, including the "skipped, max 2000" sentence);
   nothing matching or no channels → `422 code:"no_match"`.
 - `POST /api/v1/events/:id/mark_used` `{"channel_event_ids":[…]}` → `{"notice","count"}` (empty → `422 code:"no_selection"`)
 - `POST /api/v1/manual_events` `{"content":"…"}` (or `{"event":{"content"}}`) → `201 {"event","notice"}`; blank → `422` with `details.content`
+
+### Event clusters
+
+Events about the same item are grouped automatically after ingestion (embedding and shared
+links propose pairs, a chat model decides). A cluster is rated once per channel and its
+score is written to every member's ChannelEvent. "Same project, different news" pairs are
+not grouped; they come back as `cluster_suggestions` on the event.
+
+- `POST /api/v1/event_clusters/merge` `{"event_ids":[…]}` → `{"notice","cluster":EventCluster}`.
+  The selected events and the clusters they are already in become one cluster. Ids of other
+  users' events are ignored; fewer than two of the user's own → `422 code:"too_few"`.
+  This is also how a suggestion is accepted (`event_ids`: the event and the suggested one).
+- `POST /api/v1/events/:id/cluster/detach` → `{"notice","cluster":EventCluster|null}`
+  (null when one event was left and the cluster dissolved). The event is never grouped
+  automatically again. Not in a cluster → `422 code:"not_clustered"`.
+- `POST /api/v1/events/:id/cluster/primary` → `{"notice","cluster":EventCluster}`: every
+  channel now shows this member, whatever its language.
+- `POST /api/v1/event_similarities/:id/dismiss` (`id` from `cluster_suggestions`) → `{"notice","cluster":null}`
 
 ## Ask (RAG chat)
 

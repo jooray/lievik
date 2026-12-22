@@ -61,6 +61,7 @@ fun EventCard(
     selecting: Boolean = false,
     selected: Boolean = false,
     onToggle: (() -> Unit)? = null,
+    footer: (@Composable () -> Unit)? = null,
     onOpen: () -> Unit,
 ) {
     Card(
@@ -105,6 +106,7 @@ fun EventCard(
                     Text(reason.take(150), style = MaterialTheme.typography.bodySmall, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 NostrContentView(event)
+                footer?.invoke()
             }
         }
     }

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_09_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_090000) do
   create_table "activity_logs", force: :cascade do |t|
     t.string "activity_type", null: false
     t.datetime "completed_at"
@@ -67,6 +67,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_09_120000) do
 
   create_table "channel_events", force: :cascade do |t|
     t.integer "channel_id", null: false
+    t.boolean "collapsed", default: false, null: false
     t.datetime "created_at", null: false
     t.integer "event_id", null: false
     t.json "rating_details"
@@ -124,21 +125,52 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_09_120000) do
     t.index ["linked_content_id"], name: "index_event_links_on_linked_content_id"
   end
 
+  create_table "event_clusters", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "events_count", default: 0, null: false
+    t.bigint "primary_event_id"
+    t.boolean "primary_locked", default: false, null: false
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["user_id"], name: "index_event_clusters_on_user_id"
+  end
+
+  create_table "event_similarities", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "dismissed_at"
+    t.bigint "event_id", null: false
+    t.integer "level", null: false
+    t.bigint "other_event_id", null: false
+    t.text "reason"
+    t.string "subject"
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["event_id", "other_event_id"], name: "index_event_similarities_on_event_id_and_other_event_id", unique: true
+    t.index ["other_event_id"], name: "index_event_similarities_on_other_event_id"
+    t.index ["user_id"], name: "index_event_similarities_on_user_id"
+  end
+
   create_table "events", force: :cascade do |t|
+    t.boolean "cluster_locked", default: false, null: false
+    t.datetime "clustered_at"
     t.text "content", null: false
     t.datetime "created_at", null: false
     t.string "d_tag"
     t.datetime "embedded_at"
     t.binary "embedding"
+    t.integer "event_cluster_id"
     t.integer "event_type", default: 0, null: false
     t.string "external_id", null: false
+    t.string "language", limit: 8
     t.json "metadata", default: {}
     t.datetime "published_at", null: false
     t.json "raw_data", default: {}
     t.integer "source_id", null: false
     t.datetime "updated_at", null: false
+    t.index ["event_cluster_id"], name: "index_events_on_event_cluster_id"
     t.index ["external_id"], name: "index_events_on_external_id"
     t.index ["published_at"], name: "index_events_on_published_at"
+    t.index ["source_id", "clustered_at"], name: "index_events_on_source_id_and_clustered_at"
     t.index ["source_id", "d_tag"], name: "index_events_on_source_id_and_d_tag"
     t.index ["source_id", "external_id"], name: "index_events_on_source_id_and_external_id", unique: true
     t.index ["source_id", "published_at"], name: "index_events_on_source_id_and_published_at"
@@ -226,8 +258,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_09_120000) do
   add_foreign_key "channel_events", "events"
   add_foreign_key "channels", "users"
   add_foreign_key "dev_logs", "users"
+  add_foreign_key "event_clusters", "users"
   add_foreign_key "event_links", "events"
   add_foreign_key "event_links", "linked_contents"
+  add_foreign_key "event_similarities", "users"
   add_foreign_key "events", "sources"
   add_foreign_key "sources", "users"
 end

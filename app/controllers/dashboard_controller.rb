@@ -23,8 +23,10 @@ class DashboardController < ApplicationController
     @active_jobs = current_user.activity_logs.active
 
     # Recent events with top channel relevance pre-loaded
+    # One row per item: a cluster shows as its primary, with a "+N" chip.
     @recent_events = current_user.events
-      .includes(:source, channel_events: :channel)
+      .cluster_representatives
+      .includes(:source, :event_cluster, channel_events: :channel)
       .recent
       .limit(20)
   end

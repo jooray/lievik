@@ -57,14 +57,12 @@ class SourceIngestionJob < ApplicationJob
         if result[:imported] > 0
           activity_log.complete!(message: "Ingested #{result[:imported]} events from #{source.name || source.identifier.truncate(20)}")
 
-          # Queue rating for all user channels only if new events were imported
-          source.user.channels.find_each do |channel|
-            RateEventsJob.perform_later(channel.id)
-          end
-
-          # Queue embedding generation for new events
+          # Embed, cluster, then rate — in that order, see ProcessNewEventsJob.
+          # Without ids there is nothing to embed or cluster, only to rate.
           if result[:event_ids].present?
-            EmbedEventsJob.perform_later(result[:event_ids])
+            ProcessNewEventsJob.perform_later(source.user_id, result[:event_ids], rate: "sweep")
+          else
+            source.user.channels.find_each { |channel| RateEventsJob.perform_later(channel.id) }
           end
         else
           # Don't log when nothing was ingested
