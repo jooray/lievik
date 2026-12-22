@@ -128,7 +128,7 @@ module Nostr
           when TLV_SPECIAL
             result[:event_id] = value.pack("C*").unpack1("H*")
           when TLV_RELAY
-            result[:relays] << value.pack("C*")
+            result[:relays] << tlv_text(value)
           when TLV_AUTHOR
             result[:author] = value.pack("C*").unpack1("H*")
           when TLV_KIND
@@ -174,6 +174,14 @@ module Nostr
         nil
       end
 
+      # A text TLV value (d-tag, relay URL) as a UTF-8 string. NIP-19 says
+      # UTF-8, but a value is whatever bytes the encoder put there: one
+      # article's d-tag carries Latin-1, and a binary string breaks JSON
+      # encoding (embedding requests) and string concatenation later on.
+      def tlv_text(value)
+        value.pack("C*").force_encoding(Encoding::UTF_8).scrub("?")
+      end
+
       # Decode naddr1 to components (kind, pubkey, d-tag, relays)
       def naddr_to_components(naddr)
         return nil if naddr.blank?
@@ -196,9 +204,9 @@ module Nostr
 
           case type
           when TLV_SPECIAL # d-tag identifier
-            result[:identifier] = value.pack("C*")
+            result[:identifier] = tlv_text(value)
           when TLV_RELAY
-            result[:relays] << value.pack("C*")
+            result[:relays] << tlv_text(value)
           when TLV_AUTHOR
             result[:pubkey] = value.pack("C*").unpack1("H*")
           when TLV_KIND
@@ -237,7 +245,7 @@ module Nostr
           when TLV_SPECIAL
             result[:pubkey] = value.pack("C*").unpack1("H*")
           when TLV_RELAY
-            result[:relays] << value.pack("C*")
+            result[:relays] << tlv_text(value)
           end
 
           i += 2 + length

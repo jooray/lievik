@@ -62,4 +62,19 @@ RSpec.describe Nostr::KeyConverter do
     expect(decoded[:pubkey]).to eq(pubkey)
     expect(decoded[:relays]).to eq(relays)
   end
+
+  it "decodes text TLV values as valid UTF-8, even when the encoder sent other bytes" do
+    utf8 = described_class.hex_to_naddr(kind: 30023, pubkey: pubkey, identifier: "vom-tresor-zum-ökosystem", relay: relays.first)
+    parsed = described_class.naddr_to_components(utf8)
+    expect(parsed[:identifier]).to eq("vom-tresor-zum-ökosystem")
+    expect(parsed[:identifier].encoding).to eq(Encoding::UTF_8)
+    expect(parsed[:relays]).to eq([ relays.first ])
+    expect(parsed[:relays].first.encoding).to eq(Encoding::UTF_8)
+
+    latin1 = described_class.hex_to_naddr(kind: 30023, pubkey: pubkey, identifier: "zum-\xF6kosystem".b)
+    identifier = described_class.naddr_to_components(latin1)[:identifier]
+    expect(identifier).to be_valid_encoding
+    expect(identifier).to eq("zum-?kosystem")
+    expect { { input: "[referenced article: #{identifier}]" }.to_json }.not_to raise_error
+  end
 end
