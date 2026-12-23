@@ -15,6 +15,7 @@ class PagesController < ApplicationController
   def landing
     return redirect_to dashboard_path if user_signed_in?
 
-    render layout: false
+    # HTML whatever the Accept header says: there is no other version of it.
+    render :landing, formats: :html, layout: false
   end
 end

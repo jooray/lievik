@@ -32,11 +32,14 @@ class Nip46SupervisorJob < ApplicationJob
     return unless Rails.cache.write(LOCK_KEY, token, unless_exist: true, expires_in: LOCK_TTL)
 
     Rails.logger.info("Nip46SupervisorJob acquired lock #{token}")
-    heartbeat = start_heartbeat(token)
+    finished = Queue.new
+    heartbeat = start_heartbeat(token, finished)
     begin
       Nostr::Nip46Supervisor.new.run
     ensure
-      heartbeat.kill
+      # Ask, never kill: killed in the middle of a cache query, the thread leaves
+      # its MySQL connection unusable for release_lock and for the next job.
+      finished << true
       heartbeat.join
       release_lock(token)
     end
@@ -57,10 +60,9 @@ class Nip46SupervisorJob < ApplicationJob
 
   # Keep the singleton lock fresh while we run, and stop the supervisor promptly
   # if the lock is lost (e.g. another process took over).
-  def start_heartbeat(token)
+  def start_heartbeat(token, finished)
     Thread.new do
-      loop do
-        sleep(LOCK_TTL / 3)
+      until finished.pop(timeout: LOCK_TTL / 3)
         # Rescue INSIDE the loop: a transient cache error must only skip one beat.
         # If it killed the thread the lock would expire and the minutely recurring
         # task would start a SECOND supervisor (duplicate relay connections and

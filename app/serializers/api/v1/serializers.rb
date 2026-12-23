@@ -40,7 +40,7 @@ module Api
           settings: {
             include_replies: source.settings_include_replies,
             include_reposts: source.settings_include_reposts,
-            import_days: source.settings_import_days
+            import_days: source.settings_import_days || Source::DEFAULT_IMPORT_DAYS
           },
           event_count: event_count,
           created_at: iso(source.created_at),

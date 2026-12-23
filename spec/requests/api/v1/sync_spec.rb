@@ -24,6 +24,14 @@ RSpec.describe "App API sync", type: :request do
     pages
   end
 
+  it "reaches as far back as a source with no import days set" do
+    source.update!(settings_import_days: "7")
+    other = user.sources.create!(source_type: :rss, identifier: "https://feed.example/other", settings_import_days: "")
+    other.events.create!(external_id: "old", content: "Three weeks old", published_at: 20.days.ago)
+
+    expect(sync.to_s).to include("Three weeks old")
+  end
+
   it "returns everything in the window on the initial sync, newest first" do
     events = (1..3).map { |n| make_event(n) }
     old = make_event(99, published_at: 60.days.ago)

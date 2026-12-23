@@ -61,8 +61,7 @@ module Api
       def initial_state
         since = parse_since(params[:since])
         now = Time.current
-        days = (current_user.sources.map(&:settings_import_days).compact.map(&:to_i).max || DEFAULT_WINDOW_DAYS)
-        days = DEFAULT_WINDOW_DAYS unless days.positive?
+        days = (current_user.sources.map { |source| source.import_window.in_days.to_i }.max || DEFAULT_WINDOW_DAYS)
         window = now - [ days, MAX_WINDOW_DAYS ].min.days
         { "v" => 1, "t" => iso6(now), "s" => since && iso6(since), "w" => iso6(window), "e" => nil, "c" => nil }
       end

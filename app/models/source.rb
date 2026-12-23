@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Source < ApplicationRecord
+  DEFAULT_IMPORT_DAYS = 30
+
   attribute :settings, :json, default: -> { {} }
 
   belongs_to :user
@@ -35,11 +37,18 @@ class Source < ApplicationRecord
   end
 
   def settings_import_days
-    settings["import_days"]
+    settings["import_days"].to_i.nonzero?
   end
 
   def settings_import_days=(value)
-    self.settings["import_days"] = value.to_i
+    # The form sends "" for an empty field. Stored as 0 it would mean "import
+    # nothing older than now", so the source would stay empty for good.
+    self.settings["import_days"] = value.to_i.positive? ? value.to_i : nil
+  end
+
+  # How far back ingestion looks when the user did not say.
+  def import_window
+    (settings_import_days || DEFAULT_IMPORT_DAYS).days
   end
 
   # What the UI calls this source (web views via ApplicationHelper#source_label,

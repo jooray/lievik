@@ -22,7 +22,7 @@
         <h1 class="text-2xl sm:text-3xl font-semibold text-gray-900 dark:text-white"><%= @channel.name %></h1>
       </div>
       <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-        <%= @channel.language.upcase %> &middot; <%= @channel.description %>
+        <%= safe_join([ @channel.language.upcase, @channel.description.presence ].compact, " · ") %>
       </p>
     </div>
     <%# Three equal cells on a phone instead of two rows of uneven buttons. %>

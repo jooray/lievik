@@ -206,13 +206,15 @@
       .post-meta strong { color: var(--ink); font-weight: 600; }
       .post p { margin-top: 10px; font-size: 17px; line-height: 1.45; }
       .post-kind { margin-top: 14px; display: inline-block; font-size: 13px; color: var(--route); }
-      .routes { width: 88px; height: 296px; overflow: visible; }
+      .routes { width: 88px; height: 344px; overflow: visible; }
       .routes path { fill: none; stroke: var(--route-line); stroke-width: 1.6; transition: stroke 200ms ease-out, stroke-width 200ms ease-out; }
       .routes path.weak { stroke-dasharray: 3 5; opacity: 0.7; }
       .routes .head { fill: var(--route-line); stroke: none; transition: fill 200ms ease-out; }
       .bars { display: grid; gap: 16px; }
+      /* Tall enough for four lines: translations wrap where English does not.
+         .routes is drawn for this height (three bars and two gaps). */
       .bar {
-        height: 88px; border-radius: 8px; padding: 0 22px;
+        height: 104px; border-radius: 8px; padding: 0 22px;
         display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px;
         transition: transform 200ms ease-out;
       }
@@ -235,7 +237,7 @@
       .figure-note { grid-column: 1 / -1; margin-top: 18px; font-size: 13px; color: var(--faint); text-align: right; }
 
       @media (prefers-reduced-motion: no-preference) {
-        .routes path { stroke-dasharray: 160; stroke-dashoffset: 160; animation: draw 900ms cubic-bezier(.16,1,.3,1) forwards; }
+        .routes path { stroke-dasharray: 180; stroke-dashoffset: 180; animation: draw 900ms cubic-bezier(.16,1,.3,1) forwards; }
         .routes path.weak { stroke-dasharray: 3 5; stroke-dashoffset: 0; animation: fade 600ms ease-out 700ms both; }
         .routes .r2 { animation-delay: 120ms; }
         .routes .head { animation: fade 400ms ease-out 650ms both; }
@@ -331,10 +333,16 @@
       .footer-row [aria-current] { color: var(--ink); font-weight: 600; text-decoration: none; }
       .spacer { flex: 1; }
 
+      /* Below this the three cards are too narrow for their text beside the headline. */
+      @media (max-width: 1240px) {
+        .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      }
       @media (max-width: 1000px) {
         .hero-grid, .story-grid, .section-head { grid-template-columns: 1fr; gap: 40px; }
         .hero { padding: 40px 0 72px; }
-        .screens-grid { grid-template-columns: 1fr; }
+        /* minmax(0, …): a plain 1fr grows to the 760px screenshot inside it and
+           takes the whole page with it, so phones render everything at half size. */
+        .screens-grid { grid-template-columns: minmax(0, 1fr); }
         .shot-phone .shot-frame { margin: 0 auto; }
       }
       @media (max-width: 760px) {
@@ -360,7 +368,7 @@
         .nl-frame { padding: 16px; }
         .routes { display: none; }
         .bars { margin-top: 14px; }
-        .bar { height: 68px; padding: 0 16px; }
+        .bar { height: auto; padding: 10px 16px; }
         .bar-score { font-size: 36px; }
         section.block { padding: 72px 0; }
         .flow, .columns { grid-template-columns: 1fr; }
@@ -423,13 +431,13 @@
               <p><%= t(".desk.note_copy") %></p>
               <span class="post-kind"><%= t(".desk.note_link") %></span>
             </div>
-            <svg class="routes" viewBox="0 0 88 296" aria-hidden="true">
-              <path class="r1" d="M0 148 C 44 148, 40 44, 80 44"/>
-              <path class="r2" d="M0 148 C 40 148, 44 148, 80 148"/>
-              <path class="r3 weak" d="M0 148 C 44 148, 40 252, 80 252"/>
-              <path class="head h1" d="M80 39 L88 44 L80 49 Z"/>
-              <path class="head h2" d="M80 143 L88 148 L80 153 Z"/>
-              <path class="head h3" d="M80 247 L88 252 L80 257 Z" opacity="0.6"/>
+            <svg class="routes" viewBox="0 0 88 344" aria-hidden="true">
+              <path class="r1" d="M0 172 C 44 172, 40 52, 80 52"/>
+              <path class="r2" d="M0 172 C 40 172, 44 172, 80 172"/>
+              <path class="r3 weak" d="M0 172 C 44 172, 40 292, 80 292"/>
+              <path class="head h1" d="M80 47 L88 52 L80 57 Z"/>
+              <path class="head h2" d="M80 167 L88 172 L80 177 Z"/>
+              <path class="head h3" d="M80 287 L88 292 L80 297 Z" opacity="0.6"/>
             </svg>
             <div class="bars">
               <div class="bar sent">

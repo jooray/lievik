@@ -30,7 +30,7 @@ es:
         channel_privacy_who: "alumnos y exalumnos"
         channel_meetup: "Encuentro local"
         channel_meetup_who: "gente que empieza con bitcoin"
-        channel_project: "Novedades del proyecto"
+        channel_project: "Novedades"
         channel_project_who: "colaboradores de código abierto"
         ready: "Lista para el boletín del curso de privacidad"
       statement:

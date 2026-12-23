@@ -13,7 +13,11 @@
       </div>
       <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
         <%= @channel.name %> &middot;
-        <%= t(".published_ago", time: time_ago_in_words(@channel_content.published_at)) %>
+        <% if @channel_content.published_at %>
+          <%= t(".published_ago", time: time_ago_in_words(@channel_content.published_at)) %>
+        <% else %>
+          <%= t("channel_contents.statuses.draft") %>
+        <% end %>
       </p>
     </div>
     <div class="flex gap-3">

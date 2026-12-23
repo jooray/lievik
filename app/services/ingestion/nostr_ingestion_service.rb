@@ -21,8 +21,7 @@ module Ingestion
       return { success: false, error: "Invalid pubkey" } unless pubkey_hex
 
       settings = @source.settings
-      import_days = settings["import_days"] || 30
-      since_time = import_days.days.ago
+      since_time = @source.import_window.ago
 
       Rails.logger.info("Ingesting Nostr events for #{@source.name || pubkey_hex[0..7]}...")
 

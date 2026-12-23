@@ -13,6 +13,13 @@ RSpec.describe "Landing page", type: :request do
       expect(response.body).to include('href="/auth/nostr"')
     end
 
+    it "serves the page to a client that asks for JSON" do
+      get root_path, headers: { "Accept" => "application/json" }
+
+      expect(response).to have_http_status(:ok)
+      expect(response.media_type).to eq("text/html")
+    end
+
     it "redirects signed-in visitors to their dashboard" do
       user = User.create!(npub: "npub1landing", pubkey_hex: "a" * 64, display_name: "landing user")
       allow_any_instance_of(ApplicationController).to receive(:current_user).and_return(user)
