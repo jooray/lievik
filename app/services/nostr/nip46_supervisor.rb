@@ -5,8 +5,7 @@ require "set"
 module Nostr
   # Multiplexed NIP-46 login/pairing listener.
   #
-  # Replaces the old one-background-job-per-login model (Nip46AuthJob +
-  # Nip46Listener), which opened one WebSocket AND held one DB connection per
+  # Replaces the old one-background-job-per-login model, which opened one WebSocket AND held one DB connection per
   # relay per login for the full 5-minute approval window. With a DB pool of
   # ~10 shared with Puma, that capped concurrent logins at 1 ("Authentication is
   # temporarily at capacity" / QR stuck on "Waiting for connection…").
@@ -23,11 +22,11 @@ module Nostr
   #     never held for the session lifetime — so connection use is O(1), not
   #     O(sessions × relays), and the admission cap can be raised far above 1.
   #
-  # Per-session handshake logic mirrors the old Nip46Listener: validate the
-  # connect secret, pin one signer, have every relay send get_public_key, and let
-  # a reply on ANY relay complete the login. Reuses Nip46Client for the crypto
-  # and WebSocket framing so the wire behaviour is byte-identical to the proven
-  # single-session path.
+  # Per-session handshake logic: validate the connect secret, pin one signer, have
+  # every relay send get_public_key, then have the signer prove it holds that key
+  # by signing our one-time challenge (AuthService#login_proof_template). Only a
+  # verified proof completes the login; the get_public_key answer alone is a claim
+  # anyone can make. A reply on ANY relay counts.
   class Nip46Supervisor
     POLL_INTERVAL = 1      # seconds; registry refresh + socket read poll cadence
     IDLE_GRACE = 30        # seconds with zero pending sessions before we exit
@@ -57,6 +56,9 @@ module Nostr
         @bunker_secret = record.secret.to_s if @bunker
         @connect_request = nil
         @request = nil
+        @user_pubkey = nil
+        @challenge = SecureRandom.hex(32)
+        @proof_request = nil
         @done = false
       end
 
@@ -90,6 +92,34 @@ module Nostr
       def known_request?(id)
         return false unless id
         @mutex.synchronize { @request && @request[:request_id] == id }
+      end
+
+      def user_pubkey = @mutex.synchronize { @user_pubkey }
+
+      # The key the signer says it speaks for. The first answer stands: a second
+      # one must not swap the key after the proof was asked for.
+      def claim_user_pubkey(pubkey)
+        @mutex.synchronize { @user_pubkey ||= pubkey }
+      end
+
+      # Built once and shared across relay threads, like the requests above.
+      def proof_request
+        @mutex.synchronize do
+          @proof_request ||= @client.build_request_event(
+            @signer_pubkey, "sign_event",
+            [ AuthService.new.login_proof_template(@user_pubkey, @challenge).to_json ]
+          )
+        end
+      end
+
+      def known_proof_request?(id)
+        return false unless id
+        @mutex.synchronize { @proof_request && @proof_request[:request_id] == id }
+      end
+
+      def proven_by?(signed_event)
+        pubkey, challenge = @mutex.synchronize { [ @user_pubkey, @challenge ] }
+        AuthService.new.valid_login_proof?(signed_event, pubkey, challenge)
       end
 
       def known_connect_request?(id)
@@ -245,6 +275,7 @@ module Nostr
       subs = {}
       gpk_sent = Set.new
       connect_sent = Set.new
+      proof_sent = Set.new
 
       until Time.current >= @stop_deadline || @stopping
         live = @registry.for_relay(relay_url)
@@ -262,6 +293,7 @@ module Nostr
           sub_id = subs.delete(gone_id)
           gpk_sent.delete(gone_id)
           connect_sent.delete(gone_id)
+          proof_sent.delete(gone_id)
           socket.write(client.frame_text([ "CLOSE", sub_id ].to_json)) rescue nil
         end
 
@@ -284,6 +316,12 @@ module Nostr
           next if session.bunker? && !session.connect_acked?
           send_get_public_key(socket, relay_url, session)
           gpk_sent << session.id
+        end
+
+        live.each do |session|
+          next if proof_sent.include?(session.id) || session.user_pubkey.nil?
+          send_proof_request(socket, relay_url, session)
+          proof_sent << session.id
         end
 
         frame = read_frame(socket)
@@ -330,7 +368,21 @@ module Nostr
         end
         user_pubkey = extract_user_pubkey(message, relay_url)
         return unless user_pubkey
-        finalize(session, session.signer_pubkey, user_pubkey, relay_url)
+        session.claim_user_pubkey(user_pubkey)
+        # The proof request is sent on the next serve_relay tick by every relay.
+        return
+      end
+
+      if session.known_proof_request?(message["id"])
+        return unless decoded[:signer_pubkey] == session.signer_pubkey
+
+        if auth_challenge?(message)
+          persist_auth_url(session, message["error"])
+        elsif session.proven_by?(message["result"])
+          finalize(session, session.signer_pubkey, session.user_pubkey, relay_url)
+        else
+          reject(session, relay_url, message["error"])
+        end
         return
       end
 
@@ -385,6 +437,25 @@ module Nostr
       Rails.logger.warn("NIP-46 supervisor: gpk send failed #{relay_url}: #{e.class} - #{e.message}")
     end
 
+    def send_proof_request(socket, relay_url, session)
+      request = session.proof_request
+      persist_pending_rpc(session, request[:request_id])
+      socket.write(session.client.frame_text([ "EVENT", request[:event] ].to_json))
+      Rails.logger.info("NIP-46 supervisor: asked for the key proof session=#{session.id} via #{relay_url}")
+    rescue => e
+      Rails.logger.warn("NIP-46 supervisor: proof request failed #{relay_url}: #{e.class} - #{e.message}")
+    end
+
+    # No valid proof, no login: the session is over and polling reports it expired.
+    def reject(session, relay_url, error)
+      Rails.logger.warn("NIP-46 supervisor: key proof missing or invalid on #{relay_url} " \
+        "session=#{session.id} claimed=#{session.user_pubkey.to_s[0..7]}… error=#{error.to_s[0, 80].inspect}")
+      session.mark_done!
+      ActiveRecord::Base.connection_pool.with_connection do
+        NostrAuthSession.active.find_by(id: session.id, authenticated_pubkey: nil)&.consume!
+      end
+    end
+
     def auth_challenge?(message)
       message["result"] == "auth_url" && message["error"].is_a?(String)
     end
@@ -399,6 +470,7 @@ module Nostr
       pubkey.downcase
     end
 
+    # Only ever called with a proven key.
     def finalize(session, signer_pubkey, user_pubkey, relay_url)
       ActiveRecord::Base.connection_pool.with_connection do
         updated = NostrAuthSession.active
@@ -433,8 +505,8 @@ module Nostr
 
     # Poll then read exactly one full frame, so we never time out mid-frame and
     # desync the stream. Returns the parsed array, :idle (nothing ready), or
-    # :closed (socket dropped). Mirrors Nip46Listener#read_signer_event, and also
-    # checks the SSL buffer since IO.select can miss OpenSSL-buffered frames.
+    # :closed (socket dropped). Also checks the SSL buffer, since IO.select can
+    # miss OpenSSL-buffered frames.
     def read_frame(socket)
       ready = WebsocketConnection.readable_now?(socket) || IO.select([ socket ], nil, nil, POLL_INTERVAL)
       return :idle unless ready

@@ -12,6 +12,19 @@ module Nostr
     NIP07_CONTENT = "Sign in to Lievik"
     HTTP_AUTH_KIND = 27_235
 
+    # Named by the proof a NIP-46 signer gives while logging in. No route answers
+    # here: it keeps this proof apart from the app's own.
+    LOGIN_PROOF_PATH = "/login/nip46"
+    # Asked for in the nostrconnect:// link, so the signer can approve the proof
+    # together with the connection. Not kind 22242: Amber treats that as relay
+    # auth and refuses it without a prompt when its relay whitelist is in use.
+    PERMISSIONS = "get_public_key,sign_event:#{HTTP_AUTH_KIND}"
+
+    # A bunker:// link is untrusted input: every relay in it is a name we resolve
+    # and a host we connect to.
+    MAX_BUNKER_RELAYS = 4
+    MAX_BUNKER_SECRET = 512
+
     def initialize
       @config = Rails.application.config_for(:lievik)
       @auth_relays = @config.dig(:nostr, :auth_relays) ||
@@ -21,11 +34,10 @@ module Nostr
 
     # Generate NIP-46 connection URI for QR code.
     #
-    # app_url (the public base URL, e.g. request.base_url) adds NIP-46's
-    # optional `url` and `image` metadata: Amber shows that icon and site next
-    # to "Lievik" on its approval screen. The signer fetches the image itself,
+    # NIP-46's optional `url` and `image` metadata: Amber shows that icon and site
+    # next to "Lievik" on its approval screen. The signer fetches the image itself,
     # so it must be a public absolute URL (a localhost one just doesn't load).
-    def generate_connect_uri(app_url: nil)
+    def generate_connect_uri
       keygen = ::Nostr::Keygen.new
       keypair = keygen.generate_key_pair
       secret = SecureRandom.hex(32)
@@ -46,11 +58,8 @@ module Nostr
       # Build nostrconnect URI with multiple relay params
       app_name = "Lievik"
       relay_params = @auth_relays.map { |r| "relay=#{CGI.escape(r)}" }.join("&")
-      uri = "nostrconnect://#{pubkey_hex}?#{relay_params}&secret=#{secret}&name=#{CGI.escape(app_name)}"
-      if app_url.present?
-        base = app_url.chomp("/")
-        uri += "&url=#{CGI.escape(base)}&image=#{CGI.escape("#{base}/icon.png")}"
-      end
+      uri = "nostrconnect://#{pubkey_hex}?#{relay_params}&secret=#{secret}&name=#{CGI.escape(app_name)}&perms=#{PERMISSIONS}"
+      uri += "&url=#{CGI.escape(canonical_url)}&image=#{CGI.escape("#{canonical_url}/icon.png")}"
 
       {
         uri: uri,
@@ -66,13 +75,13 @@ module Nostr
     # Returns { session_id:, relay_urls: } or nil when the URI is unusable.
     def start_bunker_session(bunker_uri)
       pointer = KeyConverter.parse_bunker_uri(bunker_uri)
-      return nil if pointer.nil?
+      return nil if pointer.nil? || pointer[:secret].to_s.length > MAX_BUNKER_SECRET
 
       # Talk to the signer's relays *and* ours. The pointer is stored as the
       # signer advertised it, but transport unions both: a signer that advertises
       # one relay which is down is otherwise unreachable, and our auth relays are
       # already known-good for ephemeral kind-24133 traffic.
-      relays = Security::EgressGuard.filter_relay_urls(pointer[:relays] | @auth_relays, max: 6)
+      relays = Security::EgressGuard.filter_relay_urls(pointer[:relays].first(MAX_BUNKER_RELAYS) | @auth_relays, max: 6)
       return nil if relays.empty?
 
       keypair = ::Nostr::Keygen.new.generate_key_pair
@@ -147,17 +156,10 @@ module Nostr
 
     # Verify a recent NIP-07 proof bound to a challenge stored in the Rails session.
     #
-    # `domain` binds the proof to the host that issued the challenge, so a proof
-    # signed for another site can never be presented here. It is verified when
-    # the event carries a `domain` tag and not required when it does not: the
-    # tag ships in the same deploy as the JS that produces it, and a browser
-    # holding a stale bundle would otherwise be locked out until it reloaded.
-    # Once a release has been out long enough that no stale bundles remain,
-    # make the tag mandatory.
-    #
-    # The app API (a new client, no stale bundles) passes `require_domain: true`
-    # and the content its contract names (`content:` takes one value or a list).
-    def verify_nip07_auth(signed_event, challenge, domain: nil, content: NIP07_CONTENT, require_domain: false)
+    # The `domain` tag must name our configured host, so a proof signed for
+    # another site can never be presented here. The app API passes the content its
+    # contract names (`content:` takes one value or a list).
+    def verify_nip07_auth(signed_event, challenge, content: NIP07_CONTENT)
       return false if signed_event.blank? || challenge.blank?
 
       begin
@@ -168,8 +170,7 @@ module Nostr
         return false unless event_data["tags"].include?([ "challenge", challenge ])
 
         signed_domain = Array(event_data["tags"]).find { |t| t.is_a?(Array) && t.first == "domain" }&.second
-        return false if require_domain && (signed_domain.blank? || domain.blank?)
-        if signed_domain.present? && domain.present? && !signed_domain.casecmp?(domain)
+        unless signed_domain.is_a?(String) && signed_domain.casecmp?(domain)
           Rails.logger.warn("NIP-07 proof signed for #{signed_domain.inspect}, expected #{domain.inspect}")
           return false
         end
@@ -207,12 +208,49 @@ module Nostr
       false
     end
 
+    # What a NIP-46 signer must sign before its get_public_key answer counts: that
+    # answer is only a claim, and anyone can write a signer that names any key.
+    # Shared format with Nostr Emanator.
+    def login_proof_template(pubkey_hex, challenge)
+      {
+        "pubkey" => pubkey_hex,
+        "created_at" => Time.current.to_i,
+        "kind" => HTTP_AUTH_KIND,
+        "tags" => [ [ "u", login_proof_url ], [ "method", "POST" ], [ "challenge", challenge ] ],
+        "content" => NIP07_CONTENT
+      }
+    end
+
+    # `signed` is the sign_event result: the event as JSON, or already parsed.
+    # Extra tags are fine (some signers add one), a second `u`, `method` or
+    # `challenge` is not.
+    def valid_login_proof?(signed, pubkey_hex, challenge)
+      event = signed.is_a?(String) ? JSON.parse(signed) : signed
+      return false unless event.is_a?(Hash) && pubkey_hex.present?
+      return false unless verify_http_auth(event.to_json, challenge, url: login_proof_url) == pubkey_hex
+
+      names = event["tags"].filter_map { |tag| tag.first if tag.is_a?(Array) }
+      event["content"] == NIP07_CONTENT && %w[u method challenge].all? { |name| names.count(name) == 1 }
+    rescue JSON::ParserError
+      false
+    end
+
+    # Where this install lives, from the configuration (APP_URL) and never from
+    # the request: X-Forwarded-Host is the client's to choose, and with it a proof
+    # signed for another site would pass here.
+    def canonical_url = @config.dig(:app, :canonical_url).chomp("/")
+
+    # The host a login proof's "domain" tag must name.
+    def domain = URI(canonical_url).host
+
     # Cleanup expired sessions
     def cleanup_expired_sessions
       NostrAuthSession.cleanup_expired!
     end
 
     private
+
+    def login_proof_url = "#{canonical_url}#{LOGIN_PROOF_PATH}"
 
     # Host and path, case-insensitive host; scheme and port are left out
     # because TLS ends at the reverse proxy.

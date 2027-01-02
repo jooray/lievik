@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe "App API auth", type: :request do
   let(:keypair) { Nostr::Keygen.new.generate_key_pair }
-  let(:host) { "www.example.com" }
+  let(:host) { "lievik.cypherpunk.today" } # the configured address, not the request's
 
   before do
     use_memory_cache
@@ -34,7 +34,7 @@ RSpec.describe "App API auth", type: :request do
   describe "NIP-98 proof (kind 27235)" do
     it "names the token endpoint in the challenge and issues a token for a matching proof" do
       post "/api/v1/auth/challenge", as: :json
-      expect(json["token_url"]).to eq("http://#{host}/api/v1/auth/token")
+      expect(json["token_url"]).to eq("https://#{host}/api/v1/auth/token")
 
       post "/api/v1/auth/token", params: { signed_event: http_auth_event(json["challenge"], url: "https://#{host}/api/v1/auth/token"), device_name: "Fold" }, as: :json
       expect(response).to have_http_status(:ok)
@@ -52,6 +52,18 @@ RSpec.describe "App API auth", type: :request do
         post "/api/v1/auth/token", params: { signed_event: event }, as: :json
         expect(response).to have_http_status(:unauthorized)
         expect(json["code"]).to eq("auth_failed")
+      end
+    end
+
+    # A proof the owner signed for another site, replayed with a header saying we
+    # are that site.
+    it "does not let the client choose the site a proof is for" do
+      spoof = { "X-Forwarded-Host" => "evil.example" }
+      [ ->(c) { http_auth_event(c, url: "https://evil.example/api/v1/auth/token") }, ->(c) { signed_event(c, domain: "evil.example") } ].each do |proof|
+        post "/api/v1/auth/challenge", headers: spoof, as: :json
+        expect(json).to include("domain" => host, "token_url" => "https://#{host}/api/v1/auth/token")
+        post "/api/v1/auth/token", params: { signed_event: proof.(json["challenge"]) }, headers: spoof, as: :json
+        expect(response).to have_http_status(:unauthorized)
       end
     end
 
@@ -172,8 +184,10 @@ RSpec.describe "App API auth", type: :request do
       # name, url and image are what Amber shows on its approval screen
       params = Rack::Utils.parse_query(json["uri"].split("?", 2).last)
       expect(params["name"]).to eq("Lievik")
-      expect(params["url"]).to eq("http://www.example.com")
-      expect(params["image"]).to eq("http://www.example.com/icon.png")
+      expect(params["url"]).to eq("https://lievik.cypherpunk.today")
+      expect(params["image"]).to eq("https://lievik.cypherpunk.today/icon.png")
+      # one approval on the phone for the connection and the key proof
+      expect(params["perms"]).to eq("get_public_key,sign_event:27235")
       expect(json["poll_token"]).to match(/\A[0-9a-f]{64}\z/)
       auth_session = NostrAuthSession.find_by!(session_id: json["session_id"])
       expect(auth_session.poll_token_digest).to eq(ApiToken.digest_for(json["poll_token"]))
@@ -229,6 +243,17 @@ RSpec.describe "App API auth", type: :request do
       post "/api/v1/auth/bunker", params: { bunker_uri: "https://example.com" }, as: :json
       expect(response).to have_http_status(:unprocessable_content)
       expect(json["code"]).to eq("invalid_link")
+    end
+
+    # MariaDB answered 500 when the relay list outgrew varchar(255).
+    it "takes a bunker link with many long relays" do
+      allow(Resolv).to receive(:getaddresses).and_return([ "1.1.1.1" ])
+      relays = Array.new(8) { |i| "relay=wss://#{"r" * 60}#{i}.example/#{"p" * 60}" }.join("&")
+      post "/api/v1/auth/bunker", params: { bunker_uri: "bunker://#{"b" * 64}?#{relays}&secret=#{"s" * 200}" }, as: :json
+
+      expect(response).to have_http_status(:ok)
+      expect(NostrAuthSession.last.relay_urls.size).to eq(6)
+      expect(NostrAuthSession.columns_hash.values_at("relay_url", "secret").map(&:type)).to eq(%i[text text])
     end
 
     it "starts a bunker session with a poll token" do

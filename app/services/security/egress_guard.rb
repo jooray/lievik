@@ -43,10 +43,16 @@ module Security
       "224.0.0.0/4",      # multicast
       "240.0.0.0/4",      # reserved / broadcast
       # IPv6
-      "::/128",           # unspecified
-      "::1/128",          # loopback
+      "::/96",            # unspecified, loopback, and the old IPv4-compatible form
+      "64:ff9b::/96",     # IPv4/IPv6 translation: carries any IPv4 address
+      "64:ff9b:1::/48",   # the same, local use
+      "100::/64",         # discard-only
+      "2001::/32",        # Teredo tunnel
+      "2001:db8::/32",    # documentation
+      "2002::/16",        # 6to4 tunnel, carries an IPv4 address
       "fc00::/7",         # unique local
       "fe80::/10",        # link-local
+      "fec0::/10",        # site-local (deprecated)
       "ff00::/8"          # multicast
     ].map { |range| IPAddr.new(range) }.freeze
 
@@ -66,10 +72,11 @@ module Security
         [ uri, resolve_public_addresses!(uri.hostname) ]
       end
 
+      # The same for ws(s). Connect to the returned addresses: a name resolved a
+      # second time can give another answer (DNS rebinding).
       def validate_websocket_url!(url)
         uri = parse!(url, WEBSOCKET_SCHEMES)
-        resolve_public_addresses!(uri.hostname)
-        uri
+        [ uri, resolve_public_addresses!(uri.hostname) ]
       end
 
       # Non-raising predicate for filtering attacker-supplied relay hints.
@@ -163,7 +170,7 @@ module Security
         return [ host ] if literal_ip?(host)
 
         Resolv.getaddresses(host).uniq
-      rescue Resolv::ResolvError, SocketError
+      rescue Resolv::ResolvError, Resolv::ResolvTimeout, SocketError, SystemCallError, ArgumentError, EncodingError
         []
       end
 

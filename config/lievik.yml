@@ -1,5 +1,9 @@
 # Lievik Application Configuration
 default: &default
+  app:
+    # Public address of this install. Login proofs must name it, so it is never
+    # taken from the request. Self-hosting: set APP_URL.
+    canonical_url: <%= ENV["APP_URL"].presence || "https://lievik.cypherpunk.today" %>
   nostr:
     relays:
       - wss://relay.nsec.app

@@ -16,7 +16,7 @@ class SessionsController < ApplicationController
     # instead of holding a worker + capacity slot until the approval window ends.
     consume_pending_sessions!
 
-    @connect_data = Nostr::LoginAdmission.start_connect(max_active: MAX_ACTIVE_AUTH_SESSIONS, app_url: request.base_url) do |connect_data|
+    @connect_data = Nostr::LoginAdmission.start_connect(max_active: MAX_ACTIVE_AUTH_SESSIONS) do |connect_data|
       session[:nostr_nip07_challenge] = SecureRandom.hex(32)
       session[:nostr_connect_session_id] = connect_data[:session_id]
     end
@@ -110,7 +110,7 @@ class SessionsController < ApplicationController
   def callback
     pubkey_hex = if request.post?
       challenge = session.delete(:nostr_nip07_challenge)
-      Nostr::AuthService.new.verify_nip07_auth(params[:signed_event], challenge, domain: request.host)
+      Nostr::AuthService.new.verify_nip07_auth(params[:signed_event], challenge)
     else
       result = Nostr::AuthService.new.check_session(session[:nostr_connect_session_id])
       result[:pubkey] if result&.dig(:authenticated)
@@ -129,6 +129,9 @@ class SessionsController < ApplicationController
 
   def destroy
     consume_pending_sessions!
+    # The session lives in the cookie, so clearing this browser's copy does not
+    # end a stolen one. This signs the user out in every browser.
+    current_user&.increment!(:session_version)
     reset_session
     redirect_to nostr_login_path, notice: t("sessions.destroy.notice")
   end
@@ -159,5 +162,6 @@ class SessionsController < ApplicationController
     consume_pending_sessions!
     reset_session
     session[:user_id] = user.id
+    session[:session_version] = user.session_version
   end
 end

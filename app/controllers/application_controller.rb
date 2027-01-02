@@ -49,8 +49,13 @@ class ApplicationController < ActionController::Base
     nil
   end
 
+  # A cookie counts only with the user's current session_version. One without the
+  # field was issued before the field existed and is refused like an old number.
   def current_user
-    @current_user ||= User.find_by(id: session[:user_id]) if session[:user_id]
+    return @current_user if @current_user || session[:user_id].blank?
+
+    user = User.find_by(id: session[:user_id])
+    @current_user = user if user && session[:session_version] == user.session_version
   end
 
   def user_signed_in?

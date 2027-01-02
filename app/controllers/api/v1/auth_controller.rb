@@ -32,7 +32,7 @@ module Api
       def challenge
         challenge = SecureRandom.hex(32)
         Rails.cache.write(CHALLENGE_PREFIX + challenge, CHALLENGE_TTL.from_now.to_i, expires_in: CHALLENGE_TTL)
-        render json: { challenge: challenge, domain: request.host, token_url: token_endpoint_url, expires_in: CHALLENGE_TTL.to_i }
+        render json: { challenge: challenge, domain: Nostr::AuthService.new.domain, token_url: token_endpoint_url, expires_in: CHALLENGE_TTL.to_i }
       end
 
       def token
@@ -46,7 +46,7 @@ module Api
         pubkey_hex = if event["kind"] == Nostr::AuthService::HTTP_AUTH_KIND
           service.verify_http_auth(event.to_json, challenge, url: token_endpoint_url)
         else
-          service.verify_nip07_auth(event.to_json, challenge, domain: request.host, content: ACCEPTED_CONTENT, require_domain: true)
+          service.verify_nip07_auth(event.to_json, challenge, content: ACCEPTED_CONTENT)
         end
         return auth_failed unless pubkey_hex && Nostr::KeyConverter.valid_hex_pubkey?(pubkey_hex)
 
@@ -60,7 +60,7 @@ module Api
 
       def nostrconnect
         session_token = SecureRandom.hex(32)
-        connect = Nostr::LoginAdmission.start_connect(app_url: request.base_url) do |data|
+        connect = Nostr::LoginAdmission.start_connect do |data|
           NostrAuthSession.where(session_id: data[:session_id]).update_all(poll_token_digest: ApiToken.digest_for(session_token))
         end
         return render_busy if connect == :busy
@@ -114,7 +114,7 @@ module Api
 
       # The URL a NIP-98 proof's `u` tag names.
       def token_endpoint_url
-        "#{request.base_url}/api/v1/auth/token"
+        "#{Nostr::AuthService.new.canonical_url}/api/v1/auth/token"
       end
 
       def signed_event_param

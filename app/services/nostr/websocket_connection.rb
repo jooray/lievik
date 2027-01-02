@@ -9,6 +9,7 @@ module Nostr
   module WebsocketConnection
     MAX_UPGRADE_SIZE = 16.kilobytes
     CONNECT_TIMEOUT = 5.seconds
+    MAX_ADDRESSES = 4
     DEFAULT_USER_AGENT = "Lievik (+https://github.com/jooray/lievik)"
 
     class ConnectionError < StandardError; end
@@ -18,16 +19,19 @@ module Nostr
     # URLs reach us from config, from user settings, and from relay hints
     # parsed out of untrusted note content, so an unfiltered connect is an SSRF
     # primitive. Callers already treat nil as "relay unreachable".
+    #
+    # The socket goes to the very addresses that were checked. Resolving the name
+    # a second time would let its DNS answer change in between and point us inside
+    # our own network; the name is still what TLS verifies and Host carries.
     def self.open(uri, deadline:, headers: {})
       begin
-        Security::EgressGuard.validate_websocket_url!(uri.to_s)
+        _, addresses = Security::EgressGuard.validate_websocket_url!(uri.to_s)
       rescue Security::EgressGuard::BlockedError => e
         Rails.logger.warn("Refusing to connect to relay #{uri}: #{e.message}")
         return nil
       end
 
-      remaining = remaining_time(deadline)
-      tcp_socket = Socket.tcp(uri.host, uri.port, connect_timeout: [ CONNECT_TIMEOUT, remaining ].min)
+      tcp_socket = connect_tcp(addresses, uri.port, deadline)
       tcp_socket.setsockopt(Socket::IPPROTO_TCP, Socket::TCP_NODELAY, 1)
 
       socket = uri.scheme == "wss" ? connect_tls(tcp_socket, uri.host, deadline) : tcp_socket
@@ -115,6 +119,17 @@ module Nostr
 
     def self.read_upgrade(socket, deadline:, max_size: MAX_UPGRADE_SIZE)
       read_until(socket, "\r\n\r\n".b, deadline, max_size).force_encoding("UTF-8")
+    end
+
+    # The first address that answers.
+    def self.connect_tcp(addresses, port, deadline)
+      last_error = nil
+      addresses.first(MAX_ADDRESSES).each do |address|
+        return Socket.tcp(address, port, connect_timeout: [ CONNECT_TIMEOUT, remaining_time(deadline) ].min)
+      rescue SystemCallError, SocketError => e
+        last_error = e
+      end
+      raise last_error || ConnectionError.new("no address to connect to")
     end
 
     def self.connect_tls(tcp_socket, host, deadline)
@@ -248,6 +263,6 @@ module Nostr
 
     # read_exact / read_until / readable_now? are public: WebsocketFrameReader and
     # the relay read loops call them directly.
-    private_class_method :connect_tls, :write_all, :read_buffer, :fill_buffer, :wait_for_io, :remaining_time, :validate_upgrade!
+    private_class_method :connect_tcp, :connect_tls, :write_all, :read_buffer, :fill_buffer, :wait_for_io, :remaining_time, :validate_upgrade!
   end
 end

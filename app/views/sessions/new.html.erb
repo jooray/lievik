@@ -216,7 +216,7 @@
         data-nostr-login-callback-url="<%= auth_nostr_callback_path %>"
         data-nostr-login-bunker-url="<%= auth_nostr_bunker_path %>"
         data-nostr-login-challenge="<%= session[:nostr_nip07_challenge] %>"
-        data-nostr-login-domain="<%= request.host %>"
+        data-nostr-login-domain="<%= Nostr::AuthService.new.domain %>"
         data-nostr-login-target="config"
         class="hidden"
       ></div>

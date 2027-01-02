@@ -105,7 +105,8 @@ Each signed-in device holds its own API token (shown in the web's API token list
 2. The client signs a NIP-98 HTTP-auth event: kind `27235`, `content: ""`, tags
    `[["u","<token_url>"],["method","POST"],["challenge","<challenge>"]]`, `created_at` = now
    (accepted within the last 5 minutes, up to 1 minute ahead). `u` is compared by host
-   and path (TLS ends at the proxy, so the scheme may differ).
+   and path (TLS ends at the proxy, so the scheme may differ). `domain` and `token_url`
+   come from the server's configuration (`APP_URL`), not from the request.
    Older builds signed kind `22242` with `challenge` and `domain` tags (`domain` required,
    equal to the returned `domain`; content `""` or `"Sign in to Lievik"`); that is still
    accepted. Kind 22242 was dropped for the app because signers treat it as NIP-42 relay
@@ -132,6 +133,11 @@ Each signed-in device holds its own API token (shown in the web's API token list
   only to the creator (there is no cookie session to bind to); a wrong `poll_token` is
   `404 code:"not_found"`, an unknown or swept `session_id` is `{"status":"expired"}`.
   `auth_url` is set when the signer asks the user to approve in a browser first.
+- The signer has to prove the key it names: after `get_public_key` the server sends it
+  `sign_event` for a kind `27235` event (`u` = `<APP_URL>/login/nip46`, `method` = `POST`,
+  a one-time `challenge`, content `"Sign in to Lievik"`). The login stays `pending` until
+  that signature is verified; a refusal or a bad signature ends it (`expired`). The
+  `nostrconnect://` link asks for `sign_event:27235` in `perms`.
 - `503 code:"busy"` when too many logins are pending (same cap and admission lock as
   the web), `429 code:"rate_limited"` per IP (nip46 5/min and 60/min globally, bunker
   10/min, poll 120/min).

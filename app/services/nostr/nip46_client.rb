@@ -9,7 +9,7 @@ require "digest"
 module Nostr
   # NIP-46 protocol helpers: decrypt signer-sent events, validate connect
   # responses, build and sign outgoing request events, and WebSocket I/O.
-  # The per-relay listener loop lives in Nip46Listener.
+  # The relay loop lives in Nip46Supervisor.
   class Nip46Client
     def initialize(auth_session)
       @auth_session = auth_session

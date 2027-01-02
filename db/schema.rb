@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_090000) do
+ActiveRecord::Schema[8.1].define(version: 2027_01_02_160100) do
   create_table "activity_logs", force: :cascade do |t|
     t.string "activity_type", null: false
     t.datetime "completed_at"
@@ -203,8 +203,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_090000) do
     t.string "listener_token"
     t.string "pending_rpc_id"
     t.string "poll_token_digest"
-    t.string "relay_url", null: false
-    t.string "secret", null: false
+    t.text "relay_url", null: false
+    t.text "secret", null: false
     t.string "session_id", null: false
     t.string "signer_pubkey"
     t.string "temp_privkey", null: false
@@ -240,6 +240,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_090000) do
     t.string "npub", null: false
     t.string "picture_url"
     t.string "pubkey_hex", null: false
+    t.integer "session_version", default: 1, null: false
     t.json "settings", default: {}
     t.text "system_prompt"
     t.datetime "updated_at", null: false
